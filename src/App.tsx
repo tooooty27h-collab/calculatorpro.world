@@ -28,6 +28,7 @@ import {
   calculatorPath,
   type Route,
 } from './lib/router';
+import { setCanonical, cleanAddressBar } from './lib/seo';
 
 function CalculatorView({ id }: { id: CalculatorId }) {
   switch (id) {
@@ -125,7 +126,7 @@ function AppContent() {
       const url = new URL(anchor.href, window.location.origin);
       if (url.origin !== window.location.origin) return;
       e.preventDefault();
-      window.history.pushState({}, '', url.pathname + url.search);
+      window.history.pushState({}, '', url.pathname);
       setRoute(parsePath(url.pathname));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -134,8 +135,14 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
+    cleanAddressBar();
+    setCanonical(window.location.pathname, window.location.search);
+  }, []);
+
+  useEffect(() => {
     const meta = getRouteMeta(route);
     document.title = meta.title;
+    setCanonical(window.location.pathname);
 
     let descTag = document.querySelector('meta[name="description"]');
     if (!descTag) {
