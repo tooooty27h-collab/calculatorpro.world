@@ -25,7 +25,7 @@ export function CompoundCalculator() {
   return (
     <div className="animate-fade-in">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-8">
-        <h2 className="mb-6 text-2xl font-bold text-slate-800 dark:text-white">{t.compound.title}</h2>
+        <h1 className="mb-6 text-2xl font-bold text-slate-800 dark:text-white sm:text-3xl">{t.compound.title}</h1>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

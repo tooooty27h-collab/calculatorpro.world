@@ -22,7 +22,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return saved as LanguageCode;
       }
     } catch {}
-    return 'en';
+    return 'ar';
   });
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
 

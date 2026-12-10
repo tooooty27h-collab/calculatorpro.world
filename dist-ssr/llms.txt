@@ -1,0 +1,29 @@
+# CalculatorPro
+
+> Free professional online calculators for everyday decisions: age, GPA, BMI, mortgage, compound interest, loans, calories, and geometry. Multi-language, no signup required.
+
+CalculatorPro is a suite of eight specialized calculators, each paired with in-depth educational content explaining the underlying formulas, practical examples, and usage notes. The site is available in Arabic, English, Spanish, French, and German, and includes an educational blog covering mathematics, personal finance, health, nutrition, and DIY topics.
+
+## Calculators
+
+- [Age Calculator](https://calculatorpro.world/age-calculator): Calculate exact age in years, months, and days, convert Hijri to Gregorian dates, find zodiac signs, and count days to your next birthday.
+- [GPA Calculator](https://calculatorpro.world/gpa-calculator): Compute semester and cumulative GPA on the 4.0 scale from courses, credit hours, and letter grades.
+- [BMI Calculator](https://calculatorpro.world/bmi-calculator): Calculate body mass index with metric or imperial units, weight classification, and ideal weight range.
+- [Mortgage Calculator](https://calculatorpro.world/mortgage-calculator): Estimate monthly payments, total interest, and a full amortization schedule for a home loan.
+- [Compound Interest Calculator](https://calculatorpro.world/compound-interest-calculator): Project investment growth with initial capital, monthly contributions, rate, and time horizon.
+- [Loan Calculator](https://calculatorpro.world/loan-calculator): Calculate monthly EMI, total payment, and total interest with a complete breakdown.
+- [Calorie Calculator](https://calculatorpro.world/calorie-calculator): Determine daily caloric needs and macronutrient breakdown for protein, carbs, and fats.
+- [Area Calculator](https://calculatorpro.world/area-calculator): Calculate area and perimeter for rectangles, triangles, circles, trapezoids, parallelograms, and squares.
+
+## Pages
+
+- [Blog](https://calculatorpro.world/blog/): In-depth educational articles on mathematics, personal finance, health, and calculation tools.
+- [About](https://calculatorpro.world/about.html): Mission, vision, and what makes CalculatorPro different.
+- [Contact](https://calculatorpro.world/contact): Questions, suggestions, bug reports, or feedback.
+- [Privacy Policy](https://calculatorpro.world/privacy.html): Data collection, cookies, advertising, and privacy rights.
+- [Terms of Service](https://calculatorpro.world/terms.html): Usage guidelines, disclaimers, and limitations of liability.
+
+## Optional
+
+- Site language support: ar, en, es, fr, de.
+- All calculators are free, require no account, and work on mobile and desktop.

@@ -7,7 +7,7 @@
     "dev": "vite",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
     "generate-static-pages": "node scripts/generate-static-pages.mjs",
-    "build": "npm run generate-sitemap && npm run generate-static-pages && tsc -b && vite build",
+    "build": "npm run generate-sitemap && npm run generate-static-pages && tsc -b && vite build && vite build --ssr src/entry-prerender.tsx --outDir dist-ssr --emptyOutDir false && node scripts/prerender.mjs",
     "typecheck": "tsc -b --noEmit",
     "preview": "vite preview"
   },

@@ -1,13 +1,22 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const ssr = container.hasChildNodes();
+
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (ssr) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}
 
 // Load AdSense after first render so it never blocks initial paint or inflates unused-JS on load.
 window.addEventListener('load', () => {

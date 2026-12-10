@@ -27,7 +27,7 @@ export function GPACalculator() {
   return (
     <div className="animate-fade-in">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-8">
-        <h2 className="mb-6 text-2xl font-bold text-slate-800 dark:text-white">{t.gpa.title}</h2>
+        <h1 className="mb-6 text-2xl font-bold text-slate-800 dark:text-white sm:text-3xl">{t.gpa.title}</h1>
 
         <div className="space-y-3">
           <div className="hidden grid-cols-12 gap-2 text-xs font-semibold text-slate-500 sm:grid dark:text-slate-400">

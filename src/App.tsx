@@ -96,7 +96,13 @@ function CalculatorPage({ id }: { id: CalculatorId }) {
 
 function AppContent() {
   const { theme, lang } = useApp();
-  const [route, setRoute] = useState<Route>(() => parsePath(window.location.pathname));
+  const [route, setRoute] = useState<Route>(() =>
+    parsePath(
+      typeof window !== 'undefined'
+        ? (window as unknown as { __INITIAL_PATH__?: string }).__INITIAL_PATH__ ?? window.location.pathname
+        : (globalThis as unknown as { __SSR_PATH__?: string }).__SSR_PATH__ ?? '/',
+    ),
+  );
 
   useEffect(() => {
     if (theme === 'dark') {

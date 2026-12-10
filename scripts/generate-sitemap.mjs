@@ -48,6 +48,7 @@ const entries = [
   { path: '/privacy.html', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms.html', priority: '0.3', changefreq: 'yearly' },
   { path: '/about.html', priority: '0.5', changefreq: 'monthly' },
+  { path: '/contact', priority: '0.5', changefreq: 'monthly' },
 ];
 
 const today = new Date().toISOString().split('T')[0];
