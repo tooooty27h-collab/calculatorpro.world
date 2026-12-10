@@ -45,7 +45,7 @@ export function BlogArticleContent({ article }: BlogArticleContentProps) {
 
   return (
     <article className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-10">
-      <div className="mb-6 flex items-center gap-3 text-sm text-slate-400">
+      <div className="mb-6 flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
         <span className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-600 dark:bg-brand-900/30 dark:text-brand-300">
           {article.category}
         </span>

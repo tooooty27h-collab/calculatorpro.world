@@ -10,7 +10,7 @@ export function BlogPage() {
     <div className="animate-fade-in">
       <div className="mb-8 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-8 text-center text-white sm:p-12">
         <h1 className="text-3xl font-bold sm:text-4xl">{t.pages.blogTitle}</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-brand-100">
+        <p className="mx-auto mt-3 max-w-2xl text-brand-50">
           {t.pages.blogSubtitle}
         </p>
       </div>
@@ -29,7 +29,7 @@ function ArticleCard({ article, readMoreLabel }: { article: BlogArticle; readMor
       href={`/blog/${article.slug}`}
       className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 text-start transition hover:border-brand-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500"
     >
-      <div className="mb-3 flex items-center gap-3 text-xs text-slate-400">
+      <div className="mb-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
         <span className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-600 dark:bg-brand-900/30 dark:text-brand-300">
           {article.category}
         </span>

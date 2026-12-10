@@ -22,8 +22,10 @@ export function Navbar({ activeRoute }: NavbarProps) {
           aria-label={t.nav.brand}
         >
           <img
-            src={`${import.meta.env.BASE_URL}logo.png`}
+            src={`${import.meta.env.BASE_URL}logo.webp`}
             alt={t.nav.brand}
+            width={176}
+            height={88}
             className="block h-auto max-h-[38px] w-auto max-w-[220px] object-contain"
           />
         </a>

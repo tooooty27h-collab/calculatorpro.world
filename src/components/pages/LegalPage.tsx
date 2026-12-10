@@ -20,7 +20,7 @@ export function LegalPage({ content }: LegalPageProps) {
       </a>
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-10">
         <h1 className="mb-2 text-3xl font-bold text-slate-800 dark:text-white sm:text-4xl">{content.title}</h1>
-        <p className="mb-8 text-sm text-slate-400">{t.pages.lastUpdated}: {content.lastUpdated}</p>
+        <p className="mb-8 text-sm text-slate-500 dark:text-slate-400">{t.pages.lastUpdated}: {content.lastUpdated}</p>
         <div className="space-y-8">
           {content.sections.map((section, i) => (
             <section key={i}>

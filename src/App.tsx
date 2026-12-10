@@ -52,7 +52,7 @@ function HomeView() {
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <div className="relative">
           <h1 className="text-3xl font-bold sm:text-5xl">{t.hero.title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-brand-100 sm:text-lg">{t.hero.subtitle}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-brand-50 sm:text-lg">{t.hero.subtitle}</p>
           <a
             href={calculatorPath('age')}
             className="mt-8 inline-block rounded-xl bg-white px-8 py-3 font-semibold text-brand-700 shadow-lg transition hover:bg-brand-50"

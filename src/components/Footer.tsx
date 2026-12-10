@@ -46,7 +46,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-8 border-t border-slate-200 pt-4 text-center text-sm text-slate-400 dark:border-slate-700">
+        <div className="mt-8 border-t border-slate-200 pt-4 text-center text-sm text-slate-500 dark:text-slate-400 dark:border-slate-700">
           &copy; {new Date().getFullYear()} {t.nav.brand}. {t.footer.rights}
         </div>
       </div>
