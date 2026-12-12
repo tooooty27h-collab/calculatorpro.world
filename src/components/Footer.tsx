@@ -1,12 +1,13 @@
 import { useApp } from './AppContext';
 import { CALCULATORS } from '../types';
-import type { CalculatorId } from '../types';
+import type { LanguageCode } from '../types';
 import { calculatorPath } from '../lib/router';
 
-export function Footer() {
+export function Footer({ lang }: { lang: LanguageCode }) {
   const { t } = useApp();
 
   const linkClass = 'text-start text-sm text-slate-500 transition hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400';
+  const p = (path: string) => (lang === 'ar' ? `/ar${path}` : path);
 
   return (
     <footer className="border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
@@ -22,7 +23,7 @@ export function Footer() {
               {CALCULATORS.map((calc) => (
                 <a
                   key={calc.id}
-                  href={calculatorPath(calc.id)}
+                  href={calculatorPath(calc.id, lang)}
                   className={linkClass}
                 >
                   {t.calculators[calc.id].name}
@@ -33,17 +34,17 @@ export function Footer() {
           <div>
             <div className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{t.footer.columns.pages}</div>
             <div className="flex flex-col gap-1">
-              <a href="/blog" className={linkClass}>{t.footer.links.blog}</a>
-              <a href="/about" className={linkClass}>{t.footer.links.about}</a>
-              <a href="/contact" className={linkClass}>{t.footer.links.contact}</a>
+              <a href={p('/blog')} className={linkClass}>{t.footer.links.blog}</a>
+              <a href={p('/about')} className={linkClass}>{t.footer.links.about}</a>
+              <a href={p('/contact')} className={linkClass}>{t.footer.links.contact}</a>
             </div>
           </div>
           <div>
             <div className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{t.footer.columns.legal}</div>
             <div className="flex flex-col gap-1">
-              <a href="/privacy" className={linkClass}>{t.footer.links.privacy}</a>
-              <a href="/terms" className={linkClass}>{t.footer.links.terms}</a>
-              <a href="/disclaimer" className={linkClass}>{t.footer.links.disclaimer}</a>
+              <a href={p('/privacy')} className={linkClass}>{t.footer.links.privacy}</a>
+              <a href={p('/terms')} className={linkClass}>{t.footer.links.terms}</a>
+              <a href={p('/disclaimer')} className={linkClass}>{t.footer.links.disclaimer}</a>
             </div>
           </div>
         </div>

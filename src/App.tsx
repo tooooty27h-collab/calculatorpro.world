@@ -3,7 +3,7 @@ import { AppProvider, useApp } from './components/AppContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CALCULATORS } from './types';
-import type { CalculatorId } from './types';
+import type { CalculatorId, LanguageCode } from './types';
 import { AgeCalculator } from './components/calculators/AgeCalculator';
 import { GPACalculator } from './components/calculators/GPACalculator';
 import { BMICalculator } from './components/calculators/BMICalculator';
@@ -17,7 +17,6 @@ import { BlogArticlePage } from './components/pages/BlogArticlePage';
 import { BlogArticleContent } from './components/pages/BlogArticleContent';
 import { LegalPage } from './components/pages/LegalPage';
 import { ContactPage } from './components/pages/ContactPage';
-import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { getLegalContent, type LegalContentType } from './data/legalContent';
 import { getArticleBySlug } from './data/blogArticles';
 import {
@@ -30,20 +29,20 @@ import {
 } from './lib/router';
 import { setCanonical, cleanAddressBar } from './lib/seo';
 
-function CalculatorView({ id }: { id: CalculatorId }) {
+function CalculatorView({ id, lang }: { id: CalculatorId; lang: LanguageCode }) {
   switch (id) {
-    case 'age': return <AgeCalculator />;
-    case 'gpa': return <GPACalculator />;
-    case 'bmi': return <BMICalculator />;
-    case 'mortgage': return <MortgageCalculator />;
-    case 'compound': return <CompoundCalculator />;
-    case 'loan': return <LoanCalculator />;
-    case 'calories': return <CaloriesCalculator />;
-    case 'geometry': return <GeometryCalculator />;
+    case 'age': return <AgeCalculator lang={lang} />;
+    case 'gpa': return <GPACalculator lang={lang} />;
+    case 'bmi': return <BMICalculator lang={lang} />;
+    case 'mortgage': return <MortgageCalculator lang={lang} />;
+    case 'compound': return <CompoundCalculator lang={lang} />;
+    case 'loan': return <LoanCalculator lang={lang} />;
+    case 'calories': return <CaloriesCalculator lang={lang} />;
+    case 'geometry': return <GeometryCalculator lang={lang} />;
   }
 }
 
-function HomeView() {
+function HomeView({ lang }: { lang: LanguageCode }) {
   const { t } = useApp();
 
   return (
@@ -54,7 +53,7 @@ function HomeView() {
           <h1 className="text-3xl font-bold sm:text-5xl">{t.hero.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-brand-50 sm:text-lg">{t.hero.subtitle}</p>
           <a
-            href={calculatorPath('age')}
+            href={calculatorPath('age', lang)}
             className="mt-8 inline-block rounded-xl bg-white px-8 py-3 font-semibold text-brand-700 shadow-lg transition hover:bg-brand-50"
           >
             {t.hero.cta}
@@ -66,7 +65,7 @@ function HomeView() {
         {CALCULATORS.map((calc) => (
           <a
             key={calc.id}
-            href={calculatorPath(calc.id)}
+            href={calculatorPath(calc.id, lang)}
             className="group rounded-2xl border border-slate-200 bg-white p-6 text-start transition hover:border-brand-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500"
           >
             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-2xl transition group-hover:bg-brand-100 dark:bg-brand-900/30 dark:group-hover:bg-brand-900/50">
@@ -81,21 +80,20 @@ function HomeView() {
   );
 }
 
-function CalculatorPage({ id }: { id: CalculatorId }) {
-  const { lang } = useApp();
+function CalculatorPage({ id, lang }: { id: CalculatorId; lang: LanguageCode }) {
   const articleSlug = getCalculatorArticleSlug(id);
   const article = getArticleBySlug(articleSlug, lang);
 
   return (
     <div className="animate-fade-in">
-      <CalculatorView id={id} />
-      {article && <BlogArticleContent article={article} />}
+      <CalculatorView id={id} lang={lang} />
+      {article && <BlogArticleContent article={article} lang={lang} />}
     </div>
   );
 }
 
 function AppContent() {
-  const { theme, lang } = useApp();
+  const { theme } = useApp();
   const [route, setRoute] = useState<Route>(() =>
     parsePath(
       typeof window !== 'undefined'
@@ -160,44 +158,59 @@ function AppContent() {
   }, [route]);
 
   const activeRoutePath = routeToPath(route);
+  const lang = route.lang;
 
   let content: React.ReactNode;
   if (route.name === 'calculator') {
-    content = <CalculatorPage id={route.id} />;
+    content = <CalculatorPage id={route.id} lang={lang} />;
   } else if (route.name === 'blog') {
-    content = <BlogPage />;
+    content = <BlogPage lang={lang} />;
   } else if (route.name === 'blog-article') {
     const article = getArticleBySlug(route.slug, lang);
-    content = article ? <BlogArticlePage article={article} /> : <BlogPage />;
+    content = article ? <BlogArticlePage article={article} lang={lang} /> : <NotFoundPage lang={lang} />;
   } else if (route.name === 'privacy') {
-    content = <LegalPage content={getLegalContent('privacyPolicy' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('privacyPolicy' as LegalContentType, lang)} lang={lang} />;
   } else if (route.name === 'terms') {
-    content = <LegalPage content={getLegalContent('termsOfService' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('termsOfService' as LegalContentType, lang)} lang={lang} />;
   } else if (route.name === 'about') {
-    content = <LegalPage content={getLegalContent('aboutUs' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('aboutUs' as LegalContentType, lang)} lang={lang} />;
   } else if (route.name === 'disclaimer') {
-    content = <LegalPage content={getLegalContent('disclaimer' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('disclaimer' as LegalContentType, lang)} lang={lang} />;
   } else if (route.name === 'contact') {
-    content = <ContactPage />;
+    content = <ContactPage lang={lang} />;
   } else {
-    content = <HomeView />;
+    content = <HomeView lang={lang} />;
   }
+
+  const togglePath = activeRoutePath.replace(/^\/ar/, '') || '/';
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
-      <Navbar activeRoute={activeRoutePath} />
+      <Navbar activeRoute={activeRoutePath} lang={lang} togglePath={togglePath} />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {content}
       </main>
-      <Footer />
-      <CookieConsentBanner />
+      <Footer lang={lang} />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <AppProvider>
+    <AppInner />
+  );
+}
+
+function AppInner() {
+  const [initialRoute] = useState<Route>(() =>
+    parsePath(
+      typeof window !== 'undefined'
+        ? window.location.pathname
+        : (globalThis as unknown as { __SSR_PATH__?: string }).__SSR_PATH__ ?? '/',
+    ),
+  );
+  return (
+    <AppProvider lang={initialRoute.lang}>
       <AppContent />
     </AppProvider>
   );

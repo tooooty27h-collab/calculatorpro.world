@@ -1,19 +1,8 @@
-export type LanguageCode = 'en' | 'ar' | 'es' | 'fr' | 'de';
+export type LanguageCode = 'en' | 'ar';
 
-export interface LanguageMeta {
-  code: LanguageCode;
-  label: string;
-  nativeLabel: string;
-  flag: string;
-  dir: 'ltr' | 'rtl';
-}
-
-export const LANGUAGES: LanguageMeta[] = [
-  { code: 'en', label: 'English', nativeLabel: 'English', flag: '🇬🇧', dir: 'ltr' },
-  { code: 'ar', label: 'Arabic', nativeLabel: 'العربية', flag: '🇸🇦', dir: 'rtl' },
-  { code: 'es', label: 'Spanish', nativeLabel: 'Español', flag: '🇪🇸', dir: 'ltr' },
-  { code: 'fr', label: 'French', nativeLabel: 'Français', flag: '🇫🇷', dir: 'ltr' },
-  { code: 'de', label: 'German', nativeLabel: 'Deutsch', flag: '🇩🇪', dir: 'ltr' },
+export const LANGUAGES: { code: LanguageCode; nativeLabel: string; dir: 'ltr' | 'rtl' }[] = [
+  { code: 'en', nativeLabel: 'English', dir: 'ltr' },
+  { code: 'ar', nativeLabel: 'العربية', dir: 'rtl' },
 ];
 
 export type CalculatorId =

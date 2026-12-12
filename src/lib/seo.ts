@@ -1,5 +1,5 @@
 import type { Route } from './router';
-import { calculatorPath } from './router';
+import { routeToCanonical } from './router';
 
 export const SITE_URL = 'https://calculatorpro.world';
 
@@ -27,35 +27,24 @@ export function stripTrackingParams(search: string): { search: string; removed: 
   return { search: qs ? `?${qs}` : '', removed };
 }
 
-// Normalize a raw pathname to the exact canonical form used in sitemap.xml:
-// "/" for home, "/blog/" for the blog index, ".html" for blog articles and
-// legal/about pages, no trailing slash everywhere else.
-export function normalizeCanonicalPath(rawPathname: string): string {
-  let path = rawPathname.replace(/\/+$/, '');
-  if (!path) return '/';
-  if (path === '/blog' || path === '/blog/index.html') return '/blog/';
-  if (path.startsWith('/blog/') && !path.endsWith('.html')) path += '.html';
-  if (path === '/privacy' || path === '/terms' || path === '/about') path += '.html';
-  return path;
-}
-
-export function canonicalPathForRoute(route: Route): string {
-  switch (route.name) {
-    case 'home': return '/';
-    case 'blog': return '/blog/';
-    case 'blog-article': return `/blog/${route.slug}.html`;
-    case 'privacy': return '/privacy.html';
-    case 'terms': return '/terms.html';
-    case 'about': return '/about.html';
-    case 'disclaimer': return '/disclaimer';
-    case 'contact': return '/contact';
-    case 'calculator': return normalizeCanonicalPath(calculatorPath(route.id));
+function hrefForLang(canonicalPath: string, lang: 'en' | 'ar'): string {
+  if (lang === 'ar') {
+    return canonicalPath === '/' ? `${SITE_URL}/ar/` : `${SITE_URL}/ar${canonicalPath}`;
   }
+  return `${SITE_URL}${canonicalPath}`;
 }
 
-export function canonicalUrl(pathname: string, search = ''): string {
-  const { search: cleanSearch } = stripTrackingParams(search);
-  return `${SITE_URL}${normalizeCanonicalPath(pathname)}${cleanSearch ? cleanSearch : ''}`;
+function upsertLink(rel: string, href: string, hreflang?: string): void {
+  const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`;
+  let link = document.querySelector<HTMLLinkElement>(selector);
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', rel);
+    if (hreflang) link.setAttribute('hreflang', hreflang);
+    else link.setAttribute('rel', rel);
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
 }
 
 function upsertMetaProperty(property: string, content: string): void {
@@ -68,19 +57,38 @@ function upsertMetaProperty(property: string, content: string): void {
   meta.setAttribute('content', content);
 }
 
-export function setCanonical(rawPathname: string, search = ''): string {
-  const url = canonicalUrl(rawPathname, search);
+export function setCanonical(rawPathname: string, search = ''): void {
+  const { search: cleanSearch } = stripTrackingParams(search);
+  void cleanSearch;
 
-  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]:not([hreflang])');
   if (!link) {
     link = document.createElement('link');
     link.setAttribute('rel', 'canonical');
     document.head.appendChild(link);
   }
-  link.setAttribute('href', url);
 
+  const isAr = rawPathname === '/ar' || rawPathname.startsWith('/ar/');
+  const stripped = isAr ? (rawPathname.slice(3) || '/') : rawPathname;
+  const route = { name: 'home', lang: 'en' } as Route;
+  void route;
+
+  // Compute canonical path from the actual URL path directly.
+  const trimmed = stripped.replace(/\/+$/, '') || '/';
+  let canonicalPath: string;
+  if (trimmed === '/') canonicalPath = '/';
+  else if (trimmed === '/blog') canonicalPath = '/blog/';
+  else if (trimmed === '/privacy' || trimmed === '/terms' || trimmed === '/about' || trimmed === '/disclaimer' || trimmed === '/contact') canonicalPath = trimmed;
+  else if (trimmed.startsWith('/blog/')) canonicalPath = `/blog/${trimmed.slice('/blog/'.length).replace(/\.html$/, '')}`;
+  else canonicalPath = trimmed;
+
+  const url = `${SITE_URL}${canonicalPath}`;
+  link.setAttribute('href', url);
   upsertMetaProperty('og:url', url);
-  return url;
+
+  upsertLink('alternate', hrefForLang(canonicalPath, 'en'), 'en');
+  upsertLink('alternate', hrefForLang(canonicalPath, 'ar'), 'ar');
+  upsertLink('alternate', hrefForLang(canonicalPath, 'en'), 'x-default');
 }
 
 export function cleanAddressBar(): void {
