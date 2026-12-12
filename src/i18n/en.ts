@@ -29,6 +29,7 @@ const en: Translation = {
       privacy: 'Privacy Policy',
       contact: 'Contact',
       terms: 'Terms of Service',
+      disclaimer: 'Disclaimer',
       blog: 'Blog',
     },
   },

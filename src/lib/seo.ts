@@ -47,6 +47,7 @@ export function canonicalPathForRoute(route: Route): string {
     case 'privacy': return '/privacy.html';
     case 'terms': return '/terms.html';
     case 'about': return '/about.html';
+    case 'disclaimer': return '/disclaimer';
     case 'contact': return '/contact';
     case 'calculator': return normalizeCanonicalPath(calculatorPath(route.id));
   }

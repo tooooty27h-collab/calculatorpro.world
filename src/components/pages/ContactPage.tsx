@@ -72,8 +72,12 @@ export function ContactPage() {
     <div className="animate-fade-in mx-auto max-w-2xl">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-8">
         <h1 className="mb-2 text-3xl font-bold text-slate-800 dark:text-white">اتصل بنا</h1>
-        <p className="mb-8 text-slate-500 dark:text-slate-400">
+        <p className="mb-2 text-slate-500 dark:text-slate-400">
           نرحب بأسئلتك واقتراحاتك وملاحظاتك. املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن.
+        </p>
+        <p className="mb-8 text-sm text-slate-600 dark:text-slate-300">
+          أو راسلنا مباشرة على:{' '}
+          <a href="mailto:contact@calculatorpro.world" className="font-medium text-brand-600 underline underline-offset-2 transition hover:text-brand-700 dark:text-brand-400">contact@calculatorpro.world</a>
         </p>
 
         {submitted ? (

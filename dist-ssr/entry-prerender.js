@@ -47,6 +47,7 @@ const en = {
       privacy: "Privacy Policy",
       contact: "Contact",
       terms: "Terms of Service",
+      disclaimer: "Disclaimer",
       blog: "Blog"
     }
   },
@@ -600,6 +601,7 @@ const ar = {
       privacy: "سياسة الخصوصية",
       contact: "اتصل بنا",
       terms: "شروط الاستخدام",
+      disclaimer: "إخلاء مسؤولية",
       blog: "المدونة"
     }
   },
@@ -1182,6 +1184,7 @@ const es = {
       privacy: "Política de Privacidad",
       contact: "Contacto",
       terms: "Términos de Servicio",
+      disclaimer: "Aviso Legal",
       blog: "Blog"
     }
   },
@@ -1743,6 +1746,7 @@ const fr = {
       privacy: "Politique de Confidentialité",
       contact: "Contact",
       terms: "Conditions d'Utilisation",
+      disclaimer: "Avertissement",
       blog: "Blog"
     }
   },
@@ -2286,6 +2290,7 @@ const de = {
       privacy: "Datenschutz",
       contact: "Kontakt",
       terms: "Nutzungsbedingungen",
+      disclaimer: "Haftungsausschluss",
       blog: "Blog"
     }
   },
@@ -2918,6 +2923,7 @@ function parsePath(pathname) {
   if (clean === "privacy") return { name: "privacy" };
   if (clean === "terms") return { name: "terms" };
   if (clean === "about") return { name: "about" };
+  if (clean === "disclaimer") return { name: "disclaimer" };
   if (clean === "contact") return { name: "contact" };
   if (clean.startsWith("blog/")) {
     const slug = clean.slice("blog/".length).replace(/\.html$/, "");
@@ -2943,6 +2949,8 @@ function routeToPath(route) {
       return "/terms";
     case "about":
       return "/about";
+    case "disclaimer":
+      return "/disclaimer";
     case "contact":
       return "/contact";
     case "calculator":
@@ -2969,6 +2977,10 @@ const PAGE_META = {
   about: {
     title: "About Us — Calculator Pro",
     description: "Learn about Calculator Pro, our mission to provide free professional calculation tools in multiple languages, and our commitment to quality."
+  },
+  disclaimer: {
+    title: "Disclaimer — Calculator Pro",
+    description: "Calculator Pro tools and content are for informational purposes only and are not medical, financial, or legal advice. Learn about the limitations of our calculators."
   },
   contact: {
     title: "Contact Us — Calculator Pro",
@@ -3107,7 +3119,8 @@ function Footer() {
         /* @__PURE__ */ jsx("div", { className: "mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200", children: t.footer.columns.legal }),
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-1", children: [
           /* @__PURE__ */ jsx("a", { href: "/privacy", className: linkClass, children: t.footer.links.privacy }),
-          /* @__PURE__ */ jsx("a", { href: "/terms", className: linkClass, children: t.footer.links.terms })
+          /* @__PURE__ */ jsx("a", { href: "/terms", className: linkClass, children: t.footer.links.terms }),
+          /* @__PURE__ */ jsx("a", { href: "/disclaimer", className: linkClass, children: t.footer.links.disclaimer })
         ] })
       ] })
     ] }),
@@ -6935,7 +6948,12 @@ function ContactPage() {
   const fieldClass = (field) => `w-full rounded-lg border bg-white px-4 py-2.5 text-slate-700 outline-none transition focus:ring-2 dark:bg-slate-700 dark:text-white ${errors[field] ? "border-red-400 focus:border-red-500 focus:ring-red-200" : "border-slate-200 focus:border-brand-500 focus:ring-brand-200 dark:border-slate-600"}`;
   return /* @__PURE__ */ jsx("div", { className: "animate-fade-in mx-auto max-w-2xl", children: /* @__PURE__ */ jsxs("div", { className: "rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-8", children: [
     /* @__PURE__ */ jsx("h1", { className: "mb-2 text-3xl font-bold text-slate-800 dark:text-white", children: "اتصل بنا" }),
-    /* @__PURE__ */ jsx("p", { className: "mb-8 text-slate-500 dark:text-slate-400", children: "نرحب بأسئلتك واقتراحاتك وملاحظاتك. املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن." }),
+    /* @__PURE__ */ jsx("p", { className: "mb-2 text-slate-500 dark:text-slate-400", children: "نرحب بأسئلتك واقتراحاتك وملاحظاتك. املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن." }),
+    /* @__PURE__ */ jsxs("p", { className: "mb-8 text-sm text-slate-600 dark:text-slate-300", children: [
+      "أو راسلنا مباشرة على:",
+      " ",
+      /* @__PURE__ */ jsx("a", { href: "mailto:contact@calculatorpro.world", className: "font-medium text-brand-600 underline underline-offset-2 transition hover:text-brand-700 dark:text-brand-400", children: "contact@calculatorpro.world" })
+    ] }),
     submitted ? /* @__PURE__ */ jsxs("div", { className: "rounded-xl border border-green-200 bg-green-50 p-6 text-center dark:border-green-800 dark:bg-green-900/20", children: [
       /* @__PURE__ */ jsx("svg", { className: "mx-auto mb-3 h-12 w-12 text-green-500", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }) }),
       /* @__PURE__ */ jsx("h3", { className: "mb-1 text-lg font-bold text-green-700 dark:text-green-300", children: "تم إرسال رسالتك بنجاح!" }),
@@ -7334,12 +7352,72 @@ const arAboutUs = {
     }
   ]
 };
+const enDisclaimer = {
+  title: "Disclaimer",
+  lastUpdated: "November 18, 2026",
+  sections: [
+    {
+      heading: "General Information Only",
+      body: "All calculators and content on CalculatorPro are provided for general informational and educational purposes only. They do not constitute professional advice of any kind. While our results are mathematically accurate based on the inputs you provide, they are estimates that do not account for your personal circumstances, and they should never be treated as a substitute for advice from a qualified professional."
+    },
+    {
+      heading: "Not Medical or Health Advice",
+      body: "The BMI Calculator, Calorie & Macro Calculator, and all health-related content are provided for informational purposes only. They are not medical advice and are not a substitute for consultation with a qualified physician, registered dietitian, or other licensed healthcare provider. BMI in particular is a screening tool with known limitations: it does not distinguish muscle from fat and may misclassify athletes, older adults, and pregnant women. Always consult a healthcare professional before starting a diet, exercise program, or weight-loss plan, or before making decisions based on any health metric produced by this site."
+    },
+    {
+      heading: "Not Financial Advice",
+      body: "The Mortgage Calculator, Loan Calculator, Compound Interest Calculator, and all finance-related content are provided for educational purposes only. They are not financial, investment, tax, or legal advice, and using them does not create an advisor-client relationship of any kind. Calculated payments, interest totals, and investment projections are estimates based on the figures you enter and assumptions such as a fixed interest rate; actual results will vary due to fees, taxes, market fluctuations, and lender terms. Before making any borrowing, investing, or home-purchase decision, consult a licensed financial advisor, accountant, or other qualified professional who can evaluate your complete situation."
+    },
+    {
+      heading: "No Liability for Decisions Based on Results",
+      body: "CalculatorPro assumes no responsibility or liability for any loss, damage, or inconvenience arising from decisions made, or actions taken, based on the results or content of this site. Your use of the calculators is entirely at your own risk. If you rely on a result, you do so at your own discretion and should verify it independently before acting on it."
+    },
+    {
+      heading: "Accuracy and Availability",
+      body: "We review our formulas carefully and update content regularly, but we do not warrant that any calculation, article, or tool is complete, accurate, or free of errors, nor that the site will always be available or uninterrupted. Content may change without notice."
+    },
+    {
+      heading: "Questions",
+      body: "If you are unsure whether a result applies to your situation, ask us via the Contact Us page — or, better, consult an appropriately licensed professional in the relevant field."
+    }
+  ]
+};
+const arDisclaimer = {
+  title: "إخلاء مسؤولية",
+  lastUpdated: "18 نوفمبر 2026",
+  sections: [
+    {
+      heading: "معلومات عامة فقط",
+      body: "جميع الحواسب والمحتوى في CalculatorPro مقدم لأغراض المعلومات والتعليم العام فقط، ولا يشكل بأي حال استشارة مهنية. ورغم أن نتائجنا دقيقة رياضياً بناءً على البيانات التي تدخلها، فهي تقديرات لا تأخذ ظروفك الشخصية في الاعتبار، ولا ينبغي أبداً اعتبارها بديلاً عن استشارة مختص مؤهل."
+    },
+    {
+      heading: "ليست نصيحة طبية أو صحية",
+      body: "حاسبة مؤشر كتلة الجسم وحاسبة السعرات والعناصر الغذائية وكل المحتوى الصحي تُقدم لأغراض معلوماتية فقط. وهي ليست نصيحة طبية ولا بديلاً عن استشارة طبيب مؤهل أو أخصائي تغذية مسجل أو أي مقدم رعاية صحية مرخص. مؤشر كتلة الجسم تحديداً أداة فرز لها حدود معروفة: فهو لا يميز بين العضلات والدهون وقد يصنف الرياضيين وكبار السن والحوامل بشكل خاطئ. استشر دائماً مختصاً في الرعاية الصحية قبل بدء أي نظام غذائي أو برنامج تمارين أو خطة لإنقاص الوزن، أو قبل اتخاذ أي قرار بناءً على أي مؤشر صحي ينتج عن هذا الموقع."
+    },
+    {
+      heading: "ليست نصيحة مالية",
+      body: "حاسبة الرهن العقاري وحاسبة القروض وحاسبة الفائدة المركبة وكل المحتوى المالي تُقدم لأغراض تعليمية فقط. وهي ليست استشارة مالية أو استثمارية أو ضريبية أو قانونية، ولا ينشأ عن استخدامها أي علاقة مع مستشار مالي. الدفعات المحسوبة وإجماليات الفائدة وتوقعات الاستثمار تقديرات مبنية على الأرقام التي تدخلها وافتراضات مثل سعر الفائدة الثابت؛ وستختلف النتائج الفعلية بسبب الرسوم والضرائب وتقلبات السوق وشروط المُقرض. قبل اتخاذ أي قرار بشأن الاقتراض أو الاستثمار أو شراء منزل، استشر مستشاراً مالياً مرخصاً أو محاسباً أو أي مختص مؤهل يمكنه تقييم وضعك الكامل."
+    },
+    {
+      heading: "لا مسؤولية عن القرارات المبنية على النتائج",
+      body: "لا يتحمل CalculatorPro أي مسؤولية عن أي خسارة أو ضرر أو إزعاج ينشأ عن قرارات تُتخذ أو إجراءات تُت بناءً على نتائج أو محتوى هذا الموقع. استخدامك للحسابات يقع على مسؤوليتك الخاصة بالكامل. إذا اعتمدت على نتيجة ما، فذلك بتقديرك الخاص وعليك التحقق منها بشكل مستقل قبل التصرف بناءً عليها."
+    },
+    {
+      heading: "الدقة والتوفر",
+      body: "نراجع صيغنا بعناية ونحدث المحتوى بانتظام، لكننا لا نضمن أن أي حساب أو مقال أو أداة كاملة أو خالية من الأخطاء، ولا أن الموقع سيكون متاحاً دائماً دون انقطاع. قد يتغير المحتوى دون إشعار مسبق."
+    },
+    {
+      heading: "استفسارات",
+      body: "إذا لم تكن متأكداً من مدى ملاءمة أي نتيجة لوضعك، اسألنا عبر صفحة الاتصال بنا — أو الأفضل من ذلك، استشر مختصاً مرخصاً في المجال المعني."
+    }
+  ]
+};
 const legalByLang = {
-  en: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
-  ar: { privacyPolicy: arPrivacyPolicy, termsOfService: arTermsOfService, aboutUs: arAboutUs },
-  es: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
-  fr: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
-  de: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs }
+  en: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
+  ar: { privacyPolicy: arPrivacyPolicy, termsOfService: arTermsOfService, aboutUs: arAboutUs, disclaimer: arDisclaimer },
+  es: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
+  fr: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
+  de: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer }
 };
 function getLegalContent(type, lang) {
   return legalByLang[lang][type];
@@ -7389,6 +7467,8 @@ function canonicalPathForRoute(route) {
       return "/terms.html";
     case "about":
       return "/about.html";
+    case "disclaimer":
+      return "/disclaimer";
     case "contact":
       return "/contact";
     case "calculator":
@@ -7559,6 +7639,8 @@ function AppContent() {
     content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("termsOfService", lang) });
   } else if (route.name === "about") {
     content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("aboutUs", lang) });
+  } else if (route.name === "disclaimer") {
+    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("disclaimer", lang) });
   } else if (route.name === "contact") {
     content = /* @__PURE__ */ jsx(ContactPage, {});
   } else {
@@ -7598,7 +7680,7 @@ function getPrerenderRoutes() {
     "/calorie-calculator",
     "/area-calculator"
   ];
-  return ["/", "/blog", "/contact", ...calculators];
+  return ["/", "/blog", "/contact", "/disclaimer", ...calculators];
 }
 export {
   getPrerenderRoutes,

@@ -29,6 +29,7 @@ export interface Translation {
       privacy: string;
       contact: string;
       terms: string;
+      disclaimer: string;
       blog: string;
     };
   };

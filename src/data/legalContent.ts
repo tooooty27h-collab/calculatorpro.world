@@ -6,7 +6,7 @@ export interface LegalContent {
   sections: { heading: string; body: string }[];
 }
 
-export type LegalContentType = 'privacyPolicy' | 'termsOfService' | 'aboutUs';
+export type LegalContentType = 'privacyPolicy' | 'termsOfService' | 'aboutUs' | 'disclaimer';
 
 const enPrivacyPolicy: LegalContent = {
   title: 'Privacy Policy',
@@ -266,12 +266,74 @@ const arAboutUs: LegalContent = {
   ],
 };
 
+const enDisclaimer: LegalContent = {
+  title: 'Disclaimer',
+  lastUpdated: 'November 18, 2026',
+  sections: [
+    {
+      heading: 'General Information Only',
+      body: 'All calculators and content on CalculatorPro are provided for general informational and educational purposes only. They do not constitute professional advice of any kind. While our results are mathematically accurate based on the inputs you provide, they are estimates that do not account for your personal circumstances, and they should never be treated as a substitute for advice from a qualified professional.',
+    },
+    {
+      heading: 'Not Medical or Health Advice',
+      body: 'The BMI Calculator, Calorie & Macro Calculator, and all health-related content are provided for informational purposes only. They are not medical advice and are not a substitute for consultation with a qualified physician, registered dietitian, or other licensed healthcare provider. BMI in particular is a screening tool with known limitations: it does not distinguish muscle from fat and may misclassify athletes, older adults, and pregnant women. Always consult a healthcare professional before starting a diet, exercise program, or weight-loss plan, or before making decisions based on any health metric produced by this site.',
+    },
+    {
+      heading: 'Not Financial Advice',
+      body: 'The Mortgage Calculator, Loan Calculator, Compound Interest Calculator, and all finance-related content are provided for educational purposes only. They are not financial, investment, tax, or legal advice, and using them does not create an advisor-client relationship of any kind. Calculated payments, interest totals, and investment projections are estimates based on the figures you enter and assumptions such as a fixed interest rate; actual results will vary due to fees, taxes, market fluctuations, and lender terms. Before making any borrowing, investing, or home-purchase decision, consult a licensed financial advisor, accountant, or other qualified professional who can evaluate your complete situation.',
+    },
+    {
+      heading: 'No Liability for Decisions Based on Results',
+      body: 'CalculatorPro assumes no responsibility or liability for any loss, damage, or inconvenience arising from decisions made, or actions taken, based on the results or content of this site. Your use of the calculators is entirely at your own risk. If you rely on a result, you do so at your own discretion and should verify it independently before acting on it.',
+    },
+    {
+      heading: 'Accuracy and Availability',
+      body: 'We review our formulas carefully and update content regularly, but we do not warrant that any calculation, article, or tool is complete, accurate, or free of errors, nor that the site will always be available or uninterrupted. Content may change without notice.',
+    },
+    {
+      heading: 'Questions',
+      body: 'If you are unsure whether a result applies to your situation, ask us via the Contact Us page — or, better, consult an appropriately licensed professional in the relevant field.',
+    },
+  ],
+};
+
+const arDisclaimer: LegalContent = {
+  title: 'إخلاء مسؤولية',
+  lastUpdated: '18 نوفمبر 2026',
+  sections: [
+    {
+      heading: 'معلومات عامة فقط',
+      body: 'جميع الحواسب والمحتوى في CalculatorPro مقدم لأغراض المعلومات والتعليم العام فقط، ولا يشكل بأي حال استشارة مهنية. ورغم أن نتائجنا دقيقة رياضياً بناءً على البيانات التي تدخلها، فهي تقديرات لا تأخذ ظروفك الشخصية في الاعتبار، ولا ينبغي أبداً اعتبارها بديلاً عن استشارة مختص مؤهل.',
+    },
+    {
+      heading: 'ليست نصيحة طبية أو صحية',
+      body: 'حاسبة مؤشر كتلة الجسم وحاسبة السعرات والعناصر الغذائية وكل المحتوى الصحي تُقدم لأغراض معلوماتية فقط. وهي ليست نصيحة طبية ولا بديلاً عن استشارة طبيب مؤهل أو أخصائي تغذية مسجل أو أي مقدم رعاية صحية مرخص. مؤشر كتلة الجسم تحديداً أداة فرز لها حدود معروفة: فهو لا يميز بين العضلات والدهون وقد يصنف الرياضيين وكبار السن والحوامل بشكل خاطئ. استشر دائماً مختصاً في الرعاية الصحية قبل بدء أي نظام غذائي أو برنامج تمارين أو خطة لإنقاص الوزن، أو قبل اتخاذ أي قرار بناءً على أي مؤشر صحي ينتج عن هذا الموقع.',
+    },
+    {
+      heading: 'ليست نصيحة مالية',
+      body: 'حاسبة الرهن العقاري وحاسبة القروض وحاسبة الفائدة المركبة وكل المحتوى المالي تُقدم لأغراض تعليمية فقط. وهي ليست استشارة مالية أو استثمارية أو ضريبية أو قانونية، ولا ينشأ عن استخدامها أي علاقة مع مستشار مالي. الدفعات المحسوبة وإجماليات الفائدة وتوقعات الاستثمار تقديرات مبنية على الأرقام التي تدخلها وافتراضات مثل سعر الفائدة الثابت؛ وستختلف النتائج الفعلية بسبب الرسوم والضرائب وتقلبات السوق وشروط المُقرض. قبل اتخاذ أي قرار بشأن الاقتراض أو الاستثمار أو شراء منزل، استشر مستشاراً مالياً مرخصاً أو محاسباً أو أي مختص مؤهل يمكنه تقييم وضعك الكامل.',
+    },
+    {
+      heading: 'لا مسؤولية عن القرارات المبنية على النتائج',
+      body: 'لا يتحمل CalculatorPro أي مسؤولية عن أي خسارة أو ضرر أو إزعاج ينشأ عن قرارات تُتخذ أو إجراءات تُت بناءً على نتائج أو محتوى هذا الموقع. استخدامك للحسابات يقع على مسؤوليتك الخاصة بالكامل. إذا اعتمدت على نتيجة ما، فذلك بتقديرك الخاص وعليك التحقق منها بشكل مستقل قبل التصرف بناءً عليها.',
+    },
+    {
+      heading: 'الدقة والتوفر',
+      body: 'نراجع صيغنا بعناية ونحدث المحتوى بانتظام، لكننا لا نضمن أن أي حساب أو مقال أو أداة كاملة أو خالية من الأخطاء، ولا أن الموقع سيكون متاحاً دائماً دون انقطاع. قد يتغير المحتوى دون إشعار مسبق.',
+    },
+    {
+      heading: 'استفسارات',
+      body: 'إذا لم تكن متأكداً من مدى ملاءمة أي نتيجة لوضعك، اسألنا عبر صفحة الاتصال بنا — أو الأفضل من ذلك، استشر مختصاً مرخصاً في المجال المعني.',
+    },
+  ],
+};
+
 const legalByLang: Record<LanguageCode, Record<LegalContentType, LegalContent>> = {
-  en: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
-  ar: { privacyPolicy: arPrivacyPolicy, termsOfService: arTermsOfService, aboutUs: arAboutUs },
-  es: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
-  fr: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
-  de: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs },
+  en: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
+  ar: { privacyPolicy: arPrivacyPolicy, termsOfService: arTermsOfService, aboutUs: arAboutUs, disclaimer: arDisclaimer },
+  es: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
+  fr: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
+  de: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
 };
 
 export function getLegalContent(type: LegalContentType, lang: LanguageCode): LegalContent {
@@ -281,3 +343,4 @@ export function getLegalContent(type: LegalContentType, lang: LanguageCode): Leg
 export const privacyPolicy = enPrivacyPolicy;
 export const termsOfService = enTermsOfService;
 export const aboutUs = enAboutUs;
+export const disclaimer = enDisclaimer;

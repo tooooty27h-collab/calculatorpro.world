@@ -37,5 +37,5 @@ export function getPrerenderRoutes(): string[] {
     '/calorie-calculator',
     '/area-calculator',
   ];
-  return ['/', '/blog', '/contact', ...calculators];
+  return ['/', '/blog', '/contact', '/disclaimer', ...calculators];
 }

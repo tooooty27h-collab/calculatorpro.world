@@ -8,6 +8,7 @@ export type Route =
   | { name: 'privacy' }
   | { name: 'terms' }
   | { name: 'about' }
+  | { name: 'disclaimer' }
   | { name: 'contact' };
 
 const CALCULATOR_ROUTES: Record<string, CalculatorId> = {
@@ -44,6 +45,7 @@ export function parsePath(pathname: string): Route {
   if (clean === 'privacy') return { name: 'privacy' };
   if (clean === 'terms') return { name: 'terms' };
   if (clean === 'about') return { name: 'about' };
+  if (clean === 'disclaimer') return { name: 'disclaimer' };
   if (clean === 'contact') return { name: 'contact' };
 
   if (clean.startsWith('blog/')) {
@@ -67,6 +69,7 @@ export function routeToPath(route: Route): string {
     case 'privacy': return '/privacy';
     case 'terms': return '/terms';
     case 'about': return '/about';
+    case 'disclaimer': return '/disclaimer';
     case 'contact': return '/contact';
     case 'calculator': return `/${CALCULATOR_PATHS[route.id]}`;
   }
@@ -103,6 +106,10 @@ const PAGE_META: Record<string, PageMeta> = {
   about: {
     title: 'About Us — Calculator Pro',
     description: 'Learn about Calculator Pro, our mission to provide free professional calculation tools in multiple languages, and our commitment to quality.',
+  },
+  disclaimer: {
+    title: 'Disclaimer — Calculator Pro',
+    description: 'Calculator Pro tools and content are for informational purposes only and are not medical, financial, or legal advice. Learn about the limitations of our calculators.',
   },
   contact: {
     title: 'Contact Us — Calculator Pro',

@@ -29,6 +29,7 @@ const de: Translation = {
       privacy: 'Datenschutz',
       contact: 'Kontakt',
       terms: 'Nutzungsbedingungen',
+      disclaimer: 'Haftungsausschluss',
       blog: 'Blog',
     },
   },

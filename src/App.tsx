@@ -175,6 +175,8 @@ function AppContent() {
     content = <LegalPage content={getLegalContent('termsOfService' as LegalContentType, lang)} />;
   } else if (route.name === 'about') {
     content = <LegalPage content={getLegalContent('aboutUs' as LegalContentType, lang)} />;
+  } else if (route.name === 'disclaimer') {
+    content = <LegalPage content={getLegalContent('disclaimer' as LegalContentType, lang)} />;
   } else if (route.name === 'contact') {
     content = <ContactPage />;
   } else {

@@ -29,6 +29,7 @@ const ar: Translation = {
       privacy: 'سياسة الخصوصية',
       contact: 'اتصل بنا',
       terms: 'شروط الاستخدام',
+      disclaimer: 'إخلاء مسؤولية',
       blog: 'المدونة',
     },
   },

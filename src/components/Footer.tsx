@@ -43,6 +43,7 @@ export function Footer() {
             <div className="flex flex-col gap-1">
               <a href="/privacy" className={linkClass}>{t.footer.links.privacy}</a>
               <a href="/terms" className={linkClass}>{t.footer.links.terms}</a>
+              <a href="/disclaimer" className={linkClass}>{t.footer.links.disclaimer}</a>
             </div>
           </div>
         </div>
