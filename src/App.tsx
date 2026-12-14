@@ -29,17 +29,39 @@ import {
 } from './lib/router';
 import { setCanonical, cleanAddressBar } from './lib/seo';
 
-function CalculatorView({ id, lang }: { id: CalculatorId; lang: LanguageCode }) {
+function CalculatorView({ id }: { id: CalculatorId }) {
   switch (id) {
-    case 'age': return <AgeCalculator lang={lang} />;
-    case 'gpa': return <GPACalculator lang={lang} />;
-    case 'bmi': return <BMICalculator lang={lang} />;
-    case 'mortgage': return <MortgageCalculator lang={lang} />;
-    case 'compound': return <CompoundCalculator lang={lang} />;
-    case 'loan': return <LoanCalculator lang={lang} />;
-    case 'calories': return <CaloriesCalculator lang={lang} />;
-    case 'geometry': return <GeometryCalculator lang={lang} />;
+    case 'age': return <AgeCalculator />;
+    case 'gpa': return <GPACalculator />;
+    case 'bmi': return <BMICalculator />;
+    case 'mortgage': return <MortgageCalculator />;
+    case 'compound': return <CompoundCalculator />;
+    case 'loan': return <LoanCalculator />;
+    case 'calories': return <CaloriesCalculator />;
+    case 'geometry': return <GeometryCalculator />;
   }
+}
+
+function NotFoundPage({ lang }: { lang: LanguageCode }) {
+  return (
+    <div className="animate-fade-in py-20 text-center">
+      <div className="mb-4 text-6xl font-bold text-brand-600">404</div>
+      <h1 className="mb-3 text-2xl font-bold text-slate-800 dark:text-white">
+        {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page not found'}
+      </h1>
+      <p className="mb-8 text-slate-500 dark:text-slate-400">
+        {lang === 'ar'
+          ? 'عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها.'
+          : 'Sorry, the page you are looking for does not exist or has been moved.'}
+      </p>
+      <a
+        href={lang === 'ar' ? '/ar/' : '/'}
+        className="inline-block rounded-xl bg-brand-600 px-8 py-3 font-semibold text-white shadow-lg transition hover:bg-brand-700"
+      >
+        {lang === 'ar' ? 'العودة إلى الرئيسية' : 'Back to home'}
+      </a>
+    </div>
+  );
 }
 
 function HomeView({ lang }: { lang: LanguageCode }) {
@@ -86,21 +108,19 @@ function CalculatorPage({ id, lang }: { id: CalculatorId; lang: LanguageCode }) 
 
   return (
     <div className="animate-fade-in">
-      <CalculatorView id={id} lang={lang} />
-      {article && <BlogArticleContent article={article} lang={lang} />}
+      <CalculatorView id={id} />
+      {article && <BlogArticleContent article={article} />}
     </div>
   );
 }
 
-function AppContent() {
+interface AppContentProps {
+  route: Route;
+  setRoute: (route: Route) => void;
+}
+
+function AppContent({ route, setRoute }: AppContentProps) {
   const { theme } = useApp();
-  const [route, setRoute] = useState<Route>(() =>
-    parsePath(
-      typeof window !== 'undefined'
-        ? (window as unknown as { __INITIAL_PATH__?: string }).__INITIAL_PATH__ ?? window.location.pathname
-        : (globalThis as unknown as { __SSR_PATH__?: string }).__SSR_PATH__ ?? '/',
-    ),
-  );
 
   useEffect(() => {
     if (theme === 'dark') {
@@ -117,7 +137,7 @@ function AppContent() {
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [setRoute]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -136,7 +156,7 @@ function AppContent() {
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
-  }, []);
+  }, [setRoute]);
 
   useEffect(() => {
     cleanAddressBar();
@@ -146,7 +166,6 @@ function AppContent() {
   useEffect(() => {
     const meta = getRouteMeta(route);
     document.title = meta.title;
-    setCanonical(window.location.pathname);
 
     let descTag = document.querySelector('meta[name="description"]');
     if (!descTag) {
@@ -164,20 +183,20 @@ function AppContent() {
   if (route.name === 'calculator') {
     content = <CalculatorPage id={route.id} lang={lang} />;
   } else if (route.name === 'blog') {
-    content = <BlogPage lang={lang} />;
+    content = <BlogPage />;
   } else if (route.name === 'blog-article') {
     const article = getArticleBySlug(route.slug, lang);
-    content = article ? <BlogArticlePage article={article} lang={lang} /> : <NotFoundPage lang={lang} />;
+    content = article ? <BlogArticlePage article={article} /> : <NotFoundPage lang={lang} />;
   } else if (route.name === 'privacy') {
-    content = <LegalPage content={getLegalContent('privacyPolicy' as LegalContentType, lang)} lang={lang} />;
+    content = <LegalPage content={getLegalContent('privacyPolicy' as LegalContentType, lang)} />;
   } else if (route.name === 'terms') {
-    content = <LegalPage content={getLegalContent('termsOfService' as LegalContentType, lang)} lang={lang} />;
+    content = <LegalPage content={getLegalContent('termsOfService' as LegalContentType, lang)} />;
   } else if (route.name === 'about') {
-    content = <LegalPage content={getLegalContent('aboutUs' as LegalContentType, lang)} lang={lang} />;
+    content = <LegalPage content={getLegalContent('aboutUs' as LegalContentType, lang)} />;
   } else if (route.name === 'disclaimer') {
-    content = <LegalPage content={getLegalContent('disclaimer' as LegalContentType, lang)} lang={lang} />;
+    content = <LegalPage content={getLegalContent('disclaimer' as LegalContentType, lang)} />;
   } else if (route.name === 'contact') {
-    content = <ContactPage lang={lang} />;
+    content = <ContactPage />;
   } else {
     content = <HomeView lang={lang} />;
   }
@@ -196,22 +215,17 @@ function AppContent() {
 }
 
 export default function App() {
-  return (
-    <AppInner />
-  );
-}
-
-function AppInner() {
-  const [initialRoute] = useState<Route>(() =>
+  const [route, setRoute] = useState<Route>(() =>
     parsePath(
       typeof window !== 'undefined'
-        ? window.location.pathname
+        ? (window as unknown as { __INITIAL_PATH__?: string }).__INITIAL_PATH__ ?? window.location.pathname
         : (globalThis as unknown as { __SSR_PATH__?: string }).__SSR_PATH__ ?? '/',
     ),
   );
+
   return (
-    <AppProvider lang={initialRoute.lang}>
-      <AppContent />
+    <AppProvider lang={route.lang}>
+      <AppContent route={route} setRoute={setRoute} />
     </AppProvider>
   );
 }
