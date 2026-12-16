@@ -17,7 +17,7 @@ import { BlogArticlePage } from './components/pages/BlogArticlePage';
 import { BlogArticleContent } from './components/pages/BlogArticleContent';
 import { LegalPage } from './components/pages/LegalPage';
 import { ContactPage } from './components/pages/ContactPage';
-import { getLegalContent, type LegalContentType } from './data/legalContent';
+import { getLegalContent } from './data/legalContent';
 import { getArticleBySlug } from './data/blogArticles';
 import {
   parsePath,
@@ -63,7 +63,6 @@ function NotFoundPage({ lang }: { lang: LanguageCode }) {
     </div>
   );
 }
-
 function HomeView({ lang }: { lang: LanguageCode }) {
   const { t } = useApp();
 
@@ -186,17 +185,19 @@ function AppContent({ route, setRoute }: AppContentProps) {
     content = <BlogPage />;
   } else if (route.name === 'blog-article') {
     const article = getArticleBySlug(route.slug, lang);
-    content = article ? <BlogArticlePage article={article} /> : <NotFoundPage lang={lang} />;
+    content = article ? <BlogArticlePage article={article} backPath={lang === 'ar' ? '/ar/blog' : '/blog'} /> : <NotFoundPage lang={lang} />;
   } else if (route.name === 'privacy') {
-    content = <LegalPage content={getLegalContent('privacyPolicy' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('privacyPolicy', lang)} homePath={lang === 'ar' ? '/ar/' : '/'} />;
   } else if (route.name === 'terms') {
-    content = <LegalPage content={getLegalContent('termsOfService' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('termsOfService', lang)} homePath={lang === 'ar' ? '/ar/' : '/'} />;
   } else if (route.name === 'about') {
-    content = <LegalPage content={getLegalContent('aboutUs' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('aboutUs', lang)} homePath={lang === 'ar' ? '/ar/' : '/'} />;
   } else if (route.name === 'disclaimer') {
-    content = <LegalPage content={getLegalContent('disclaimer' as LegalContentType, lang)} />;
+    content = <LegalPage content={getLegalContent('disclaimer', lang)} homePath={lang === 'ar' ? '/ar/' : '/'} />;
   } else if (route.name === 'contact') {
     content = <ContactPage />;
+  } else if (route.name === 'not-found') {
+    content = <NotFoundPage lang={lang} />;
   } else {
     content = <HomeView lang={lang} />;
   }

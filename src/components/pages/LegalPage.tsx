@@ -3,14 +3,15 @@ import { useApp } from '../AppContext';
 
 interface LegalPageProps {
   content: LegalContent;
+  homePath: string;
 }
 
-export function LegalPage({ content }: LegalPageProps) {
+export function LegalPage({ content, homePath }: LegalPageProps) {
   const { t } = useApp();
   return (
     <div className="animate-fade-in mx-auto max-w-3xl">
       <a
-        href="/"
+        href={homePath}
         className="mb-6 flex items-center gap-1.5 text-sm font-medium text-brand-600 transition hover:text-brand-700 dark:text-brand-400"
       >
         <svg className="h-4 w-4 flip-x" fill="none" stroke="currentColor" viewBox="0 0 24 24">

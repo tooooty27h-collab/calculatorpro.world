@@ -4,68 +4,66 @@ import { fileURLToPath } from 'url';
 
 const BASE_URL = 'https://calculatorpro.world';
 
+const KEEP_BLOG_SLUGS = [
+  'how-to-calculate-percentages-easily',
+  'understanding-compound-interest',
+  'bmi-and-healthy-weight',
+  'mortgage-payments-explained',
+  'gpa-tracking-strategies',
+  'loan-payoff-strategies',
+  'macro-nutrition-guide',
+  'home-renovation-math',
+  'math-in-everyday-life',
+];
+
+// { path, priority, changefreq } — English URL. Arabic alternates are added automatically.
 const entries = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
-  { path: '/mortgage-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/gpa-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/bmi-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/compound-interest-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/loan-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/calorie-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/age-calculator', priority: '0.8', changefreq: 'monthly' },
-  { path: '/area-calculator', priority: '0.8', changefreq: 'monthly' },
+  { path: '/age-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/gpa-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/bmi-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/mortgage-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/compound-interest-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/loan-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/calorie-calculator/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/area-calculator/', priority: '0.8', changefreq: 'monthly' },
   { path: '/blog/', priority: '0.7', changefreq: 'weekly' },
-  { path: '/blog/how-to-calculate-percentages-easily.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/importance-of-digital-calculators.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/understanding-compound-interest.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/bmi-and-healthy-weight.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/math-in-everyday-life.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/mortgage-payments-explained.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/gpa-tracking-strategies.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/loan-payoff-strategies.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/macro-nutrition-guide.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/home-renovation-math.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/navigating-the-complexities-of-credit-scores.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/tax-efficiency-strategies-for-beginners.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-hidden-risks-of-payday-loans.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/diversification-vs-market-timing.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-role-of-crypto-in-modern-banking.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-myth-of-spot-reduction.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/understanding-glycemic-index-variations.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-importance-of-micronutrient-density.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/hydration-and-cognitive-focus.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-science-of-muscle-hypertrophy.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/spatial-planning-for-compact-spaces.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-evolution-of-mathematical-symbols.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/game-theory-and-strategic-thinking.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-geometry-of-nature-fractals.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/applied-statistics-in-sports-analytics.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-psychology-of-procrastination.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-mathematics-of-music-theory.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/cryptography-from-caesar-to-blockchain.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/biological-clocks-and-circadian-rhythms.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/blog/the-economics-of-time-management.html', priority: '0.6', changefreq: 'monthly' },
-  { path: '/privacy.html', priority: '0.3', changefreq: 'yearly' },
-  { path: '/terms.html', priority: '0.3', changefreq: 'yearly' },
-  { path: '/about.html', priority: '0.5', changefreq: 'monthly' },
+  ...KEEP_BLOG_SLUGS.map((slug) => ({
+    path: `/blog/${slug}/`,
+    priority: '0.6',
+    changefreq: 'monthly',
+  })),
+  { path: '/about', priority: '0.5', changefreq: 'monthly' },
   { path: '/contact', priority: '0.5', changefreq: 'monthly' },
+  { path: '/privacy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/terms', priority: '0.3', changefreq: 'yearly' },
+  { path: '/disclaimer', priority: '0.3', changefreq: 'yearly' },
 ];
 
 const today = new Date().toISOString().split('T')[0];
 
-const urls = entries
-  .map(
-    (e) => `  <url>
-    <loc>${BASE_URL}${e.path}</loc>
+function urlEntry(path, lang, priority, changefreq) {
+  const loc = lang === 'ar' ? `${BASE_URL}/ar${path === '/' ? '/' : path}` : `${BASE_URL}${path}`;
+  const enAlt = `${BASE_URL}${path}`;
+  const arAlt = `${BASE_URL}/ar${path === '/' ? '/' : path}`;
+  return `  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enAlt}" />
+    <xhtml:link rel="alternate" hreflang="ar" href="${arAlt}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enAlt}" />
     <lastmod>${today}</lastmod>
-    <changefreq>${e.changefreq}</changefreq>
-    <priority>${e.priority}</priority>
-  </url>`,
-  )
-  .join('\n');
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+}
+
+const urls = [
+  ...entries.map((e) => urlEntry(e.path, 'en', e.priority, e.changefreq)),
+  ...entries.map((e) => urlEntry(e.path, 'ar', e.priority, e.changefreq)),
+].join('\n');
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;
@@ -76,4 +74,4 @@ mkdirSync(publicDir, { recursive: true });
 
 const outputPath = resolve(publicDir, 'sitemap.xml');
 writeFileSync(outputPath, sitemap, 'utf-8');
-console.log(`Sitemap generated at ${outputPath}`);
+console.log(`Sitemap generated at ${outputPath} (${entries.length * 2} URLs)`);

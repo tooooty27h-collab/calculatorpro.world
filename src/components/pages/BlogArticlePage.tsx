@@ -3,10 +3,11 @@ import { useApp } from '../AppContext';
 
 interface BlogArticlePageProps {
   article: BlogArticle;
+  backPath: string;
 }
 
-export function BlogArticlePage({ article }: BlogArticlePageProps) {
-  const { t, dir } = useApp();
+export function BlogArticlePage({ article, backPath }: BlogArticlePageProps) {
+  const { t } = useApp();
   const renderContent = (content: string) => {
     const lines = content.split('\n');
     const elements: React.ReactNode[] = [];
@@ -48,7 +49,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
   return (
     <div className="animate-fade-in mx-auto max-w-3xl">
       <a
-        href="/blog"
+        href={backPath}
         className="mb-6 flex items-center gap-1.5 text-sm font-medium text-brand-600 transition hover:text-brand-700 dark:text-brand-400"
       >
         <svg className="h-4 w-4 flip-x" fill="none" stroke="currentColor" viewBox="0 0 24 24">

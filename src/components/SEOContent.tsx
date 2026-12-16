@@ -19,9 +19,6 @@ const RELATED: Record<CalculatorId, CalculatorId[]> = {
 const RELATED_HEADING: Record<string, string> = {
   ar: 'حاسبات ذات صلة',
   en: 'Related Calculators',
-  es: 'Calculadoras relacionadas',
-  fr: 'Calculatrices associées',
-  de: 'Ähnliche Rechner',
 };
 
 interface SEOContentProps {
@@ -106,7 +103,7 @@ export function SEOContent({ calculatorId }: SEOContentProps) {
           {RELATED[calculatorId].map((id) => (
             <a
               key={id}
-              href={calculatorPath(id)}
+              href={calculatorPath(id, lang)}
               className="flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-brand-400 hover:bg-brand-50 dark:border-slate-600 dark:text-slate-200 dark:hover:border-brand-500 dark:hover:bg-brand-900/20"
             >
               <span aria-hidden="true">{CALCULATORS.find((c) => c.id === id)?.icon}</span>

@@ -5,6 +5,7 @@ import type { BlogArticle } from '../../data/blogArticles';
 export function BlogPage() {
   const { t, lang } = useApp();
   const articles = getArticleList(lang);
+  const blogPrefix = lang === 'ar' ? '/ar/blog' : '/blog';
 
   return (
     <div className="animate-fade-in">
@@ -16,17 +17,17 @@ export function BlogPage() {
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         {articles.map((article) => (
-          <ArticleCard key={article.slug} article={article} readMoreLabel={t.pages.readMore} />
+          <ArticleCard key={article.slug} article={article} readMoreLabel={t.pages.readMore} blogPrefix={blogPrefix} />
         ))}
       </div>
     </div>
   );
 }
 
-function ArticleCard({ article, readMoreLabel }: { article: BlogArticle; readMoreLabel: string }) {
+function ArticleCard({ article, readMoreLabel, blogPrefix }: { article: BlogArticle; readMoreLabel: string; blogPrefix: string }) {
   return (
     <a
-      href={`/blog/${article.slug}`}
+      href={`${blogPrefix}/${article.slug}`}
       className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 text-start transition hover:border-brand-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500"
     >
       <div className="mb-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">

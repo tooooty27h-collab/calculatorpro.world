@@ -11,7 +11,8 @@ export type Route =
   | { name: 'terms'; lang: LanguageCode }
   | { name: 'about'; lang: LanguageCode }
   | { name: 'disclaimer'; lang: LanguageCode }
-  | { name: 'contact'; lang: LanguageCode };
+  | { name: 'contact'; lang: LanguageCode }
+  | { name: 'not-found'; lang: LanguageCode };
 
 export function isArabic(pathname: string): boolean {
   return pathname === '/ar' || pathname.startsWith('/ar/');
@@ -70,7 +71,7 @@ export function parsePath(pathname: string): Route {
 
   if (CALCULATOR_ROUTES[clean]) return { name: 'calculator', id: CALCULATOR_ROUTES[clean], lang };
 
-  return { name: 'home', lang };
+  return { name: 'not-found', lang };
 }
 
 export function calculatorPath(id: CalculatorId, lang: LanguageCode = 'en'): string {
@@ -90,6 +91,7 @@ export function routeToPath(route: Route): string {
     case 'disclaimer': return `${prefix}/disclaimer`;
     case 'contact': return `${prefix}/contact`;
     case 'calculator': return calculatorPath(route.id, route.lang);
+    case 'not-found': return `${prefix}/404`;
   }
 }
 
@@ -104,6 +106,7 @@ export function routeToCanonical(route: Route): string {
     case 'disclaimer': return `${route.lang === 'ar' ? '/ar' : ''}/disclaimer`;
     case 'contact': return `${route.lang === 'ar' ? '/ar' : ''}/contact`;
     case 'calculator': return calculatorPath(route.id, route.lang);
+    case 'not-found': return `${route.lang === 'ar' ? '/ar' : ''}/404`;
   }
 }
 
@@ -112,8 +115,7 @@ export interface PageMeta {
   description: string;
 }
 
-const PAGE_META: Record<Exclude<Route['name'], 'calculator'>, Record<LanguageCode, PageMeta>> = {
-  home: {
+const PAGE_META: Record<Exclude<Route['name'], 'calculator' | 'blog-article'>, Record<LanguageCode, PageMeta>> = {  home: {
     en: {
       title: 'Calculator Pro — Free Professional Online Calculators',
       description: 'Eight free professional calculators: age, GPA, BMI, mortgage, compound interest, loan, calories, and geometry. Accurate results, no signup required.',
@@ -181,6 +183,16 @@ const PAGE_META: Record<Exclude<Route['name'], 'calculator'>, Record<LanguageCod
     ar: {
       title: 'اتصل بنا — حاسبة برو',
       description: 'تواصل مع فريق حاسبة برو عبر البريد الإلكتروني contact@calculatorpro.world أو من خلال نموذج الاتصال.',
+    },
+  },
+  'not-found': {
+    en: {
+      title: 'Page Not Found — Calculator Pro',
+      description: 'The page you are looking for does not exist. Explore our free online calculators for age, GPA, BMI, mortgage, loans, calories, and more.',
+    },
+    ar: {
+      title: 'الصفحة غير موجودة — حاسبة برو',
+      description: 'الصفحة التي تبحث عنها غير موجودة. استكشف حواسبنا المجانية للعمر والمعدل التراكمي وكتلة الجسم والرهن العقاري والقروض والسعرات.',
     },
   },
 };
@@ -270,6 +282,10 @@ const CALCULATOR_META: Record<CalculatorId, Record<LanguageCode, PageMeta>> = {
 
 export function getRouteMeta(route: Route): PageMeta {
   if (route.name === 'calculator') return CALCULATOR_META[route.id][route.lang];
+  if (route.name === 'blog-article') {
+    const suffix = route.lang === 'ar' ? ' — حاسبة برو' : ' — Calculator Pro';
+    return { title: `${route.slug}${suffix}`, description: PAGE_META.blog[route.lang].description };
+  }
   return PAGE_META[route.name][route.lang];
 }
 
