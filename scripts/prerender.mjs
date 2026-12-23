@@ -7,7 +7,7 @@ const distDir = resolve(__dirname, '..', 'dist');
 const ssrDir = resolve(__dirname, '..', 'dist-ssr');
 const SITE = 'https://calculatorpro.world';
 
-const ssrFiles = readdirSafe(ssrDir).filter((f) => f.startsWith('entry-prerender') && /\.m?js$/.test(f));
+const ssrFiles = readdirSafe(ssrDir).filter((f) => f.startsWith('entry-prerender') && /.m?js$/.test(f));
 if (ssrFiles.length === 0) {
   console.error('SSR bundle not found in dist-ssr');
   process.exit(1);

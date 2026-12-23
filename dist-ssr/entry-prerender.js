@@ -1,31 +1,14 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { renderToString } from "react-dom/server";
-import { createContext, useState, useEffect, useContext, useRef } from "react";
-const LANGUAGES = [
-  { code: "en", label: "English", nativeLabel: "English", flag: "🇬🇧", dir: "ltr" },
-  { code: "ar", label: "Arabic", nativeLabel: "العربية", flag: "🇸🇦", dir: "rtl" },
-  { code: "es", label: "Spanish", nativeLabel: "Español", flag: "🇪🇸", dir: "ltr" },
-  { code: "fr", label: "French", nativeLabel: "Français", flag: "🇫🇷", dir: "ltr" },
-  { code: "de", label: "German", nativeLabel: "Deutsch", flag: "🇩🇪", dir: "ltr" }
-];
-const CALCULATORS = [
-  { id: "age", icon: "📅" },
-  { id: "gpa", icon: "🎓" },
-  { id: "bmi", icon: "⚖️" },
-  { id: "mortgage", icon: "🏠" },
-  { id: "compound", icon: "📈" },
-  { id: "loan", icon: "💰" },
-  { id: "calories", icon: "🔥" },
-  { id: "geometry", icon: "📐" }
-];
+import { createContext, useState, useEffect, useContext } from "react";
 const en = {
   nav: {
     brand: "Calculator Pro",
-    tagline: "Advanced Multi-Language Calculators"
+    tagline: "Professional Calculators in English & Arabic"
   },
   hero: {
     title: "Professional Calculators for Every Need",
-    subtitle: "Eight powerful, precision-built calculators with full multi-language support. Calculate age, GPA, BMI, mortgage payments, compound interest, loans, calories, and geometry — all in one place.",
+    subtitle: "Eight powerful, precision-built calculators, fully available in English and Arabic. Calculate age, GPA, BMI, mortgage payments, compound interest, loans, calories, and geometry — all in one place.",
     cta: "Explore Calculators"
   },
   languageSwitcher: {
@@ -39,7 +22,7 @@ const en = {
   },
   footer: {
     rights: "All rights reserved.",
-    description: "Calculator Pro provides free, professional-grade calculation tools with full multi-language support for users worldwide.",
+    description: "Calculator Pro provides free, professional-grade calculation tools, fully available in English and Arabic.",
     columns: { calculators: "Calculators", pages: "Pages", legal: "Legal" },
     links: {
       home: "Home",
@@ -48,7 +31,8 @@ const en = {
       contact: "Contact",
       terms: "Terms of Service",
       disclaimer: "Disclaimer",
-      blog: "Blog"
+      blog: "Blog",
+      privacySettings: "Privacy settings"
     }
   },
   pages: {
@@ -575,11 +559,11 @@ The calculator uses π ≈ 3.14159 for all circle calculations, which is accurat
 const ar = {
   nav: {
     brand: "حاسبة برو",
-    tagline: "حواسب متقدمة متعددة اللغات"
+    tagline: "حواسب احترافية بالإنجليزية والعربية"
   },
   hero: {
     title: "حواسب احترافية لكل احتياجاتك",
-    subtitle: "ثماني حواسب قوية ومبنية بدقة مع دعم كامل للغات متعددة. احسب العمر، المعدل التراكمي، مؤشر كتلة الجسم، أقساط الرهن العقاري، الفائدة المركبة، القروض، السعرات الحرارية، والأشكال الهندسية — كل ذلك في مكان واحد.",
+    subtitle: "ثماني حواسب قوية ومبنية بدقة، متاحة بالكامل بالإنجليزية والعربية. احسب العمر، المعدل التراكمي، مؤشر كتلة الجسم، أقساط الرهن العقاري، الفائدة المركبة، القروض، السعرات الحرارية، والأشكال الهندسية — كل ذلك في مكان واحد.",
     cta: "استكشف الحواسب"
   },
   languageSwitcher: {
@@ -593,7 +577,7 @@ const ar = {
   },
   footer: {
     rights: "جميع الحقوق محفوظة.",
-    description: "تقدم حاسبة برو أدوات حساب مجانية بمستوى احترافي مع دعم كامل للغات متعددة للمستخدمين حول العالم.",
+    description: "تقدم حاسبة برو أدوات حساب مجانية بمستوى احترافي، متاحة بالكامل بالإنجليزية والعربية.",
     columns: { calculators: "الحاسبات", pages: "الصفحات", legal: "قانوني" },
     links: {
       home: "الرئيسية",
@@ -602,7 +586,8 @@ const ar = {
       contact: "اتصل بنا",
       terms: "شروط الاستخدام",
       disclaimer: "إخلاء مسؤولية",
-      blog: "المدونة"
+      blog: "المدونة",
+      privacySettings: "إعدادات الخصوصية"
     }
   },
   pages: {
@@ -1155,1671 +1140,11 @@ const ar = {
 - احتفظ بسجل بقياسات غرف منزلك لاستخدامها مستقبلاً عند التخطيط لأي تجديد أو شراء أثاث أو معدات.`
   }
 };
-const es = {
-  nav: {
-    brand: "Calculator Pro",
-    tagline: "Calculadoras Avanzadas Multilingües"
-  },
-  hero: {
-    title: "Calculadoras Profesionales para Cada Necesidad",
-    subtitle: "Ocho calculadoras potentes y de precisión con soporte multilingüe completo. Calcule edad, promedio académico (GPA), IMC, pagos hipotecarios, interés compuesto, préstamos, calorías y geometría — todo en un solo lugar.",
-    cta: "Explorar Calculadoras"
-  },
-  languageSwitcher: {
-    label: "Idioma"
-  },
-  cookie: {
-    message: 'Usamos cookies para mejorar su experiencia y servir anuncios personalizados de Google AdSense. Al hacer clic en "Aceptar todo", usted consiente el uso de cookies.',
-    acceptAll: "Aceptar Todo",
-    decline: "Solo Esenciales",
-    privacyLink: "Lea nuestra Política de Privacidad"
-  },
-  footer: {
-    rights: "Todos los derechos reservados.",
-    description: "Calculator Pro ofrece herramientas de cálculo gratuitas de nivel profesional con soporte multilingüe completo para usuarios de todo el mundo.",
-    columns: { calculators: "Calculadoras", pages: "Páginas", legal: "Legal" },
-    links: {
-      home: "Inicio",
-      about: "Acerca de",
-      privacy: "Política de Privacidad",
-      contact: "Contacto",
-      terms: "Términos de Servicio",
-      disclaimer: "Aviso Legal",
-      blog: "Blog"
-    }
-  },
-  pages: {
-    blogTitle: "Blog Educativo",
-    blogSubtitle: "Artículos detallados sobre matemáticas, finanzas, salud y herramientas de cálculo para mejorar sus conocimientos.",
-    backToBlog: "Volver al Blog",
-    readMore: "Leer Más",
-    faqTitle: "Preguntas Frecuentes",
-    contactTitle: "Contáctenos",
-    contactSubtitle: "Bienvenido a sus preguntas, sugerencias y comentarios. Complete el formulario y le responderemos lo antes posible.",
-    lastUpdated: "Última actualización"
-  },
-  calculators: {
-    age: {
-      name: "Calculadora de Edad y Fechas",
-      shortDesc: "Calcule su edad exacta, convierta fechas hijri-gregorianas y descubra su signo zodiacal.",
-      description: "Calcule su edad exacta en años, meses y días. Convierta entre los calendarios hijri y gregoriano, descubra el día de la semana en que nació, los días hasta su próximo cumpleaños y su signo zodiacal."
-    },
-    gpa: {
-      name: "Calculadora de Promedio Académico (GPA)",
-      shortDesc: "Registre cursos, créditos y calificaciones para calcular su promedio semestral y acumulado.",
-      description: "Un registro académico dinámico. Ingrese múltiples cursos, créditos y calificaciones en letras para calcular su promedio semestral y acumulado (GPA) en tiempo real."
-    },
-    bmi: {
-      name: "Calculadora de IMC y Peso Ideal",
-      shortDesc: "Calcule su IMC con unidades métricas o imperiales y un indicador codificado por colores.",
-      description: "Admite unidades métricas (cm/kg) e imperiales (lbs/pulgadas) con un indicador visual codificado por colores. Muestra la clasificación del IMC y sugiere un rango de peso ideal."
-    },
-    mortgage: {
-      name: "Calculadora de Hipoteca",
-      shortDesc: "Calcule pagos mensuales, intereses totales y consulte tablas de amortización.",
-      description: "Ingrese el precio de la propiedad, el pago inicial, la tasa de interés y el plazo del préstamo. Obtenga el pago mensual, los intereses totales y una tabla de amortización completa."
-    },
-    compound: {
-      name: "Calculadora de Interés Compuesto",
-      shortDesc: "Proyecte el crecimiento de su patrimonio con una inversión inicial y aportaciones mensuales.",
-      description: "Ingrese la inversión inicial, las aportaciones mensuales, la tasa de interés anual y los años para proyectar el crecimiento de su patrimonio a lo largo del tiempo."
-    },
-    loan: {
-      name: "Calculadora de Préstamos",
-      shortDesc: "Calculadora genérica de cuotas mensuales (EMI) con desglose total de pagos.",
-      description: "Una calculadora de cuotas mensuales versátil. Ingrese el monto del préstamo, la tasa de interés y el plazo para obtener su pago mensual y un desglose completo."
-    },
-    calories: {
-      name: "Calculadora de Calorías y Macronutrientes",
-      shortDesc: "Calcule sus necesidades calóricas diarias según su nivel de actividad y metas de peso.",
-      description: "Determine sus necesidades calóricas diarias según su nivel de actividad y metas de peso, con un desglose de macronutrientes para proteínas, carbohidratos y grasas."
-    },
-    geometry: {
-      name: "Calculadora de Área y Geometría",
-      shortDesc: "Calculadora rápida de área para las principales figuras geométricas.",
-      description: "Calcule el área y el perímetro de las principales figuras geométricas, incluidos rectángulos, triángulos, círculos, trapecios, paralelogramos y cuadrados."
-    }
-  },
-  age: {
-    title: "Calculadora de Edad y Fechas",
-    birthDate: "Fecha de Nacimiento",
-    targetDate: "Fecha Objetivo",
-    calculate: "Calcular Edad",
-    results: {
-      age: "Su Edad",
-      years: "Años",
-      months: "Meses",
-      days: "Días",
-      totalDays: "Días Totales",
-      totalWeeks: "Semanas Totales",
-      totalMonths: "Meses Totales",
-      birthWeekday: "Día de Nacimiento",
-      daysToBirthday: "Días para el Próximo Cumpleaños",
-      zodiacSign: "Signo Zodiacal",
-      zodiacSymbol: "Símbolo"
-    },
-    hijriConverter: {
-      title: "Conversor Hijri ↔ Gregoriano",
-      fromGregorian: "Gregoriano → Hijri",
-      fromHijri: "Hijri → Gregoriano",
-      gregorianDate: "Fecha Gregoriana",
-      hijriDate: "Fecha Hijri",
-      result: "Resultado",
-      convert: "Convertir"
-    },
-    zodiacs: ["Capricornio", "Acuario", "Piscis", "Aries", "Tauro", "Géminis", "Cáncer", "Leo", "Virgo", "Libra", "Escorpio", "Sagitario"],
-    weekdays: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
-  },
-  gpa: {
-    title: "Calculadora de Promedio Académico (GPA)",
-    courseName: "Nombre del Curso",
-    credits: "Créditos",
-    grade: "Calificación",
-    addCourse: "Añadir Curso",
-    removeCourse: "Eliminar",
-    semesterGPA: "Promedio Semestral",
-    cumulativeGPA: "Promedio Acumulado",
-    totalCredits: "Créditos Totales",
-    emptyState: "Añada su primer curso para comenzar a calcular su promedio.",
-    gradeScale: "Escala de Calificaciones",
-    grades: {
-      "A+": "A+ (4.0)",
-      "A": "A (4.0)",
-      "A-": "A- (3.7)",
-      "B+": "B+ (3.3)",
-      "B": "B (3.0)",
-      "B-": "B- (2.7)",
-      "C+": "C+ (2.3)",
-      "C": "C (2.0)",
-      "C-": "C- (1.7)",
-      "D+": "D+ (1.3)",
-      "D": "D (1.0)",
-      "F": "F (0.0)"
-    }
-  },
-  bmi: {
-    title: "Calculadora de IMC y Peso Ideal",
-    unitSystem: "Sistema de Unidades",
-    metric: "Métrico (cm/kg)",
-    imperial: "Imperial (ft/lbs)",
-    height: "Altura",
-    weight: "Peso",
-    feet: "Pies",
-    inches: "Pulgadas",
-    lbs: "Libras",
-    cm: "cm",
-    kg: "kg",
-    calculate: "Calcular IMC",
-    yourBMI: "Su IMC",
-    classification: "Clasificación",
-    idealWeight: "Rango de Peso Ideal",
-    classifications: {
-      underweight: "Bajo Peso",
-      normal: "Peso Normal",
-      overweight: "Sobrepeso",
-      obese: "Obesidad"
-    }
-  },
-  mortgage: {
-    title: "Calculadora de Hipoteca",
-    propertyPrice: "Precio de la Propiedad",
-    downPayment: "Pago Inicial",
-    interestRate: "Tasa de Interés Anual (%)",
-    loanTerm: "Plazo del Préstamo",
-    years: "Años",
-    calculate: "Calcular Hipoteca",
-    monthlyPayment: "Pago Mensual",
-    totalInterest: "Intereses Totales Pagados",
-    totalPaid: "Monto Total Pagado",
-    loanAmount: "Monto del Préstamo",
-    amortization: "Tabla de Amortización",
-    month: "Mes",
-    principal: "Capital",
-    interest: "Interés",
-    balance: "Saldo Restante",
-    payment: "Pago"
-  },
-  compound: {
-    title: "Calculadora de Interés Compuesto",
-    initialInvestment: "Inversión Inicial",
-    monthlyContribution: "Aportación Mensual",
-    annualRate: "Tasa de Interés Anual (%)",
-    years: "Periodo de Inversión (Años)",
-    calculate: "Calcular Crecimiento",
-    futureValue: "Valor Futuro",
-    totalContributions: "Aportaciones Totales",
-    totalInterest: "Intereses Totales Ganados",
-    growthChart: "Proyección de Crecimiento",
-    year: "Año",
-    balance: "Saldo"
-  },
-  loan: {
-    title: "Calculadora de Préstamos",
-    loanAmount: "Monto del Préstamo",
-    interestRate: "Tasa de Interés Anual (%)",
-    loanTerm: "Plazo del Préstamo",
-    months: "Meses",
-    years: "Años",
-    calculate: "Calcular Préstamo",
-    monthlyPayment: "Pago Mensual (Cuota)",
-    totalPayment: "Pago Total",
-    totalInterest: "Intereses Totales",
-    breakdown: "Desglose de Pagos"
-  },
-  calories: {
-    title: "Calculadora de Calorías y Macronutrientes",
-    gender: "Género",
-    male: "Hombre",
-    female: "Mujer",
-    age: "Edad",
-    weight: "Peso (kg)",
-    height: "Altura (cm)",
-    activityLevel: "Nivel de Actividad",
-    goal: "Meta de Peso",
-    calculate: "Calcular Calorías",
-    dailyCalories: "Necesidades Calóricas Diarias",
-    bmr: "Tasa Metabólica Basal (TMB)",
-    tdee: "Gasto Energético Diario Total (TDEE)",
-    protein: "Proteínas",
-    carbs: "Carbohidratos",
-    fats: "Grasas",
-    activityLevels: {
-      sedentary: "Sedentario (poco o ningún ejercicio)",
-      light: "Ligeramente Activo (1-3 días/semana)",
-      moderate: "Moderadamente Activo (3-5 días/semana)",
-      active: "Muy Activo (6-7 días/semana)",
-      veryActive: "Extra Activo (trabajo físico + ejercicio)"
-    },
-    goals: {
-      lose: "Bajar de Peso",
-      maintain: "Mantener Peso",
-      gain: "Subir de Peso"
-    }
-  },
-  geometry: {
-    title: "Calculadora de Área y Geometría",
-    selectShape: "Seleccione una Figura",
-    rectangle: "Rectángulo",
-    triangle: "Triángulo",
-    circle: "Círculo",
-    trapezoid: "Trapecio",
-    parallelogram: "Paralelogramo",
-    square: "Cuadrado",
-    calculate: "Calcular",
-    area: "Área",
-    perimeter: "Perímetro",
-    length: "Longitud",
-    width: "Ancho",
-    base: "Base",
-    height: "Altura",
-    radius: "Radio",
-    side: "Lado",
-    sideA: "Lado A",
-    sideB: "Lado B"
-  },
-  seoGuides: {
-    age: `## Calculadora de Edad y Fechas — Guía Completa
-
-### ¿Qué es la Calculadora de Edad y Fechas?
-
-La Calculadora de Edad y Fechas es una herramienta de precisión diseñada para calcular su edad exacta en años, meses y días desde su fecha de nacimiento hasta cualquier fecha objetivo. Más allá del simple cálculo de la edad, esta herramienta también convierte fechas entre los calendarios hijri (islámico lunar) y gregoriano (solar), identifica el día de la semana en que nació, cuenta los días restantes hasta su próximo cumpleaños y determina su signo zodiacal según su fecha de nacimiento. Es una utilidad todo en uno para cualquier persona que necesite información detallada sobre fechas y edad, ya sea para uso personal, profesional o administrativo.
-
-### Por qué es importante
-
-Conocer su edad exacta es útil para mucho más que celebrar cumpleaños. Es esencial para documentos legales, solicitudes de visa, cálculos de seguros, planificación de la jubilación y verificaciones de elegibilidad para diversos programas gubernamentales e institucionales. Muchos trámites requieren que indique su edad precisa en años, meses y días, y un error de un solo día puede retrasar todo un proceso. El conversor hijri-gregoriano es especialmente valioso para usuarios de países islámicos o para quienes trabajan con ambos sistemas de calendario, como profesionales de recursos humanos, gestores documentales y comunidades musulmanas en diáspora. Conocer su signo zodiacal es un interés cultural muy popular en muchas sociedades, mientras que saber el día de la semana en que nació añade un detalle personal curioso y divertido. Además, la función de cuenta regresiva hasta el próximo cumpleaños resulta práctica para planificar celebraciones, reservar locales con antelación o preparar regalos sin dejarse sorprender por la fecha.
-
-### La fórmula matemática
-
-El cálculo de la edad funciona comparando la fecha de nacimiento con la fecha objetivo paso a paso:
-
-1. **Años** = Año objetivo − Año de nacimiento (reste 1 si el cumpleaños aún no ha ocurrido este año)
-2. **Meses** = Meses restantes después de contabilizar los años completos
-3. **Días** = Días restantes después de contabilizar los meses completos
-
-Para los totales, se cuentan todos los días entre ambas fechas, incluidos los años bisiestos cuando proceda.
-
-**Ejemplo resuelto:** Si su fecha de nacimiento es el 15 de marzo de 1995 y la fecha objetivo es el 10 de septiembre de 2026:
-- Años: 2026 − 1995 = 31, pero el 15 de marzo ya ha pasado, así que los años completos = 31
-- Meses: Del 15 de marzo al 10 de septiembre = 5 meses completos (abril, mayo, junio, julio, agosto)
-- Días: Resto del 10 de septiembre − 15 de marzo = 26 días (después de contabilizar los meses)
-- Días totales = 31 × 365 + días bisiestos ≈ 11.510 días
-
-Para la conversión hijri, el calendario hijri es un calendario lunar con 354 o 355 días por año, aproximadamente once días menos que el calendario gregoriano. La conversión aproximada utiliza la relación: **1 año gregoriano ≈ 1,03069 años hijri**. Esta diferencia acumulativa significa que las fechas hijri se desplazan cada año respecto a las gregorianas, por lo que una herramienta de conversión precisa es indispensable.
-
-### Consejos prácticos
-
-- Siempre verifique dos veces la fecha de nacimiento ingresada — un solo día de diferencia puede cambiar los resultados del día de la semana y del signo zodiacal.
-- Use el conversor hijri para festividades islámicas, observancias religiosas y documentos oficiales en países como Arabia Saudita, Egipto o Emiratos Árabes Unidos.
-- La función de "días para el próximo cumpleaños" es ideal para planificar celebraciones, reservar restaurantes o seguir hitos personales.
-- Su signo zodiacal se determina por el mes y día de nacimiento, no por el año — permanece igual toda su vida, así que solo necesita calcularlo una vez.
-- Si trabaja con fechas históricas, recuerde que los calendarios no siempre estuvieron sincronizados; verifique el contexto histórico cuando sea relevante.`,
-    gpa: `## Calculadora de Promedio Académico (GPA) — Guía Completa
-
-### ¿Qué es la Calculadora de Promedio Académico?
-
-La Calculadora de GPA (Promedio de Calificaciones, por sus siglas en inglés Grade Point Average) es una herramienta académica dinámica que permite a los estudiantes ingresar múltiples cursos, sus horas de crédito y calificaciones en letras para calcular tanto el promedio semestral como el acumulado en tiempo real. Admite la escala de calificación estándar de 4.0 utilizada por la mayoría de las universidades y colegios del mundo, incluyendo las variaciones con signos más y menos que refinan el valor de cada nota. La interfaz permite añadir y eliminar cursos libremente, de modo que puede ajustar su carga académica en cualquier momento y ver al instante cómo cada cambio afecta su promedio general.
-
-### Por qué es importante
-
-Su promedio académico es una de las métricas más importantes de su carrera estudiantil. Determina su situación académica, la elegibilidad para becas y ayudas financieras, las admisiones a programas de posgrado, oportunidades de intercambio universitario e incluso las oportunidades laborales en campos competitivos donde los empleadores solicitan el expediente académico. Llevar un seguimiento de su promedio durante el semestre le ayuda a entender cómo cada calificación impacta su desempeño general y le motiva a mantener o mejorar su posición antes de que sea demasiado tarde. Muchos estudiantes no se dan cuenta de que un solo curso con calificación baja puede arrastrar un promedio acumulado construido durante varios semestres, por lo que proyectar el impacto con antelación es una estrategia esencial para la planificación académica a largo plazo.
-
-### La fórmula matemática
-
-El GPA se calcula como un promedio ponderado de los puntos de calificación, donde el peso de cada curso es su número de créditos:
-
-**GPA = Σ (Puntos de Calificación × Créditos) ÷ Σ Créditos**
-
-Esto significa que un curso de 4 créditos tiene el doble de peso que uno de 2 créditos, por lo que su calificación afecta proporcionalmente más al promedio final.
-
-**Ejemplo resuelto:** Suponga que tiene tres cursos:
-- Matemáticas: 4 créditos, calificación A (4.0) → 4.0 × 4 = 16,0
-- Inglés: 3 créditos, calificación B+ (3.3) → 3.3 × 3 = 9,9
-- Historia: 3 créditos, calificación A− (3.7) → 3.7 × 3 = 11,1
-
-Puntos de calificación totales = 16,0 + 9,9 + 11,1 = 37,0
-Créditos totales = 4 + 3 + 3 = 10
-GPA = 37,0 ÷ 10 = **3,70**
-
-### Consejos prácticos
-
-- Ingrese todos sus cursos al inicio del semestre para proyectar su promedio antes de los exámenes finales y saber qué nota mínima necesita en cada asignatura.
-- Use la función de promedio acumulado incluyendo cursos de semestres anteriores para tener una visión completa de su trayectoria.
-- Recuerde que los cursos con más créditos tienen un mayor impacto en su promedio — priorícelos al distribuir su tiempo de estudio.
-- Verifique la escala de calificación específica de su institución, ya que algunas universidades usan las calificaciones con signo más/menos de forma diferente o aplican porcentajes distintos.
-- Si está postulando a un posgrado en el extranjero, confirme si la escala de su institución se convierte directamente o si necesita una equivalencia oficial.`,
-    bmi: `## Calculadora de IMC y Peso Ideal — Guía Completa
-
-### ¿Qué es la Calculadora de IMC y Peso Ideal?
-
-La Calculadora de IMC (Índice de Masa Corporal) y Peso Ideal es una herramienta de evaluación de salud que calcula su índice de masa corporal utilizando unidades métricas (centímetros y kilogramos) o imperiales (pies y libras). Proporciona un indicador visual codificado por colores que muestra su clasificación de IMC de un vistazo y sugiere un rango saludable de peso ideal basado en su altura. La herramienta está diseñada para ser accesible tanto para profesionales de la salud como para el público general, y permite alternar entre sistemas de unidades con un solo clic, lo que la hace útil para personas de cualquier país sin necesidad de conversiones manuales.
-
-### Por qué es importante
-
-El IMC es una herramienta de cribado ampliamente utilizada en todo el mundo para identificar si una persona tiene bajo peso, un peso saludable, sobrepeso u obesidad. Aunque no es una herramienta de diagnóstico definitiva, proporciona una instantánea rápida y útil de su peso en relación con su altura, y es el estándar que emplean organizaciones como la Organización Mundial de la Salud para clasificar el estado ponderal de las poblaciones. Mantener un IMC dentro del rango normal se asocia con un menor riesgo de enfermedades crónicas como cardiopatías, diabetes tipo 2, hipertensión arterial y ciertos tipos de cáncer. Conocer su rango de peso ideal le da una meta concreta y realista, en lugar de perseguir un número arbitrario que puede no ser saludable para su complexión corporal particular.
-
-### La fórmula matemática
-
-**Métrico:** IMC = Peso (kg) ÷ Altura (m)²
-
-**Imperial:** IMC = 703 × Peso (lbs) ÷ Altura (pulgadas)²
-
-La clasificación estándar de la OMS es:
-- Bajo peso: IMC < 18,5
-- Peso normal: IMC 18,5–24,9
-- Sobrepeso: IMC 25,0–29,9
-- Obesidad: IMC ≥ 30,0
-
-**Ejemplo resuelto (métrico):** Si pesa 70 kg y mide 175 cm (1,75 m):
-- IMC = 70 ÷ (1,75)² = 70 ÷ 3,0625 = **22,86**
-- Clasificación: Peso Normal (18,5–24,9)
-
-**Rango de peso ideal** para 1,75 m:
-- Límite inferior: 18,5 × 3,0625 = 56,7 kg
-- Límite superior: 24,9 × 3,0625 = 76,3 kg
-
-### Consejos prácticos
-
-- El IMC no distingue entre músculo y grasa — los atletas y culturistas pueden tener un IMC alto pero estar perfectamente sanos debido a su mayor masa muscular.
-- Use el rango de peso ideal como guía, no como un objetivo estricto — la composición corporal importa más que un solo número en la báscula.
-- Combine el IMC con la medición de la circunferencia de la cintura para una imagen de salud más completa, ya que la grasa abdominal conlleva mayores riesgos metabólicos.
-- Si su IMC está fuera del rango normal, consulte a un profesional de la salud para obtener consejos personalizados antes de iniciar cualquier dieta o programa de ejercicio.
-- Las personas mayores pueden tolerar un IMC ligeramente más alto sin los mismos riesgos asociados a edades más tempranas, por lo que el contexto individual siempre es relevante.`,
-    mortgage: `## Calculadora de Hipoteca — Guía Completa
-
-### ¿Qué es la Calculadora de Hipoteca?
-
-La Calculadora de Hipoteca es una herramienta financiera que calcula su pago hipotecario mensual basado en el precio de la propiedad, el pago inicial, la tasa de interés anual y el plazo del préstamo. También calcula los intereses totales pagados durante la vida del préstamo y genera una tabla de amortización completa que muestra cómo se divide cada pago entre capital e intereses mes a mes. Esta tabla es especialmente reveladora, ya que permite ver cómo en los primeros años la mayor parte de cada pago se destina a intereses, mientras que el capital apenas se reduce, un fenómeno que sorprende a muchos compradores primerizos.
-
-### Por qué es importante
-
-Comprar una vivienda es una de las decisiones financieras más importantes que la mayoría de las personas tomará jamás, y suele implicar un compromiso de pago de décadas. Conocer su pago mensual con antelación le ayuda a presupuestar de forma eficaz, comparar ofertas de préstamos de diferentes bancos y determinar cuánta vivienda puede permitirse realmente sin comprometer su calidad de vida. La tabla de amortización revela cuántos intereses paga a lo largo del tiempo y cómo los pagos adicionales o anticipados pueden ahorrarle miles de dólares. Sin una calculadora como esta, es fácil subestimar el costo real de una hipoteca, ya que el precio de la propiedad es solo una parte del total que terminará pagando una vez sumados los intereses durante veinte o treinta años.
-
-### La fórmula matemática
-
-El pago mensual se calcula utilizando la fórmula estándar de amortización de préstamos:
-
-**M = P × [r(1+r)^n] ÷ [(1+r)^n − 1]**
-
-Donde:
-- M = Pago mensual
-- P = Monto del préstamo (precio de la propiedad − pago inicial)
-- r = Tasa de interés mensual (tasa anual ÷ 12 ÷ 100)
-- n = Número total de pagos (años × 12)
-
-**Ejemplo resuelto:** Precio de la propiedad = $300.000, pago inicial = $60.000 (20%), tasa = 5%, plazo = 30 años:
-- P = $240.000
-- r = 0,05 ÷ 12 = 0,004167
-- n = 360
-- M = 240.000 × [0,004167 × (1,004167)^360] ÷ [(1,004167)^360 − 1]
-- M ≈ **$1.288,37** por mes
-- Total pagado = $1.288,37 × 360 = $463.813
-- Intereses totales = $463.813 − $240.000 = **$223.813**
-
-### Consejos prácticos
-
-- Un pago inicial más grande reduce el monto del préstamo y puede eliminar la necesidad de seguro hipotecario privado (PMI), lo que reduce su pago mensual.
-- Incluso pequeñas diferencias en la tasa de interés se componen significativamente a lo largo de 30 años — compare entre varios prestamistas y no se quede con la primera oferta.
-- Hacer un pago adicional al año, o dividir su pago mensual en dos quincenas, puede reducir varios años de su hipoteca y ahorrar miles en intereses.
-- Use la tabla de amortización para ver exactamente cuándo su patrimonio acumulado comienza a crecer de forma significativa, ya que los primeros años son mayoritariamente intereses.
-- Considere los costos de cierre, impuestos y seguros al calcular cuánta vivienda puede permitirse, no solo el precio de la propiedad.`,
-    compound: `## Calculadora de Interés Compuesto — Guía Completa
-
-### ¿Qué es la Calculadora de Interés Compuesto?
-
-La Calculadora de Interés Compuesto proyecta el valor futuro de una inversión basándose en un depósito inicial, aportaciones mensuales regulares, una tasa de interés anual y la duración de la inversión. Muestra cómo crece su patrimonio a lo largo del tiempo gracias al poder del interés compuesto — generando rendimientos no solo sobre el capital inicial, sino también sobre los intereses acumulados que se van reinvirtiendo periodo tras periodo. La calculadora presenta un gráfico de proyección de crecimiento que permite visualizar de forma intuitiva cómo el patrimonio se acelera con el paso de los años, un concepto que resulta mucho más impactante cuando se ve en forma de curva ascendente que cuando se describe solo con palabras.
-
-### Por qué es importante
-
-El interés compuesto suele llamarse la "octava maravilla del mundo" por su efecto dramático en el patrimonio a largo plazo. Entender cómo las aportaciones pequeñas y constantes crecen a lo largo de décadas es la base de la planificación de la jubilación, el ahorro universitario y de cualquier meta financiera a largo plazo. Esta calculadora hace visible y práctico ese crecimiento, permitiendo comparar escenarios con diferentes aportaciones, tasas de retorno y horizontes temporales. Muchas personas subestiman cuánto pueden acumular empezando temprano con cantidades modestas, y sobreestiman lo que pueden lograr empezando tarde con cantidades grandes. Visualizar la diferencia es el primer paso para tomar decisiones financieras informadas y realistas que se alineen con sus metas de vida.
-
-### La fórmula matemática
-
-El valor futuro de una inversión con aportaciones mensuales se calcula como:
-
-**VF = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) ÷ (r/n)]**
-
-Donde:
-- VF = Valor futuro
-- P = Inversión inicial (capital)
-- r = Tasa de interés anual (en decimal)
-- n = Periodos de capitalización por año (12 para mensual)
-- t = Número de años
-- PMT = Aportación mensual
-
-**Ejemplo resuelto:** Inversión inicial = $10.000, aportación mensual = $500, tasa = 7%, años = 20:
-- P = 10.000, PMT = 500, r = 0,07, n = 12, t = 20
-- VF = 10.000 × (1 + 0,07/12)^(12×20) + 500 × [((1 + 0,07/12)^(12×20) − 1) ÷ (0,07/12)]
-- VF ≈ 10.000 × 3,970 + 500 × 254,33
-- VF ≈ 39.700 + 127.165 = **$166.865**
-- Aportaciones totales = 10.000 + (500 × 240) = $130.000
-- Intereses totales ganados = $36.865
-
-### Consejos prácticos
-
-- Empiece temprano — cuanto antes comience, más tiempo tendrá el interés compuesto para actuar; diez años de diferencia pueden duplicar su resultado final.
-- Incluso las aportaciones mensuales pequeñas se acumulan de forma espectacular a lo largo de 20 años o más, así que no espere a tener "suficiente" para empezar.
-- Reinvierta los dividendos e intereses automáticamente para maximizar la capitalización y no caer en la tentación de retirar las ganancias.
-- Use esta calculadora para comparar diferentes escenarios antes de comprometerse con un plan de inversión, variando la tasa de retorno y el plazo.
-- Recuerde que la inflación reduce el poder adquisitivo del valor futuro, así que considere usar una tasa de retorno realista después de inflación para sus proyecciones.`,
-    loan: `## Calculadora de Préstamos — Guía Completa
-
-### ¿Qué es la Calculadora de Préstamos?
-
-La Calculadora de Préstamos es una calculadora versátil de cuotas mensuales (EMI, por sus siglas en inglés Equated Monthly Installment) que calcula el pago mensual para cualquier tipo de préstamo — personal, de automóvil, estudiantil o empresarial — basándose en el monto del préstamo, la tasa de interés anual y el plazo del préstamo. Proporciona un desglose completo del pago total, los intereses totales y la proporción de cada pago que se destina al capital frente a los intereses. Esta información es fundamental para entender el costo real del préstamo más allá del monto nominal que se solicita, ya que los intereses pueden representar una porción sustancial del total pagado durante todo el plazo.
-
-### Por qué es importante
-
-Antes de solicitar cualquier préstamo, es esencial entender exactamente cuál será su obligación mensual y cuánto costará realmente el préstamo durante todo su plazo. Muchos prestatarios se centran únicamente en el monto que reciben y en la cuota mensual, sin calcular el costo total incluidos los intereses, y se sorprenden al descubrir que un préstamo de $20.000 puede costar $24.000 o más al final del plazo. Esta calculadora le ayuda a comparar ofertas de préstamos de diferentes entidades, decidir el plazo adecuado según su capacidad de pago y presupuestar el reembolso sin sorpresas. Le permite tomar decisiones de endeudamiento informadas y evitar comprometerse con cuotas que podrían volverse insostenibles si sus circunstancias financieras cambian.
-
-### La fórmula matemática
-
-La fórmula de la cuota mensual es la misma que la de la hipoteca:
-
-**EMI = P × [r(1+r)^n] ÷ [(1+r)^n − 1]**
-
-Donde:
-- EMI = Cuota Mensual Equivalente
-- P = Monto del préstamo (capital)
-- r = Tasa de interés mensual (tasa anual ÷ 12 ÷ 100)
-- n = Número total de cuotas mensuales
-
-**Ejemplo resuelto:** Préstamo = $20.000, tasa = 8% anual, plazo = 5 años (60 meses):
-- P = 20.000
-- r = 0,08 ÷ 12 = 0,006667
-- n = 60
-- EMI = 20.000 × [0,006667 × (1,006667)^60] ÷ [(1,006667)^60 − 1]
-- EMI ≈ **$405,53** por mes
-- Pago total = $405,53 × 60 = $24.332
-- Intereses totales = $24.332 − $20.000 = **$4.332**
-
-### Consejos prácticos
-
-- Los plazos de préstamo más cortos implican pagos mensuales más altos pero significativamente menos intereses totales; evalúe qué equilibrio le conviene.
-- Compare las tasas de varios prestamistas — incluso una diferencia del 1% puede ahorrarle cientos de dólares a lo largo del préstamo.
-- Tenga en cuenta cualquier comisión por apertura, seguro o comisión por cancelación anticipada que pueda no estar reflejado en la tasa de interés anunciada.
-- Use esta calculadora para probar diferentes escenarios antes de visitar a un prestamista, de modo que llegue con una idea clara de lo que puede permitirse.
-- Considere la posibilidad de realizar pagos anticipados cuando su situación financiera lo permita, ya que reducirán el capital y los intereses totales del préstamo.`,
-    calories: `## Calculadora de Calorías y Macronutrientes — Guía Completa
-
-### ¿Qué es la Calculadora de Calorías y Macronutrientes?
-
-La Calculadora de Calorías y Macronutrientes determina sus necesidades calóricas diarias utilizando la ecuación de Mifflin-St Jeor para la Tasa Metabólica Basal (TMB) y aplica un multiplicador de actividad para estimar su Gasto Energético Diario Total (TDEE). Luego ajusta las calorías según su meta de peso — bajar, mantener o subir — y proporciona un desglose de macronutrientes para proteínas, carbohidratos y grasas. Esta herramienta es ideal tanto para deportistas que buscan optimizar su composición corporal como para personas que comienzan su camino hacia una alimentación más consciente y necesitan un punto de partida cuantitativo basado en su fisionomía y estilo de vida.
-
-### Por qué es importante
-
-Ya sea que su objetivo sea perder peso, mantenerlo o ganar masa muscular, entender sus necesidades calóricas diarias es la base de cualquier plan de nutrición eficaz. Consumir demasiadas o muy pocas calorías puede descarrilar su progreso y, en algunos casos, afectar su salud metabólica. El desglose de macronutrientes garantiza que obtenga el equilibrio adecuado de nutrientes para respaldar sus metas — proteínas para el mantenimiento y crecimiento muscular, carbohidratos para la energía y grasas para la salud hormonal y la absorción de vitaminas liposolubles. Sin estos cálculos, es fácil comer de forma intuitiva pero ineficaz, subestimando o sobreestimando la ingesta real y frustrándose al no ver resultados.
-
-### La fórmula matemática
-
-**TMB (Mifflin-St Jeor):**
-- Hombres: TMB = 10 × peso(kg) + 6,25 × altura(cm) − 5 × edad + 5
-- Mujeres: TMB = 10 × peso(kg) + 6,25 × altura(cm) − 5 × edad − 161
-
-**TDEE = TMB × Multiplicador de Actividad:**
-- Sedentario: 1,2
-- Ligeramente activo: 1,375
-- Moderadamente activo: 1,55
-- Muy activo: 1,725
-- Extra activo: 1,9
-
-**Ajustes según la meta:** Bajar = TDEE − 500, Mantener = TDEE, Subir = TDEE + 500
-
-**Ejemplo resuelto:** Un hombre de 30 años, 80 kg, 180 cm, moderadamente activo:
-- TMB = 10 × 80 + 6,25 × 180 − 5 × 30 + 5 = 800 + 1125 − 150 + 5 = 1.780 kcal
-- TDEE = 1.780 × 1,55 = **2.759 kcal**
-- Para bajar de peso: 2.759 − 500 = 2.259 kcal/día
-- Macronutrientes (40% carbohidratos, 30% proteínas, 30% grasas):
-  - Proteínas: 2.259 × 0,30 ÷ 4 = 169 g
-  - Carbohidratos: 2.259 × 0,40 ÷ 4 = 226 g
-  - Grasas: 2.259 × 0,30 ÷ 9 = 75 g
-
-### Consejos prácticos
-
-- Registre su ingesta de alimentos durante al menos una semana con una app de seguimiento para ver cómo se compara con sus necesidades calculadas.
-- Ajuste las calorías de forma gradual, en incrementos de 100 a 200 kcal — los cambios grandes y repentinos pueden ser insostenibles y provocar efecto rebote.
-- La proteína es el macronutriente más saciante — priorícela si su objetivo es perder peso, ya que le ayudará a sentirse satisfecho con menos calorías.
-- Recalcule sus necesidades cada pocos meses a medida que cambie su peso y nivel de actividad, ya que un cuerpo más ligero requiere menos energía.
-- Las fórmulas son estimaciones; use los resultados como punto de partida y ajústelos según su progreso real durante varias semanas.`,
-    geometry: `## Calculadora de Área y Geometría — Guía Completa
-
-### ¿Qué es la Calculadora de Área y Geometría?
-
-La Calculadora de Área y Geometría es una herramienta práctica que calcula rápidamente el área y el perímetro de seis figuras geométricas comunes: rectángulos, triángulos, círculos, trapecios, paralelogramos y cuadrados. Simplemente seleccione una figura, ingrese las dimensiones requeridas y obtenga resultados instantáneos y precisos. Es una utilidad versátil pensada para estudiantes, profesionales y aficionados al bricolaje que necesitan resultados fiables sin tener que recordar fórmulas de memoria o buscarlas cada vez que se enfrentan a un cálculo de superficie en su día a día.
-
-### Por qué es importante
-
-Los cálculos geométricos son esenciales en la construcción, el diseño de interiores, el paisajismo, la pintura, la instalación de suelos y innumerables proyectos de bricolaje y reforma. Ya sea que esté calculando cuánta pintura necesita para una pared, cuánto suelo comprar para una habitación, cuántos azulejos cubrirán una superficie circular o el área de un jardín triangular, esta calculadora ahorra tiempo y reduce los errores que podrían provocar desperdicio de materiales o excesos en el presupuesto. En proyectos profesionales, un error de cálculo de área puede traducirse en pedidos insuficientes de material que retrasan la obra, o en excedentes que inflan los costos sin necesidad. Tener una herramienta de cálculo a mano elimina ese riesgo y aporta confianza en cada estimación.
-
-### Las fórmulas matemáticas
-
-**Rectángulo:** Área = largo × ancho, Perímetro = 2 × (largo + ancho)
-**Triángulo:** Área = ½ × base × altura, Perímetro = a + b + c
-**Círculo:** Área = π × r², Perímetro (circunferencia) = 2 × π × r
-**Trapecio:** Área = ½ × (a + b) × h
-**Paralelogramo:** Área = base × altura
-**Cuadrado:** Área = lado², Perímetro = 4 × lado
-
-**Ejemplo resuelto (Rectángulo):** Una habitación mide 4,5 m × 3,2 m:
-- Área = 4,5 × 3,2 = **14,4 m²**
-- Perímetro = 2 × (4,5 + 3,2) = **15,4 m**
-- Si el suelo cuesta $15/m², total = 14,4 × 15 = **$216**
-
-**Ejemplo resuelto (Círculo):** Un jardín circular con radio de 3 m:
-- Área = π × 3² = 3,14159 × 9 = **28,27 m²**
-- Circunferencia = 2 × π × 3 = **18,85 m**
-
-### Consejos prácticos
-
-- Siempre mida dos veces antes de calcular — los pequeños errores de medición se acumulan y pueden causar grandes desviaciones en el resultado final.
-- Añada un 10% extra de material para desperdicio al usar cálculos de área para compras de pintura, suelo o tela, ya que siempre hay recortes y mermas.
-- Para figuras irregulares, divídalas en figuras más simples (rectángulos y triángulos) y calcule cada una por separado, luego sume los resultados.
-- Recuerde que π ≈ 3,14159 para la verificación manual de los cálculos circulares, y que el diámetro es el doble del radio si solo dispone de esa medida.
-- Conserve las unidades consistentes: si mide en metros, el área resultante estará en metros cuadrados; mezclar unidades es la causa más común de errores.`
-  }
-};
-const fr = {
-  nav: {
-    brand: "Calculator Pro",
-    tagline: "Calculatrices Avancées Multilingues"
-  },
-  hero: {
-    title: "Calculatrices Professionnelles pour Tous les Besoins",
-    subtitle: "Huit calculatrices puissantes et précises avec une prise en charge multilingue complète. Calculez l'âge, le GPA, l'IMC, les mensualités hypothécaires, les intérêts composés, les prêts, les calories et la géométrie — le tout au même endroit.",
-    cta: "Explorer les Calculatrices"
-  },
-  languageSwitcher: {
-    label: "Langue"
-  },
-  cookie: {
-    message: "Nous utilisons des cookies pour améliorer votre expérience et diffuser des annonces personnalisées Google AdSense. En cliquant sur « Tout accepter », vous consentez à notre utilisation des cookies.",
-    acceptAll: "Tout Accepter",
-    decline: "Essentiels Uniquement",
-    privacyLink: "Lire notre Politique de Confidentialité"
-  },
-  footer: {
-    rights: "Tous droits réservés.",
-    description: "Calculator Pro propose des outils de calcul gratuits de qualité professionnelle avec une prise en charge multilingue complète pour les utilisateurs du monde entier.",
-    columns: { calculators: "Calculatrices", pages: "Pages", legal: "Mentions légales" },
-    links: {
-      home: "Accueil",
-      about: "À propos",
-      privacy: "Politique de Confidentialité",
-      contact: "Contact",
-      terms: "Conditions d'Utilisation",
-      disclaimer: "Avertissement",
-      blog: "Blog"
-    }
-  },
-  pages: {
-    blogTitle: "Blog Éducatif",
-    blogSubtitle: "Articles détaillés sur les mathématiques, les finances, la santé et les outils de calcul.",
-    backToBlog: "Retour au Blog",
-    readMore: "Lire Plus",
-    faqTitle: "Questions Fréquentes",
-    contactTitle: "Contactez-nous",
-    contactSubtitle: "Nous accueillons vos questions, suggestions et commentaires. Remplissez le formulaire et nous vous répondrons rapidement.",
-    lastUpdated: "Dernière mise à jour"
-  },
-  calculators: {
-    age: {
-      name: "Calculatrice d'Âge et de Date",
-      shortDesc: "Calculez l'âge exact, convertissez les dates hégiriennes-grégoriennes, découvrez votre signe du zodiaque.",
-      description: "Calculez votre âge exact en années, mois et jours. Convertissez entre les calendriers hégirien et grégorien, découvrez le jour de votre naissance, les jours avant votre prochain anniversaire et votre signe du zodiaque."
-    },
-    gpa: {
-      name: "Calculatrice de GPA",
-      shortDesc: "Suivez les cours, les crédits et les notes pour calculer le GPA semestriel et cumulatif.",
-      description: "Un outil académique dynamique. Saisissez plusieurs cours, crédits et notes alphabétiques pour calculer votre GPA semestriel et cumulatif en temps réel."
-    },
-    bmi: {
-      name: "Calculatrice d'IMC et de Poids Idéal",
-      shortDesc: "Calculez l'IMC avec des unités métriques ou impériales et une jauge visuelle codée par couleurs.",
-      description: "Prend en charge les unités métriques (cm/kg) et impériales (lbs/pouces) avec une jauge visuelle codée par couleurs. Affiche la classification de l'IMC et suggère une plage de poids idéal."
-    },
-    mortgage: {
-      name: "Calculatrice Hypothécaire",
-      shortDesc: "Calculez les mensualités, les intérêts totaux et consultez le tableau d'amortissement.",
-      description: "Saisissez le prix du bien, la mise de fonds, le taux d'intérêt et la durée du prêt. Obtenez la mensualité, les intérêts totaux et un tableau d'amortissement complet."
-    },
-    compound: {
-      name: "Calculatrice d'Intérêts Composés",
-      shortDesc: "Projetez la croissance de votre patrimoine avec un investissement initial et des versements mensuels.",
-      description: "Saisissez l'investissement initial, les versements mensuels, le taux d'intérêt annuel et le nombre d'années pour projeter la croissance de votre patrimoine dans le temps."
-    },
-    loan: {
-      name: "Calculatrice de Prêt",
-      shortDesc: "Calculatrice de mensualité (EMI) générique avec détail complet du remboursement.",
-      description: "Une calculatrice de mensualité polyvalente. Saisissez le montant du prêt, le taux d'intérêt et la durée pour obtenir votre mensualité et un détail complet."
-    },
-    calories: {
-      name: "Calculatrice de Calories et de Macros",
-      shortDesc: "Calculez vos besoins caloriques quotidiens selon votre niveau d'activité et vos objectifs de poids.",
-      description: "Déterminez vos besoins caloriques quotidiens selon votre niveau d'activité et vos objectifs de poids, avec une répartition des macronutriments pour les protéines, les glucides et les lipides."
-    },
-    geometry: {
-      name: "Calculatrice d'Aire et de Géométrie",
-      shortDesc: "Calculatrice d'aire rapide pour les principales formes géométriques.",
-      description: "Calculez l'aire et le périmètre des principales formes géométriques, notamment les rectangles, les triangles, les cercles, les trapèzes, les parallélogrammes et les carrés."
-    }
-  },
-  age: {
-    title: "Calculatrice d'Âge et de Date",
-    birthDate: "Date de Naissance",
-    targetDate: "Date Cible",
-    calculate: "Calculer l'Âge",
-    results: {
-      age: "Votre Âge",
-      years: "Années",
-      months: "Mois",
-      days: "Jours",
-      totalDays: "Jours Totals",
-      totalWeeks: "Semaines Totales",
-      totalMonths: "Mois Totaux",
-      birthWeekday: "Jour de Naissance",
-      daysToBirthday: "Jours avant le Prochain Anniversaire",
-      zodiacSign: "Signe du Zodiaque",
-      zodiacSymbol: "Symbole"
-    },
-    hijriConverter: {
-      title: "Convertisseur Hégirien ↔ Grégorien",
-      fromGregorian: "Grégorien → Hégirien",
-      fromHijri: "Hégirien → Grégorien",
-      gregorianDate: "Date Grégorienne",
-      hijriDate: "Date Hégirienne",
-      result: "Résultat",
-      convert: "Convertir"
-    },
-    zodiacs: ["Capricorne", "Verseau", "Poissons", "Bélier", "Taureau", "Gémeaux", "Cancer", "Lion", "Vierge", "Balance", "Scorpion", "Sagittaire"],
-    weekdays: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"]
-  },
-  gpa: {
-    title: "Calculatrice de GPA",
-    courseName: "Nom du Cours",
-    credits: "Crédits",
-    grade: "Note",
-    addCourse: "Ajouter un Cours",
-    removeCourse: "Supprimer",
-    semesterGPA: "GPA Semestriel",
-    cumulativeGPA: "GPA Cumulatif",
-    totalCredits: "Crédits Totaux",
-    emptyState: "Ajoutez votre premier cours pour commencer à calculer votre GPA.",
-    gradeScale: "Échelle de Notes",
-    grades: {
-      "A+": "A+ (4.0)",
-      "A": "A (4.0)",
-      "A-": "A- (3.7)",
-      "B+": "B+ (3.3)",
-      "B": "B (3.0)",
-      "B-": "B- (2.7)",
-      "C+": "C+ (2.3)",
-      "C": "C (2.0)",
-      "C-": "C- (1.7)",
-      "D+": "D+ (1.3)",
-      "D": "D (1.0)",
-      "F": "F (0.0)"
-    }
-  },
-  bmi: {
-    title: "Calculatrice d'IMC et de Poids Idéal",
-    unitSystem: "Système d'Unités",
-    metric: "Métrique (cm/kg)",
-    imperial: "Impérial (pi/lbs)",
-    height: "Taille",
-    weight: "Poids",
-    feet: "Pieds",
-    inches: "Pouces",
-    lbs: "Livres",
-    cm: "cm",
-    kg: "kg",
-    calculate: "Calculer l'IMC",
-    yourBMI: "Votre IMC",
-    classification: "Classification",
-    idealWeight: "Plage de Poids Idéal",
-    classifications: {
-      underweight: "Insuffisant",
-      normal: "Poids Normal",
-      overweight: "Surpoids",
-      obese: "Obésité"
-    }
-  },
-  mortgage: {
-    title: "Calculatrice Hypothécaire",
-    propertyPrice: "Prix du Bien",
-    downPayment: "Mise de Fonds",
-    interestRate: "Taux d'Intérêt Annuel (%)",
-    loanTerm: "Durée du Prêt",
-    years: "Années",
-    calculate: "Calculer l'Hypothèque",
-    monthlyPayment: "Mensualité",
-    totalInterest: "Intérêts Totaux Payés",
-    totalPaid: "Montant Total Payé",
-    loanAmount: "Montant du Prêt",
-    amortization: "Tableau d'Amortissement",
-    month: "Mois",
-    principal: "Capital",
-    interest: "Intérêts",
-    balance: "Solde Restant",
-    payment: "Paiement"
-  },
-  compound: {
-    title: "Calculatrice d'Intérêts Composés",
-    initialInvestment: "Investissement Initial",
-    monthlyContribution: "Versement Mensuel",
-    annualRate: "Taux d'Intérêt Annuel (%)",
-    years: "Durée d'Investissement (Années)",
-    calculate: "Calculer la Croissance",
-    futureValue: "Valeur Future",
-    totalContributions: "Versements Totaux",
-    totalInterest: "Intérêts Totaux Gagnés",
-    growthChart: "Projection de Croissance",
-    year: "Année",
-    balance: "Solde"
-  },
-  loan: {
-    title: "Calculatrice de Prêt",
-    loanAmount: "Montant du Prêt",
-    interestRate: "Taux d'Intérêt Annuel (%)",
-    loanTerm: "Durée du Prêt",
-    months: "Mois",
-    years: "Années",
-    calculate: "Calculer le Prêt",
-    monthlyPayment: "Mensualité (EMI)",
-    totalPayment: "Paiement Total",
-    totalInterest: "Intérêts Totaux",
-    breakdown: "Détail du Paiement"
-  },
-  calories: {
-    title: "Calculatrice de Calories et de Macros",
-    gender: "Genre",
-    male: "Homme",
-    female: "Femme",
-    age: "Âge",
-    weight: "Poids (kg)",
-    height: "Taille (cm)",
-    activityLevel: "Niveau d'Activité",
-    goal: "Objectif de Poids",
-    calculate: "Calculer les Calories",
-    dailyCalories: "Besoins Caloriques Quotidiens",
-    bmr: "Métabolisme de Base (BMR)",
-    tdee: "Dépense Énergétique Quotidienne Totale (TDEE)",
-    protein: "Protéines",
-    carbs: "Glucides",
-    fats: "Lipides",
-    activityLevels: {
-      sedentary: "Sédentaire (peu ou pas d'exercice)",
-      light: "Légèrement Actif (1-3 jours/semaine)",
-      moderate: "Modérément Actif (3-5 jours/semaine)",
-      active: "Très Actif (6-7 jours/semaine)",
-      veryActive: "Extrêmement Actif (métier physique + exercice)"
-    },
-    goals: {
-      lose: "Perdre du Poids",
-      maintain: "Maintenir le Poids",
-      gain: "Prendre du Poids"
-    }
-  },
-  geometry: {
-    title: "Calculatrice d'Aire et de Géométrie",
-    selectShape: "Sélectionner une Forme",
-    rectangle: "Rectangle",
-    triangle: "Triangle",
-    circle: "Cercle",
-    trapezoid: "Trapèze",
-    parallelogram: "Parallélogramme",
-    square: "Carré",
-    calculate: "Calculer",
-    area: "Aire",
-    perimeter: "Périmètre",
-    length: "Longueur",
-    width: "Largeur",
-    base: "Base",
-    height: "Hauteur",
-    radius: "Rayon",
-    side: "Côté",
-    sideA: "Côté A",
-    sideB: "Côté B"
-  },
-  seoGuides: {
-    age: `## Calculatrice d'Âge et de Date — Guide Complet
-
-### Qu'est-ce que la Calculatrice d'Âge et de Date ?
-
-La Calculatrice d'Âge et de Date est un outil de précision conçu pour calculer votre âge exact en années, mois et jours, de votre date de naissance jusqu'à n'importe quelle date cible. Au-delà du simple calcul de l'âge, cet outil convertit également les dates entre les calendriers hégirien (lunaire islamique) et grégorien (solaire), identifie le jour de la semaine où vous êtes né, compte les jours restants avant votre prochain anniversaire et détermine votre signe du zodiaque en fonction de votre date de naissance.
-
-### Pourquoi c'est important
-
-Connaître votre âge exact est utile pour bien plus que la célébration des anniversaires. C'est essentiel pour les documents juridiques, les demandes de visa, les calculs d'assurance, la planification de la retraite et les vérifications d'éligibilité à divers programmes. Le convertisseur hégirien-grégorien est particulièrement précieux pour les utilisateurs des pays islamiques ou ceux qui travaillent avec les deux systèmes de calendrier. Comprendre votre signe du zodiaque relève d'un intérêt culturel populaire, tandis que connaître le jour de la semaine de votre naissance ajoute une touche personnelle amusante.
-
-### La Formule Mathématique
-
-Le calcul de l'âge fonctionne en comparant la date de naissance à la date cible :
-
-1. **Années** = Année cible − Année de naissance (soustrayez 1 si l'anniversaire n'est pas encore passé cette année)
-2. **Mois** = Mois restants après prise en compte des années complètes
-3. **Jours** = Jours restants après prise en compte des mois complets
-
-**Exemple Concret :** Si votre date de naissance est le 15 mars 1995 et que la date cible est le 10 septembre 2026 :
-- Années : 2026 − 1995 = 31, mais le 15 mars est passé, donc années complètes = 31
-- Mois : Du 15 mars au 10 septembre = 5 mois complets (avril, mai, juin, juillet, août)
-- Jours : 10 septembre − 15 mars restant = 26 jours (après prise en compte des mois)
-- Jours totaux = 31 × 365 + jours bissextiles ≈ 11 510 jours
-
-Pour la conversion hégirienne, le calendrier hégirien est un calendrier lunaire avec 354 ou 355 jours par an. La conversion approximative utilise le ratio : **1 année grégorienne ≈ 1,03069 année hégirienne**.
-
-### Conseils Pratiques
-
-- Vérifiez toujours la saisie de votre date de naissance — un jour d'écart peut modifier les résultats du jour de la semaine et du zodiaque.
-- Utilisez le convertisseur hégirien pour les fêtes islamiques, les observances religieuses et les documents officiels dans des pays comme l'Arabie Saoudite.
-- La fonction « jours avant le prochain anniversaire » est idéale pour planifier des célébrations ou suivre des étapes importantes.
-- Votre signe du zodiaque est déterminé par le mois et le jour de naissance, non par l'année — il reste le même tout au long de votre vie.`,
-    gpa: `## Calculatrice de GPA — Guide Complet
-
-### Qu'est-ce que la Calculatrice de GPA ?
-
-La Calculatrice de GPA (Moyenne Pondérée Cumulative) est un outil académique dynamique qui permet aux étudiants de saisir plusieurs cours, leurs heures de crédit et leurs notes alphabétiques pour calculer à la fois le GPA semestriel et le GPA cumulatif en temps réel. Elle prend en charge l'échelle de notation standard sur 4.0 utilisée par la plupart des universités et collèges dans le monde entier.
-
-### Pourquoi c'est important
-
-Votre GPA est l'une des métriques les plus importantes de votre parcours académique. Il détermine votre statut académique, votre éligibilité aux bourses, votre admission aux études supérieures et même vos perspectives d'emploi dans des domaines compétitifs. Suivre votre GPA tout au long du semestre vous aide à comprendre comment chaque note impacte votre performance globale et vous motive à maintenir ou améliorer votre niveau.
-
-### La Formule Mathématique
-
-Le GPA est calculé comme une moyenne pondérée des points de note :
-
-**GPA = Σ (Points de Note × Crédits) ÷ Σ Crédits**
-
-**Exemple Concret :** Supposons que vous ayez trois cours :
-- Mathématiques : 4 crédits, note A (4.0) → 4.0 × 4 = 16.0
-- Anglais : 3 crédits, note B+ (3.3) → 3.3 × 3 = 9.9
-- Histoire : 3 crédits, note A− (3.7) → 3.7 × 3 = 11.1
-
-Total des points de note = 16.0 + 9.9 + 11.1 = 37.0
-Total des crédits = 4 + 3 + 3 = 10
-GPA = 37.0 ÷ 10 = **3.70**
-
-### Conseils Pratiques
-
-- Saisissez tous vos cours au début du semestre pour projeter votre GPA avant les examens finaux.
-- Utilisez la fonction GPA cumulatif en incluant les cours des semestres précédents.
-- N'oubliez pas que les cours à crédits plus élevés ont un impact plus important sur votre GPA — donnez-leur la priorité.
-- Vérifiez l'échelle de notation spécifique de votre établissement, car certains utilisent les notes plus/moins différemment.`,
-    bmi: `## Calculatrice d'IMC et de Poids Idéal — Guide Complet
-
-### Qu'est-ce que la Calculatrice d'IMC et de Poids Idéal ?
-
-La Calculatrice d'IMC (Indice de Masse Corporelle) et de Poids Idéal est un outil d'évaluation de santé qui calcule votre indice de masse corporelle en utilisant soit des unités métriques (centimètres/kilogrammes) soit des unités impériales (pieds/livres). Elle fournit une jauge visuelle codée par couleurs affichant votre classification d'IMC et suggère une plage de poids idéal saine basée sur votre taille.
-
-### Pourquoi c'est important
-
-L'IMC est un outil de dépistage largement utilisé pour identifier si une personne est en insuffisance pondérale, à un poids sain, en surpoids ou en obésité. Bien qu'il ne s'agisse pas d'un outil de diagnostic, il offre un aperçu rapide et utile de votre poids par rapport à votre taille. Maintenir un IMC sain est associé à un risque réduit de maladies chroniques telles que les maladies cardiaques, le diabète de type 2 et l'hypertension artérielle.
-
-### La Formule Mathématique
-
-**Métrique :** IMC = Poids (kg) ÷ Taille (m)²
-
-**Impérial :** IMC = 703 × Poids (lbs) ÷ Taille (pouces)²
-
-**Exemple Concret (Métrique) :** Si vous pesez 70 kg et mesurez 175 cm (1,75 m) :
-- IMC = 70 ÷ (1,75)² = 70 ÷ 3,0625 = **22,86**
-- Classification : Poids Normal (18,5–24,9)
-
-**Plage de Poids Idéal** pour 1,75 m :
-- Limite inférieure : 18,5 × 3,0625 = 56,7 kg
-- Limite supérieure : 24,9 × 3,0625 = 76,3 kg
-
-### Conseils Pratiques
-
-- L'IMC ne distingue pas les muscles des graisses — les sportifs peuvent avoir un IMC élevé tout en étant parfaitement en bonne santé.
-- Utilisez la plage de poids idéal comme guide, pas comme un objectif strict — la composition corporelle compte plus qu'un seul chiffre.
-- Combinez l'IMC avec le tour de taille pour une image plus complète de votre santé.
-- Si votre IMC sort de la plage normale, consultez un professionnel de la santé pour des conseils personnalisés.`,
-    mortgage: `## Calculatrice Hypothécaire — Guide Complet
-
-### Qu'est-ce que la Calculatrice Hypothécaire ?
-
-La Calculatrice Hypothécaire est un outil financier qui calcule votre mensualité hypothécaire en fonction du prix du bien, de la mise de fonds, du taux d'intérêt annuel et de la durée du prêt. Elle calcule également les intérêts totaux payés sur la durée du prêt et génère un tableau d'amortissement complet montrant comment chaque paiement est réparti entre le capital et les intérêts.
-
-### Pourquoi c'est important
-
-Acheter une maison est l'une des plus importantes décisions financières que la plupart des gens prendront jamais. Comprendre votre mensualité vous aide à budgétiser efficacement, à comparer les offres de prêt et à déterminer combien de maison vous pouvez vraiment vous permettre. Le tableau d'amortissement révèle combien d'intérêts vous payez au fil du temps et comment des paiements supplémentaires peuvent vous faire économiser des milliers.
-
-### La Formule Mathématique
-
-La mensualité est calculée en utilisant la formule standard d'amortissement de prêt :
-
-**M = P × [r(1+r)^n] ÷ [(1+r)^n − 1]**
-
-Où :
-- M = Mensualité
-- P = Montant du prêt (prix du bien − mise de fonds)
-- r = Taux d'intérêt mensuel (taux annuel ÷ 12 ÷ 100)
-- n = Nombre total de paiements (années × 12)
-
-**Exemple Concret :** Prix du bien = 300 000 $, mise de fonds = 60 000 $ (20 %), taux = 5 %, durée = 30 ans :
-- P = 240 000 $
-- r = 0,05 ÷ 12 = 0,004167
-- n = 360
-- M = 240 000 × [0,004167 × (1,004167)^360] ÷ [(1,004167)^360 − 1]
-- M ≈ **1 288,37 $** par mois
-- Total payé = 1 288,37 × 360 = 463 813 $
-- Intérêts totaux = 463 813 − 240 000 = **223 813 $**
-
-### Conseils Pratiques
-
-- Une mise de fonds plus importante réduit votre montant de prêt et peut éliminer l'assurance hypothécaire privée (PMI).
-- Même de petites différences de taux d'intérêt se composent de manière significative sur 30 ans — comparez plusieurs offres.
-- Effectuer un paiement supplémentaire par an peut réduire votre hypothèque de plusieurs années.
-- Utilisez le tableau d'amortissement pour voir exactement quand votre capital s'accumule de manière significative.`,
-    compound: `## Calculatrice d'Intérêts Composés — Guide Complet
-
-### Qu'est-ce que la Calculatrice d'Intérêts Composés ?
-
-La Calculatrice d'Intérêts Composés projette la valeur future d'un investissement basé sur un dépôt initial, des versements mensuels réguliers, un taux d'intérêt annuel et la durée de l'investissement. Elle montre comment votre patrimoine croît au fil du temps grâce à la puissance des intérêts composés — gagner des rendements non seulement sur votre capital, mais aussi sur les intérêts accumulés.
-
-### Pourquoi c'est important
-
-Les intérêts composés sont souvent appelés la « huitième merveille du monde » en raison de leur effet dramatique sur la richesse à long terme. Comprendre comment de petites contributions régulières croissent sur des décennies est le fondement de la planification de la retraite, de l'épargne pour les études et de tout objectif financier à long terme. Cette calculatrice rend cette croissance visible et exploitable.
-
-### La Formule Mathématique
-
-La valeur future d'un investissement avec des versements mensuels est calculée comme suit :
-
-**FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) ÷ (r/n)]**
-
-Où :
-- FV = Valeur future
-- P = Investissement initial (capital)
-- r = Taux d'intérêt annuel (en décimales)
-- n = Périodes de composition par an (12 pour mensuel)
-- t = Nombre d'années
-- PMT = Versement mensuel
-
-**Exemple Concret :** Investissement initial = 10 000 $, versement mensuel = 500 $, taux = 7 %, années = 20 :
-- P = 10 000, PMT = 500, r = 0,07, n = 12, t = 20
-- FV = 10 000 × (1 + 0,07/12)^(12×20) + 500 × [((1 + 0,07/12)^(12×20) − 1) ÷ (0,07/12)]
-- FV ≈ 10 000 × 3,970 + 500 × 254,33
-- FV ≈ 39 700 + 127 165 = **166 865 $**
-- Versements totaux = 10 000 + (500 × 240) = 130 000 $
-- Intérêts totaux gagnés = 36 865 $
-
-### Conseils Pratiques
-
-- Commencez tôt — plus tôt vous commencez, plus le temps permet aux intérêts composés d'agir.
-- Même de petits versements mensuels s'accumulent de manière spectaculaire sur 20 ans ou plus.
-- Réinvestissez les dividendes et les intérêts pour maximiser la composition.
-- Utilisez cette calculatrice pour comparer différents scénarios avant de vous engager dans un plan d'investissement.`,
-    loan: `## Calculatrice de Prêt — Guide Complet
-
-### Qu'est-ce que la Calculatrice de Prêt ?
-
-La Calculatrice de Prêt est une calculatrice de mensualité (EMI — Versement Mensuel Égal) polyvalente qui calcule le paiement mensuel pour tout type de prêt — personnel, automobile, étudiant ou professionnel — basé sur le montant du prêt, le taux d'intérêt annuel et la durée du prêt. Elle fournit un détail complet du paiement total, des intérêts totaux et de la proportion de chaque paiement qui va au capital par rapport aux intérêts.
-
-### Pourquoi c'est important
-
-Avant de contracter un prêt, il est essentiel de comprendre exactement quelle sera votre obligation mensuelle et combien le prêt coûte réellement sur toute sa durée. Cette calculatrice vous aide à comparer les offres de prêt, à décider de la bonne durée de prêt et à budgétiser le remboursement sans surprises. Elle vous permet de prendre des décisions d'emprunt éclairées.
-
-### La Formule Mathématique
-
-La formule EMI est la même que la formule hypothécaire :
-
-**EMI = P × [r(1+r)^n] ÷ [(1+r)^n − 1]**
-
-Où :
-- EMI = Versement Mensuel Égal
-- P = Montant du prêt (capital)
-- r = Taux d'intérêt mensuel (taux annuel ÷ 12 ÷ 100)
-- n = Nombre total de versements mensuels
-
-**Exemple Concret :** Prêt = 20 000 $, taux = 8 % par an, durée = 5 ans (60 mois) :
-- P = 20 000
-- r = 0,08 ÷ 12 = 0,006667
-- n = 60
-- EMI = 20 000 × [0,006667 × (1,006667)^60] ÷ [(1,006667)^60 − 1]
-- EMI ≈ **405,53 $** par mois
-- Paiement total = 405,53 × 60 = 24 332 $
-- Intérêts totaux = 24 332 − 20 000 = **4 332 $**
-
-### Conseils Pratiques
-
-- Des durées de prêt plus courtes signifient des mensualités plus élevées mais considérablement moins d'intérêts totaux.
-- Comparez les taux de plusieurs prêteurs — même une différence de 1 % peut vous faire économiser des centaines.
-- Prenez en compte les frais ou assurances qui pourraient ne pas être reflétés dans le taux d'intérêt.
-- Utilisez cette calculatrice pour tester différents scénarios avant de visiter un prêteur.`,
-    calories: `## Calculatrice de Calories et de Macros — Guide Complet
-
-### Qu'est-ce que la Calculatrice de Calories et de Macros ?
-
-La Calculatrice de Calories et de Macros détermine vos besoins caloriques quotidiens en utilisant l'équation de Mifflin-St Jeor pour le Métabolisme de Base (BMR) et applique un multiplicateur d'activité pour estimer votre Dépense Énergétique Quotidienne Totale (TDEE). Elle ajuste ensuite les calories en fonction de votre objectif de poids (perdre, maintenir ou prendre) et fournit une répartition des macronutriments pour les protéines, les glucides et les lipides.
-
-### Pourquoi c'est important
-
-Que votre objectif soit la perte de poids, le maintien ou la prise de masse musculaire, comprendre vos besoins caloriques quotidiens est le fondement de tout plan nutritionnel efficace. Manger trop ou trop peu de calories peut compromettre vos progrès. La répartition des macros garantit que vous obtenez le bon équilibre de nutriments pour soutenir vos objectifs — des protéines pour les muscles, des glucides pour l'énergie et des lipides pour la santé hormonale.
-
-### La Formule Mathématique
-
-**BMR Mifflin-St Jeor :**
-- Hommes : BMR = 10 × poids(kg) + 6,25 × taille(cm) − 5 × âge + 5
-- Femmes : BMR = 10 × poids(kg) + 6,25 × taille(cm) − 5 × âge − 161
-
-**TDEE = BMR × Multiplicateur d'Activité :**
-- Sédentaire : 1,2
-- Légèrement actif : 1,375
-- Modérément actif : 1,55
-- Très actif : 1,725
-- Extrêmement actif : 1,9
-
-**Ajustements d'objectif :** Perdre = TDEE − 500, Maintenir = TDEE, Prendre = TDEE + 500
-
-**Exemple Concret :** Un homme de 30 ans, 80 kg, 180 cm, modérément actif :
-- BMR = 10 × 80 + 6,25 × 180 − 5 × 30 + 5 = 800 + 1125 − 150 + 5 = 1 780 kcal
-- TDEE = 1 780 × 1,55 = **2 759 kcal**
-- Pour perdre du poids : 2 759 − 500 = 2 259 kcal/jour
-- Macros (40 % glucides, 30 % protéines, 30 % lipides) :
-  - Protéines : 2 259 × 0,30 ÷ 4 = 169 g
-  - Glucides : 2 259 × 0,40 ÷ 4 = 226 g
-  - Lipides : 2 259 × 0,30 ÷ 9 = 75 g
-
-### Conseils Pratiques
-
-- Suivez votre apport alimentaire pendant au moins une semaine pour le comparer à vos besoins calculés.
-- Ajustez les calories progressivement — des changements soudains importants peuvent être insoutenables.
-- Les protéines sont le macro le plus rassasiant — donnez-leur la priorité pour la perte de poids.
-- Recalculez tous les quelques mois à mesure que votre poids et votre activité changent.`,
-    geometry: `## Calculatrice d'Aire et de Géométrie — Guide Complet
-
-### Qu'est-ce que la Calculatrice d'Aire et de Géométrie ?
-
-La Calculatrice d'Aire et de Géométrie est un outil pratique qui calcule rapidement l'aire et le périmètre de six formes géométriques courantes : les rectangles, les triangles, les cercles, les trapèzes, les parallélogrammes et les carrés. Sélectionnez simplement une forme, saisissez les dimensions requises et obtenez des résultats instantanés et précis.
-
-### Pourquoi c'est important
-
-Les calculs géométriques sont essentiels dans la construction, la décoration intérieure, l'aménagement paysager, la peinture, la pose de sols et d'innombrables projets de bricolage. Que vous calculiez la quantité de peinture nécessaire pour un mur, la quantité de revêtement de sol à acheter pour une pièce ou l'aire d'un parterre de jardin triangulaire, cette calculatrice fait gagner du temps et réduit les erreurs qui pourraient entraîner du gaspillage de matériaux ou des dépassements de budget.
-
-### Les Formules Mathématiques
-
-**Rectangle :** Aire = longueur × largeur, Périmètre = 2 × (longueur + largeur)
-**Triangle :** Aire = ½ × base × hauteur, Périmètre = a + b + c
-**Cercle :** Aire = π × r², Périmètre (circonférence) = 2 × π × r
-**Trapèze :** Aire = ½ × (a + b) × h
-**Parallélogramme :** Aire = base × hauteur
-**Carré :** Aire = côté², Périmètre = 4 × côté
-
-**Exemple Concret (Rectangle) :** Une pièce mesure 4,5 m × 3,2 m :
-- Aire = 4,5 × 3,2 = **14,4 m²**
-- Périmètre = 2 × (4,5 + 3,2) = **15,4 m**
-- Si le revêtement de sol coûte 15 $/m², total = 14,4 × 15 = **216 $**
-
-**Exemple Concret (Cercle) :** Un jardin circulaire avec un rayon de 3 m :
-- Aire = π × 3² = 3,14159 × 9 = **28,27 m²**
-- Circonférence = 2 × π × 3 = **18,85 m**
-
-### Conseils Pratiques
-
-- Mesurez toujours deux fois avant de calculer — les petites erreurs de mesure se cumulent.
-- Ajoutez 10 % de matériau supplémentaire pour le gaspillage lors de l'utilisation des calculs d'aire pour des achats.
-- Pour les formes irrégulières, décomposez-les en formes plus simples et calculez chacune séparément.
-- N'oubliez pas que π ≈ 3,14159 pour la vérification manuelle des calculs de cercle.`
-  }
-};
-const de = {
-  nav: {
-    brand: "Calculator Pro",
-    tagline: "Erweiterte mehrsprachige Taschenrechner"
-  },
-  hero: {
-    title: "Professionelle Taschenrechner für jeden Bedarf",
-    subtitle: "Acht leistungsstarke, präzise Taschenrechner mit vollständiger Mehrsprachenunterstützung. Berechnen Sie Alter, GPA, BMI, Hypothek, Zinseszins, Kredite, Kalorien und Geometrie — alles an einem Ort.",
-    cta: "Taschenrechner erkunden"
-  },
-  languageSwitcher: {
-    label: "Sprache"
-  },
-  cookie: {
-    message: 'Wir verwenden Cookies, um Ihre Erfahrung zu verbessern und personalisierte Google AdSense-Anzeigen zu schalten. Mit dem Klick auf „Alle akzeptieren" stimmen Sie unserer Verwendung von Cookies zu.',
-    acceptAll: "Alle Akzeptieren",
-    decline: "Nur Essentials",
-    privacyLink: "Lesen Sie unsere Datenschutzrichtlinie"
-  },
-  footer: {
-    rights: "Alle Rechte vorbehalten.",
-    description: "Calculator Pro bietet kostenlose, professionelle Berechnungswerkzeuge mit vollständiger Mehrsprachenunterstützung für Nutzer weltweit.",
-    columns: { calculators: "Rechner", pages: "Seiten", legal: "Rechtliches" },
-    links: {
-      home: "Startseite",
-      about: "Über uns",
-      privacy: "Datenschutz",
-      contact: "Kontakt",
-      terms: "Nutzungsbedingungen",
-      disclaimer: "Haftungsausschluss",
-      blog: "Blog"
-    }
-  },
-  pages: {
-    blogTitle: "Bildungsblog",
-    blogSubtitle: "Ausführliche Artikel über Mathematik, Finanzen, Gesundheit und Rechenwerkzeuge.",
-    backToBlog: "Zurück zum Blog",
-    readMore: "Mehr lesen",
-    faqTitle: "Häufig gestellte Fragen",
-    contactTitle: "Kontakt",
-    contactSubtitle: "Wir begrüßen Ihre Fragen, Vorschläge und Kommentare. Füllen Sie das Formular aus und wir antworten schnellstmöglich.",
-    lastUpdated: "Zuletzt aktualisiert"
-  },
-  calculators: {
-    age: {
-      name: "Alter- & Datumsrechner",
-      shortDesc: "Genaues Alter berechnen, Hidschri-Gregorianisch konvertieren, Sternzeichen finden.",
-      description: "Berechnen Sie Ihr genaues Alter in Jahren, Monaten und Tagen. Konvertieren Sie zwischen Hidschri- und Gregorianischen Kalendern, entdecken Sie Ihren Geburtstag der Woche, Tage bis zum nächsten Geburtstag und Ihr Sternzeichen."
-    },
-    gpa: {
-      name: "GPA-Rechner",
-      shortDesc: "Kurse, Credits und Noten verfolgen, um Semester- und Gesamt-GPA zu berechnen.",
-      description: "Ein dynamisches akademisches Werkzeug. Geben Sie mehrere Kurse, Credits und Buchstabennoten ein, um Ihren Semester- und Gesamt-GPA in Echtzeit zu berechnen."
-    },
-    bmi: {
-      name: "BMI- & Idealgewichtrechner",
-      shortDesc: "BMI mit metrischen oder imperialen Einheiten und farbcodierter Skala berechnen.",
-      description: "Unterstützt metrische (cm/kg) und imperiale (ft/lbs) Einheiten mit einer visuellen farbcodierten Skala. Zeigt BMI-Klassifizierung und einen Idealgewichtsbereich an."
-    },
-    mortgage: {
-      name: "Hypothekenrechner",
-      shortDesc: "Monatliche Raten, Gesamtzinsen und Tilgungspläne berechnen.",
-      description: "Geben Sie Immobilienpreis, Anzahlung, Zinssatz und Laufzeit ein. Erhalten Sie monatliche Rate, Gesamtzinsen und einen vollständigen Tilgungsplan."
-    },
-    compound: {
-      name: "Zinseszinsrechner",
-      shortDesc: "Vermögenswachstum mit Anfangsinvestition und monatlichen Beiträgen projizieren.",
-      description: "Geben Sie Anfangsinvestition, monatliche Beiträge, jährlichen Zinssatz und Jahre ein, um Ihren zukünftigen Vermögenswachstum zu projizieren."
-    },
-    loan: {
-      name: "Kreditrechner",
-      shortDesc: "Universeller Ratenrechner mit vollständiger Zahlungsaufschlüsselung.",
-      description: "Ein vielseitiger Ratenrechner. Geben Sie Kreditsumme, Zinssatz und Laufzeit ein, um Ihre monatliche Rate und eine vollständige Aufschlüsselung zu erhalten."
-    },
-    calories: {
-      name: "Kalorien- & Makrorechner",
-      shortDesc: "Täglichen Kalorienbedarf basierend auf Aktivität und Zielen berechnen.",
-      description: "Bestimmen Sie Ihren täglichen Kalorienbedarf basierend auf Aktivitätsniveau und Gewichtszielen, mit einer Makro-Aufschlüsselung für Protein, Kohlenhydrate und Fette."
-    },
-    geometry: {
-      name: "Flächen- & Geometrierechner",
-      shortDesc: "Schneller Flächenrechner für wichtige geometrische Formen.",
-      description: "Berechnen Sie Fläche und Umfang wichtiger geometrischer Formen, einschließlich Rechtecke, Dreiecke, Kreise, Trapeze, Parallelogramme und Quadrate."
-    }
-  },
-  age: {
-    title: "Alter- & Datumsrechner",
-    birthDate: "Geburtsdatum",
-    targetDate: "Zieldatum",
-    calculate: "Alter berechnen",
-    results: {
-      age: "Ihr Alter",
-      years: "Jahre",
-      months: "Monate",
-      days: "Tage",
-      totalDays: "Gesamttage",
-      totalWeeks: "Gesamtwochen",
-      totalMonths: "Gesamtmonate",
-      birthWeekday: "Geburtstag",
-      daysToBirthday: "Tage bis zum nächsten Geburtstag",
-      zodiacSign: "Sternzeichen",
-      zodiacSymbol: "Symbol"
-    },
-    hijriConverter: {
-      title: "Hidschri ↔ Gregorianisch Konverter",
-      fromGregorian: "Gregorianisch → Hidschri",
-      fromHijri: "Hidschri → Gregorianisch",
-      gregorianDate: "Gregorianisches Datum",
-      hijriDate: "Hidschri-Datum",
-      result: "Ergebnis",
-      convert: "Konvertieren"
-    },
-    zodiacs: ["Steinbock", "Wassermann", "Fische", "Widder", "Stier", "Zwillinge", "Krebs", "Löwe", "Jungfrau", "Waage", "Skorpion", "Schütze"],
-    weekdays: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
-  },
-  gpa: {
-    title: "GPA-Rechner",
-    courseName: "Kursname",
-    credits: "Credits",
-    grade: "Note",
-    addCourse: "Kurs hinzufügen",
-    removeCourse: "Entfernen",
-    semesterGPA: "Semester-GPA",
-    cumulativeGPA: "Gesamt-GPA",
-    totalCredits: "Gesamtcredits",
-    emptyState: "Fügen Sie Ihren ersten Kurs hinzu, um die GPA-Berechnung zu starten.",
-    gradeScale: "Notenskala",
-    grades: {
-      "A+": "A+ (4.0)",
-      "A": "A (4.0)",
-      "A-": "A- (3.7)",
-      "B+": "B+ (3.3)",
-      "B": "B (3.0)",
-      "B-": "B- (2.7)",
-      "C+": "C+ (2.3)",
-      "C": "C (2.0)",
-      "C-": "C- (1.7)",
-      "D+": "D+ (1.3)",
-      "D": "D (1.0)",
-      "F": "F (0.0)"
-    }
-  },
-  bmi: {
-    title: "BMI- & Idealgewichtrechner",
-    unitSystem: "Einheitensystem",
-    metric: "Metrisch (cm/kg)",
-    imperial: "Imperial (ft/lbs)",
-    height: "Größe",
-    weight: "Gewicht",
-    feet: "Fuß",
-    inches: "Zoll",
-    lbs: "Pfund",
-    cm: "cm",
-    kg: "kg",
-    calculate: "BMI berechnen",
-    yourBMI: "Ihr BMI",
-    classification: "Klassifizierung",
-    idealWeight: "Idealgewichtsbereich",
-    classifications: {
-      underweight: "Untergewicht",
-      normal: "Normalgewicht",
-      overweight: "Übergewicht",
-      obese: "Adipositas"
-    }
-  },
-  mortgage: {
-    title: "Hypothekenrechner",
-    propertyPrice: "Immobilienpreis",
-    downPayment: "Anzahlung",
-    interestRate: "Jährlicher Zinssatz (%)",
-    loanTerm: "Kreditlaufzeit",
-    years: "Jahre",
-    calculate: "Hypothek berechnen",
-    monthlyPayment: "Monatliche Rate",
-    totalInterest: "Gesamtzinsen gezahlt",
-    totalPaid: "Gesamtbetrag gezahlt",
-    loanAmount: "Kreditsumme",
-    amortization: "Tilgungsplan",
-    month: "Monat",
-    principal: "Tilgung",
-    interest: "Zinsen",
-    balance: "Restschuld",
-    payment: "Zahlung"
-  },
-  compound: {
-    title: "Zinseszinsrechner",
-    initialInvestment: "Anfangsinvestition",
-    monthlyContribution: "Monatlicher Beitrag",
-    annualRate: "Jährlicher Zinssatz (%)",
-    years: "Anlagedauer (Jahre)",
-    calculate: "Wachstum berechnen",
-    futureValue: "Zukunftswert",
-    totalContributions: "Gesamtbeiträge",
-    totalInterest: "Gesamtzinsen verdient",
-    growthChart: "Wachstumsprojektion",
-    year: "Jahr",
-    balance: "Guthaben"
-  },
-  loan: {
-    title: "Kreditrechner",
-    loanAmount: "Kreditsumme",
-    interestRate: "Jährlicher Zinssatz (%)",
-    loanTerm: "Kreditlaufzeit",
-    months: "Monate",
-    years: "Jahre",
-    calculate: "Kredit berechnen",
-    monthlyPayment: "Monatliche Rate (EMI)",
-    totalPayment: "Gesamtzahlung",
-    totalInterest: "Gesamtzinsen",
-    breakdown: "Zahlungsaufschlüsselung"
-  },
-  calories: {
-    title: "Kalorien- & Makrorechner",
-    gender: "Geschlecht",
-    male: "Männlich",
-    female: "Weiblich",
-    age: "Alter",
-    weight: "Gewicht (kg)",
-    height: "Größe (cm)",
-    activityLevel: "Aktivitätsniveau",
-    goal: "Gewichtsziel",
-    calculate: "Kalorien berechnen",
-    dailyCalories: "Täglicher Kalorienbedarf",
-    bmr: "Grundumsatz (BMR)",
-    tdee: "Gesamtenergiebedarf (TDEE)",
-    protein: "Protein",
-    carbs: "Kohlenhydrate",
-    fats: "Fette",
-    activityLevels: {
-      sedentary: "Sitzend (keine oder wenig Bewegung)",
-      light: "Leicht aktiv (1-3 Tage/Woche)",
-      moderate: "Mäßig aktiv (3-5 Tage/Woche)",
-      active: "Sehr aktiv (6-7 Tage/Woche)",
-      veryActive: "Extra aktiv (körperliche Arbeit + Sport)"
-    },
-    goals: {
-      lose: "Abnehmen",
-      maintain: "Gewicht halten",
-      gain: "Zunehmen"
-    }
-  },
-  geometry: {
-    title: "Flächen- & Geometrierechner",
-    selectShape: "Form auswählen",
-    rectangle: "Rechteck",
-    triangle: "Dreieck",
-    circle: "Kreis",
-    trapezoid: "Trapez",
-    parallelogram: "Parallelogramm",
-    square: "Quadrat",
-    calculate: "Berechnen",
-    area: "Fläche",
-    perimeter: "Umfang",
-    length: "Länge",
-    width: "Breite",
-    base: "Basis",
-    height: "Höhe",
-    radius: "Radius",
-    side: "Seite",
-    sideA: "Seite A",
-    sideB: "Seite B"
-  },
-  seoGuides: {
-    age: `## Alter- & Datumsrechner — Vollständiger Leitfaden
-
-### Was ist der Alter- & Datumsrechner?
-
-Der Alter- & Datumsrechner ist ein Präzisionswerkzeug, das Ihr genaues Alter in Jahren, Monaten und Tagen vom Geburtsdatum bis zu einem beliebigen Zieldatum berechnet. Über die einfache Altersberechnung hinaus konvertiert dieses Tool auch Daten zwischen dem Hidschri- (islamischer Mondkalender) und dem Gregorianischen (Sonnenkalender) Kalender, ermittelt den Wochentag Ihrer Geburt, zählt die verbleibenden Tage bis zu Ihrem nächsten Geburtstag und bestimmt Ihr Sternzeichen basierend auf Ihrem Geburtsdatum.
-
-### Warum es wichtig ist
-
-Ihr genaues Alter zu kennen, ist für weit mehr nützlich als Geburtstagsfeiern. Es ist unerlässlich für rechtliche Dokumente, Visaanträge, Versicherungsrechnungen, Rentenplanung und Berechtigungsprüfungen für verschiedene Programme. Der Hidschri-Gregorianisch-Konverter ist besonders wertvoll für Nutzer in islamischen Ländern oder für diejenigen, die mit beiden Kalendersystemen arbeiten. Das Verständnis Ihres Sternzeichens ist ein beliebtes kulturelles Interesse, während der Wochentag Ihrer Geburt ein lustiges persönliches Detail ist.
-
-### Die mathematische Formel
-
-Die Altersberechnung funktioniert durch Vergleich des Geburtsdatums mit dem Zieldatum:
-
-1. **Jahre** = Zieljahr − Geburtsjahr (1 abziehen, wenn der Geburtstag in diesem Jahr noch nicht stattgefunden hat)
-2. **Monate** = Verbleibende Monate nach Abzug voller Jahre
-3. **Tage** = Verbleibende Tage nach Abzug voller Monate
-
-**Rechenbeispiel:** Wenn Ihr Geburtsdatum der 15. März 1995 ist und das Zieldatum der 10. September 2026:
-- Jahre: 2026 − 1995 = 31, der 15. März ist bereits vergangen, also volle Jahre = 31
-- Monate: Vom 15. März bis 10. September = 5 volle Monate (April, Mai, Juni, Juli, August)
-- Tage: Rest vom 10. September − 15. März = 26 Tage (nach Abzug der Monate)
-- Gesamttage = 31 × 365 + Schalttage ≈ 11.510 Tage
-
-Für die Hidschri-Konvertierung: Der Hidschri-Kalender ist ein Mondkalender mit 354 oder 355 Tagen pro Jahr. Die ungefähre Konvertierung verwendet das Verhältnis: **1 gregorianisches Jahr ≈ 1,03069 Hidschri-Jahre**.
-
-### Praktische Tipps
-
-- Überprüfen Sie immer Ihre Geburtsdatumseingabe — ein einziger Tag Abweichung kann Wochentag- und Sternzeichenergebnisse verändern.
-- Verwenden Sie den Hidschri-Konverter für islamische Feiertage, religiöse Anlässe und offizielle Dokumente in Ländern wie Saudi-Arabien.
-- Die Funktion „Tage bis zum nächsten Geburtstag" ist großartig für die Planung von Feiern oder das Verfolgen von Meilensteinen.
-- Ihr Sternzeichen wird durch Monat und Tag der Geburt bestimmt, nicht durch das Jahr — es bleibt Ihr ganzes Leben lang gleich.`,
-    gpa: `## GPA-Rechner — Vollständiger Leitfaden
-
-### Was ist der GPA-Rechner?
-
-Der GPA-Rechner (Grade Point Average) ist ein dynamisches akademisches Werkzeug, das es Studenten ermöglicht, mehrere Kurse, deren Credit-Stunden und Buchstabennoten einzugeben, um sowohl den Semester-GPA als auch den Gesamt-GPA in Echtzeit zu berechnen. Er unterstützt die Standard-4.0-Notenskala, die von den meisten Universitäten und Hochschulen weltweit verwendet wird.
-
-### Warum er wichtig ist
-
-Ihr GPA ist eine der wichtigsten Kennzahlen in Ihrer akademischen Laufbahn. Er bestimmt Ihren akademischen Stand, Ihre Stipendienberechtigung, Zulassungen zu Graduiertenschulen und sogar Ihre Jobaussichten in wettbewerbsfähigen Bereichen. Die Verfolgung Ihres GPA während des Semesters hilft Ihnen zu verstehen, wie jede Note Ihre Gesamtleistung beeinflusst, und motiviert Sie, Ihren Stand zu halten oder zu verbessern.
-
-### Die mathematische Formel
-
-Der GPA wird als gewichteter Durchschnitt der Notenpunkte berechnet:
-
-**GPA = Σ (Notenpunkte × Credits) ÷ Σ Credits**
-
-**Rechenbeispiel:** Angenommen, Sie haben drei Kurse:
-- Mathematik: 4 Credits, Note A (4.0) → 4.0 × 4 = 16,0
-- Englisch: 3 Credits, Note B+ (3.3) → 3.3 × 3 = 9,9
-- Geschichte: 3 Credits, Note A− (3.7) → 3.7 × 3 = 11,1
-
-Gesamtnotenpunkte = 16,0 + 9,9 + 11,1 = 37,0
-Gesamtcredits = 4 + 3 + 3 = 10
-GPA = 37,0 ÷ 10 = **3,70**
-
-### Praktische Tipps
-
-- Geben Sie zu Semesterbeginn alle Ihre Kurse ein, um Ihren GPA vor den Prüfungen zu projizieren.
-- Nutzen Sie die Gesamt-GPA-Funktion, indem Sie Kurse aus vorherigen Semestern einbeziehen.
-- Denken Sie daran, dass Kurse mit höheren Credits einen größeren Einfluss auf Ihren GPA haben — priorisieren Sie diese.
-- Überprüfen Sie die spezifische Notenskala Ihrer Institution, da einige Plus/Minus-Noten unterschiedlich verwenden.`,
-    bmi: `## BMI- & Idealgewichtrechner — Vollständiger Leitfaden
-
-### Was ist der BMI- & Idealgewichtrechner?
-
-Der BMI- (Body-Mass-Index) & Idealgewichtrechner ist ein Gesundheitsbewertungstool, das Ihren Body-Mass-Index entweder mit metrischen (Zentimeter/Kilogramm) oder imperialen (Fuß/Pfund) Einheiten berechnet. Er bietet eine farbcodierte visuelle Skala, die Ihre BMI-Klassifizierung zeigt, und schlägt einen gesunden Idealgewichtsbereich basierend auf Ihrer Körpergröße vor.
-
-### Warum er wichtig ist
-
-Der BMI ist ein weit verbreitetes Screening-Tool, um festzustellen, ob eine Person untergewichtig, normalgewichtig, übergewichtig oder adipös ist. Obwohl es sich nicht um ein diagnostisches Werkzeug handelt, liefert es einen schnellen und nützlichen Überblick über Ihr Gewicht im Verhältnis zu Ihrer Größe. Ein gesunder BMI ist mit einem verringerten Risiko für chronische Erkrankungen wie Herzkrankheiten, Typ-2-Diabetes und Bluthochdruck verbunden.
-
-### Die mathematische Formel
-
-**Metrisch:** BMI = Gewicht (kg) ÷ Größe (m)²
-
-**Imperial:** BMI = 703 × Gewicht (lbs) ÷ Größe (Zoll)²
-
-**Rechenbeispiel (Metrisch):** Wenn Sie 70 kg wiegen und 175 cm (1,75 m) groß sind:
-- BMI = 70 ÷ (1,75)² = 70 ÷ 3,0625 = **22,86**
-- Klassifizierung: Normalgewicht (18,5–24,9)
-
-**Idealgewichtsbereich** für 1,75 m:
-- Untergrenze: 18,5 × 3,0625 = 56,7 kg
-- Obergrenze: 24,9 × 3,0625 = 76,3 kg
-
-### Praktische Tipps
-
-- Der BMI unterscheidet nicht zwischen Muskel- und Fettmasse — Athleten können einen hohen BMI haben, aber völlig gesund sein.
-- Verwenden Sie den Idealgewichtsbereich als Leitfaden, nicht als starres Ziel — die Körperzusammensetzung ist wichtiger als eine einzelne Zahl.
-- Kombinieren Sie den BMI mit dem Bauchumfang für ein vollständigeres Gesundheitsbild.
-- Wenn Ihr BMI außerhalb des Normalbereichs liegt, konsultieren Sie einen Arzt für personalisierte Beratung.`,
-    mortgage: `## Hypothekenrechner — Vollständiger Leitfaden
-
-### Was ist der Hypothekenrechner?
-
-Der Hypothekenrechner ist ein Finanzwerkzeug, das Ihre monatliche Hypothekenrate basierend auf dem Immobilienpreis, der Anzahlung, dem jährlichen Zinssatz und der Kreditlaufzeit berechnet. Er berechnet auch die über die Laufzeit des Kredits gezahlten Gesamtzinsen und erstellt einen vollständigen Tilgungsplan, der zeigt, wie jede Zahlung zwischen Tilgung und Zinsen aufgeteilt wird.
-
-### Warum er wichtig ist
-
-Der Kauf eines Hauses ist eine der größten finanziellen Entscheidungen, die die meisten Menschen jemals treffen werden. Das Verständnis Ihrer monatlichen Rate hilft Ihnen, effektiv zu budgetieren, Kreditangebote zu vergleichen und zu bestimmen, wie viel Haus Sie sich leisten können. Der Tilgungsplan zeigt, wie viel Zinsen Sie im Laufe der Zeit zahlen und wie zusätzliche Zahlungen Tausende sparen können.
-
-### Die mathematische Formel
-
-Die monatliche Rate wird mit der Standard-Tilgungsformel berechnet:
-
-**M = P × [r(1+r)^n] ÷ [(1+r)^n − 1]**
-
-Dabei ist:
-- M = Monatliche Rate
-- P = Kreditsumme (Immobilienpreis − Anzahlung)
-- r = Monatlicher Zinssatz (jährlicher Satz ÷ 12 ÷ 100)
-- n = Gesamtzahl der Zahlungen (Jahre × 12)
-
-**Rechenbeispiel:** Immobilienpreis = 300.000 €, Anzahlung = 60.000 € (20 %), Satz = 5 %, Laufzeit = 30 Jahre:
-- P = 240.000 €
-- r = 0,05 ÷ 12 = 0,004167
-- n = 360
-- M = 240.000 × [0,004167 × (1,004167)^360] ÷ [(1,004167)^360 − 1]
-- M ≈ **1.288,37 €** pro Monat
-- Gesamt gezahlt = 1.288,37 × 360 = 463.813 €
-- Gesamtzinsen = 463.813 − 240.000 = **223.813 €**
-
-### Praktische Tipps
-
-- Eine höhere Anzahlung reduziert Ihre Kreditsumme und kann eine private Hypothekenversicherung (PMI) überflüssig machen.
-- Selbst kleine Zinssatzunterschiede summieren sich über 30 Jahre erheblich — vergleichen Sie Angebote.
-- Eine zusätzliche Zahlung pro Jahr kann Jahre von Ihrer Hypothek abziehen.
-- Verwenden Sie den Tilgungsplan, um genau zu sehen, wann Ihr Eigenkapital nennenswert wächst.`,
-    compound: `## Zinseszinsrechner — Vollständiger Leitfaden
-
-### Was ist der Zinseszinsrechner?
-
-Der Zinseszinsrechner projiziert den Zukunftswert einer Investition basierend auf einer Ersteinlage, regelmäßigen monatlichen Beiträgen, einem jährlichen Zinssatz und der Anlagedauer. Er zeigt, wie Ihr Vermögen im Laufe der Zeit durch die Kraft des Zinseszinses wächst — Sie verdienen Renditen nicht nur auf Ihr Kapital, sondern auch auf die angesammelten Zinsen.
-
-### Warum er wichtig ist
-
-Der Zinseszins wird oft als „das achte Weltwunder" bezeichnet, wegen seiner dramatischen Wirkung auf langfristiges Vermögen. Zu verstehen, wie kleine, konsistente Beiträge über Jahrzehnte wachsen, ist die Grundlage der Rentenplanung, des College-Sparens und jedes langfristigen Finanzziels. Dieser Rechner macht dieses Wachstum sichtbar und handlungsorientiert.
-
-### Die mathematische Formel
-
-Der Zukunftswert einer Investition mit monatlichen Beiträgen wird berechnet als:
-
-**ZW = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) ÷ (r/n)]**
-
-Dabei ist:
-- ZW = Zukunftswert
-- P = Anfangsinvestition (Kapital)
-- r = Jährlicher Zinssatz (als Dezimalzahl)
-- n = Zinsperioden pro Jahr (12 für monatlich)
-- t = Anzahl der Jahre
-- PMT = Monatlicher Beitrag
-
-**Rechenbeispiel:** Anfangsinvestition = 10.000 €, monatlicher Beitrag = 500 €, Satz = 7 %, Jahre = 20:
-- P = 10.000, PMT = 500, r = 0,07, n = 12, t = 20
-- ZW = 10.000 × (1 + 0,07/12)^(12×20) + 500 × [((1 + 0,07/12)^(12×20) − 1) ÷ (0,07/12)]
-- ZW ≈ 10.000 × 3,970 + 500 × 254,33
-- ZW ≈ 39.700 + 127.165 = **166.865 €**
-- Gesamtbeiträge = 10.000 + (500 × 240) = 130.000 €
-- Gesamtzinsen verdient = 36.865 €
-
-### Praktische Tipps
-
-- Beginnen Sie früh — je früher Sie anfangen, desto mehr Zeit hat der Zinseszins zu wirken.
-- Selbst kleine monatliche Beiträge summieren sich über 20+ Jahre dramatisch.
-- Reinvestieren Sie Dividenden und Zinsen, um den Zinseszinseffekt zu maximieren.
-- Verwenden Sie diesen Rechner, um verschiedene Szenarien zu vergleichen, bevor Sie sich für einen Investitionsplan entscheiden.`,
-    loan: `## Kreditrechner — Vollständiger Leitfaden
-
-### Was ist der Kreditrechner?
-
-Der Kreditrechner ist ein vielseitiger EMI-Rechner (Equated Monthly Installment), der die monatliche Rate für jede Art von Kredit — privat, auto, studentisch oder geschäftlich — basierend auf der Kreditsumme, dem jährlichen Zinssatz und der Kreditlaufzeit berechnet. Er bietet eine vollständige Aufschlüsselung der Gesamtzahlung, der Gesamtzinsen und des Anteils jeder Zahlung, der auf Tilgung bzw. Zinsen entfällt.
-
-### Warum er wichtig ist
-
-Bevor Sie einen Kredit aufnehmen, ist es wichtig zu verstehen, wie hoch Ihre monatliche Verpflichtung sein wird und wie viel der Kredit über seine gesamte Laufzeit wirklich kostet. Dieser Rechner hilft Ihnen, Kreditangebote zu vergleichen, die richtige Laufzeit zu wählen und für die Rückzahlung zu budgetieren, ohne Überraschungen. Er ermöglicht Ihnen, fundierte Kreditentscheidungen zu treffen.
-
-### Die mathematische Formel
-
-Die EMI-Formel ist dieselbe wie die Hypothekenformel:
-
-**EMI = P × [r(1+r)^n] ÷ [(1+r)^n − 1]**
-
-Dabei ist:
-- EMI = Gleichbleibende monatliche Rate
-- P = Kreditsumme (Kapital)
-- r = Monatlicher Zinssatz (jährlicher Satz ÷ 12 ÷ 100)
-- n = Gesamtzahl der monatlichen Raten
-
-**Rechenbeispiel:** Kredit = 20.000 €, Satz = 8 % pro Jahr, Laufzeit = 5 Jahre (60 Monate):
-- P = 20.000
-- r = 0,08 ÷ 12 = 0,006667
-- n = 60
-- EMI = 20.000 × [0,006667 × (1,006667)^60] ÷ [(1,006667)^60 − 1]
-- EMI ≈ **405,53 €** pro Monat
-- Gesamtzahlung = 405,53 × 60 = 24.332 €
-- Gesamtzinsen = 24.332 − 20.000 = **4.332 €**
-
-### Praktische Tipps
-
-- Kürzere Kreditlaufzeiten bedeuten höhere monatliche Raten, aber deutlich weniger Gesamtzinsen.
-- Vergleichen Sie Zinssätze von mehreren Kreditgebern — selbst 1 % Unterschied kann Hunderte sparen.
-- Berücksichtigen Sie eventuelle Gebühren oder Versicherungen, die im Zinssatz möglicherweise nicht enthalten sind.
-- Verwenden Sie diesen Rechner, um verschiedene Szenarien zu testen, bevor Sie einen Kreditgeber aufsuchen.`,
-    calories: `## Kalorien- & Makrorechner — Vollständiger Leitfaden
-
-### Was ist der Kalorien- & Makrorechner?
-
-Der Kalorien- & Makrorechner bestimmt Ihren täglichen Kalorienbedarf mit der Mifflin-St-Jeor-Gleichung für den Grundumsatz (BMR) und wendet einen Aktivitätsmultiplikator an, um Ihren Gesamtenergiebedarf (TDEE) zu schätzen. Er passt die Kalorien dann an Ihr Gewichtsziel an (abnehmen, halten oder zunehmen) und bietet eine Makronährstoff-Aufschlüsselung für Protein, Kohlenhydrate und Fette.
-
-### Warum er wichtig ist
-
-Egal ob Ihr Ziel Gewichtsverlust, Erhaltung oder Muskelaufbau ist — das Verständnis Ihres täglichen Kalorienbedarfs ist die Grundlage jedes wirksamen Ernährungsplans. Zu viele oder zu wenige Kalorien können Ihren Fortschritt behindern. Die Makro-Aufschlüsselung stellt sicher, dass Sie die richtige Nährstoffbalance für Ihre Ziele erhalten — Protein für Muskeln, Kohlenhydrate für Energie und Fette für die Hormongesundheit.
-
-### Die mathematische Formel
-
-**Mifflin-St-Jeor BMR:**
-- Männer: BMR = 10 × Gewicht(kg) + 6,25 × Größe(cm) − 5 × Alter + 5
-- Frauen: BMR = 10 × Gewicht(kg) + 6,25 × Größe(cm) − 5 × Alter − 161
-
-**TDEE = BMR × Aktivitätsmultiplikator:**
-- Sitzend: 1,2
-- Leicht aktiv: 1,375
-- Mäßig aktiv: 1,55
-- Sehr aktiv: 1,725
-- Extra aktiv: 1,9
-
-**Zielanpassungen:** Abnehmen = TDEE − 500, Halten = TDEE, Zunehmen = TDEE + 500
-
-**Rechenbeispiel:** Ein 30-jähriger Mann, 80 kg, 180 cm, mäßig aktiv:
-- BMR = 10 × 80 + 6,25 × 180 − 5 × 30 + 5 = 800 + 1125 − 150 + 5 = 1.780 kcal
-- TDEE = 1.780 × 1,55 = **2.759 kcal**
-- Für Gewichtsverlust: 2.759 − 500 = 2.259 kcal/Tag
-- Makros (40 % Kohlenhydrate, 30 % Protein, 30 % Fett):
-  - Protein: 2.259 × 0,30 ÷ 4 = 169 g
-  - Kohlenhydrate: 2.259 × 0,40 ÷ 4 = 226 g
-  - Fette: 2.259 × 0,30 ÷ 9 = 75 g
-
-### Praktische Tipps
-
-- Verfolgen Sie Ihre Nahrungsaufnahme mindestens eine Woche lang, um zu sehen, wie sie mit Ihrem berechneten Bedarf verglichen wird.
-- Passen Sie Kalorien schrittweise an — plötzliche große Änderungen können nicht nachhaltig sein.
-- Protein ist der sättigendste Makronährstoff — priorisieren Sie ihn beim Abnehmen.
-- Berechnen Sie alle paar Monate neu, da sich Ihr Gewicht und Ihre Aktivität ändern.`,
-    geometry: `## Flächen- & Geometrierechner — Vollständiger Leitfaden
-
-### Was ist der Flächen- & Geometrierechner?
-
-Der Flächen- & Geometrierechner ist ein praktisches Werkzeug, das schnell die Fläche und den Umfang von sechs gängigen geometrischen Formen berechnet: Rechtecke, Dreiecke, Kreise, Trapeze, Parallelogramme und Quadrate. Wählen Sie einfach eine Form aus, geben Sie die erforderlichen Abmessungen ein und erhalten Sie sofortige, genaue Ergebnisse.
-
-### Warum er wichtig ist
-
-Geometrische Berechnungen sind unerlässlich im Bauwesen, in der Inneneinrichtung, in der Landschaftsgestaltung, beim Malen, Bodenlegen und unzähligen Heimwerkerprojekten. Egal ob Sie berechnen, wie viel Farbe Sie für eine Wand benötigen, wie viel Bodenbelag Sie für einen Raum kaufen müssen, oder die Fläche eines dreieckigen Gartenbeets — dieser Rechner spart Zeit und reduziert Fehler, die zu Materialverschwendung oder Budgetüberschreitungen führen könnten.
-
-### Die mathematischen Formeln
-
-**Rechteck:** Fläche = Länge × Breite, Umfang = 2 × (Länge + Breite)
-**Dreieck:** Fläche = ½ × Basis × Höhe, Umfang = a + b + c
-**Kreis:** Fläche = π × r², Umfang = 2 × π × r
-**Trapez:** Fläche = ½ × (a + b) × h
-**Parallelogramm:** Fläche = Basis × Höhe
-**Quadrat:** Fläche = Seite², Umfang = 4 × Seite
-
-**Rechenbeispiel (Rechteck):** Ein Raum misst 4,5 m × 3,2 m:
-- Fläche = 4,5 × 3,2 = **14,4 m²**
-- Umfang = 2 × (4,5 + 3,2) = **15,4 m**
-- Wenn der Bodenbelag 15 €/m² kostet, gesamt = 14,4 × 15 = **216 €**
-
-**Rechenbeispiel (Kreis):** Ein kreisförmiger Garten mit Radius 3 m:
-- Fläche = π × 3² = 3,14159 × 9 = **28,27 m²**
-- Umfang = 2 × π × 3 = **18,85 m**
-
-### Praktische Tipps
-
-- Messen Sie immer zweimal, bevor Sie berechnen — kleine Messfehler summieren sich.
-- Addieren Sie 10 % zusätzliches Material für Verschnitt, wenn Sie Flächenberechnungen für Einkäufe verwenden.
-- Für unregelmäßige Formen, zerlegen Sie diese in einfachere Formen und berechnen Sie jede einzeln.
-- Denken Sie daran, dass π ≈ 3,14159 für manuelle Überprüfung von Kreisberechnungen gilt.`
-  }
-};
-const translations = { en, ar, es, fr, de };
+const translations = { en, ar };
 const AppContext = createContext(null);
-function AppProvider({ children }) {
-  var _a;
-  const [lang, setLang] = useState(() => {
-    try {
-      const saved = localStorage.getItem("lang");
-      if (saved && ["en", "ar", "es", "fr", "de"].includes(saved)) {
-        return saved;
-      }
-    } catch {
-    }
-    return "ar";
-  });
+function AppProvider({ children, lang }) {
   const [theme, setTheme] = useState("light");
+  const dir = lang === "ar" ? "rtl" : "ltr";
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     setTheme(mq.matches ? "dark" : "light");
@@ -2827,18 +1152,12 @@ function AppProvider({ children }) {
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
-  const dir = ((_a = LANGUAGES.find((l) => l.code === lang)) == null ? void 0 : _a.dir) ?? "ltr";
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    try {
-      localStorage.setItem("lang", lang);
-    } catch {
-    }
   }, [lang, dir]);
   const value = {
     lang,
-    setLang,
     t: translations[lang],
     dir,
     theme
@@ -2850,48 +1169,55 @@ function useApp() {
   if (!ctx) throw new Error("useApp must be used within AppProvider");
   return ctx;
 }
-function LanguageSwitcher() {
-  const { lang, setLang, t } = useApp();
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  useEffect(() => {
-    const handler = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-  const current = LANGUAGES.find((l) => l.code === lang);
-  return /* @__PURE__ */ jsxs("div", { ref, className: "relative", children: [
-    /* @__PURE__ */ jsxs(
-      "button",
-      {
-        onClick: () => setOpen(!open),
-        className: "flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-400 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-brand-500",
-        "aria-label": t.languageSwitcher.label,
-        children: [
-          /* @__PURE__ */ jsx("span", { className: "text-lg", children: current.flag }),
-          /* @__PURE__ */ jsx("span", { className: "hidden sm:inline", children: current.nativeLabel }),
-          /* @__PURE__ */ jsx("svg", { className: `h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M19 9l-7 7-7-7" }) })
-        ]
-      }
-    ),
-    open && /* @__PURE__ */ jsx("div", { className: "animate-slide-down absolute end-0 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-800", style: { zIndex: 50 }, children: LANGUAGES.map((l) => /* @__PURE__ */ jsxs(
-      "button",
-      {
-        onClick: () => {
-          setLang(l.code);
-          setOpen(false);
-        },
-        className: `flex w-full items-center gap-3 px-4 py-2.5 text-sm transition ${lang === l.code ? "bg-brand-50 font-semibold text-brand-700 dark:bg-brand-900/30 dark:text-brand-300" : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700/50"}`,
-        children: [
-          /* @__PURE__ */ jsx("span", { className: "text-lg", children: l.flag }),
-          /* @__PURE__ */ jsx("span", { children: l.nativeLabel })
-        ]
-      },
-      l.code
-    )) })
-  ] });
+const LANGUAGES = [
+  { code: "en", nativeLabel: "English", dir: "ltr" },
+  { code: "ar", nativeLabel: "العربية", dir: "rtl" }
+];
+const CALCULATORS = [
+  { id: "age", icon: "📅" },
+  { id: "gpa", icon: "🎓" },
+  { id: "bmi", icon: "⚖️" },
+  { id: "mortgage", icon: "🏠" },
+  { id: "compound", icon: "📈" },
+  { id: "loan", icon: "💰" },
+  { id: "calories", icon: "🔥" },
+  { id: "geometry", icon: "📐" }
+];
+function LanguageSwitcher({ togglePath }) {
+  const { lang, t } = useApp();
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      className: "flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800",
+      "aria-label": t.languageSwitcher.label,
+      children: LANGUAGES.map((l) => {
+        const href = l.code === "ar" ? `/ar${togglePath === "/" ? "/" : togglePath}` : togglePath;
+        const isActive = lang === l.code;
+        return /* @__PURE__ */ jsx(
+          "a",
+          {
+            href,
+            onClick: isActive ? (e) => e.preventDefault() : void 0,
+            className: `rounded-md px-3 py-1.5 text-sm font-medium transition ${isActive ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-brand-50 dark:text-slate-300 dark:hover:bg-brand-900/30"}`,
+            "aria-current": isActive ? "true" : void 0,
+            children: l.nativeLabel
+          },
+          l.code
+        );
+      })
+    }
+  );
+}
+function isArabic(pathname) {
+  return pathname === "/ar" || pathname.startsWith("/ar/");
+}
+function parseLang(pathname) {
+  return isArabic(pathname) ? "ar" : "en";
+}
+function stripLang(pathname) {
+  const clean = pathname.replace(/\/+$/, "");
+  if (isArabic(clean)) return clean.slice(3) || "/";
+  return clean || "/";
 }
 const CALCULATOR_ROUTES = {
   "age-calculator": "age",
@@ -2913,140 +1239,270 @@ const CALCULATOR_PATHS = {
   calories: "calorie-calculator",
   geometry: "area-calculator"
 };
-function calculatorPath(id) {
-  return `/${CALCULATOR_PATHS[id]}`;
-}
 function parsePath(pathname) {
-  const clean = pathname.replace(/^\//, "").replace(/\/$/, "");
-  if (!clean) return { name: "home" };
-  if (clean === "blog" || clean === "blog/") return { name: "blog" };
-  if (clean === "privacy") return { name: "privacy" };
-  if (clean === "terms") return { name: "terms" };
-  if (clean === "about") return { name: "about" };
-  if (clean === "disclaimer") return { name: "disclaimer" };
-  if (clean === "contact") return { name: "contact" };
+  const lang = parseLang(pathname);
+  const clean = stripLang(pathname).replace(/^\//, "").replace(/\/$/, "");
+  if (!clean) return { name: "home", lang };
+  if (clean === "blog") return { name: "blog", lang };
+  if (clean === "privacy") return { name: "privacy", lang };
+  if (clean === "terms") return { name: "terms", lang };
+  if (clean === "about") return { name: "about", lang };
+  if (clean === "disclaimer") return { name: "disclaimer", lang };
+  if (clean === "contact") return { name: "contact", lang };
   if (clean.startsWith("blog/")) {
-    const slug = clean.slice("blog/".length).replace(/\.html$/, "");
-    if (slug) return { name: "blog-article", slug };
-    return { name: "blog" };
+    const slug = clean.slice("blog/".length).replace(/\.html$/, "").replace(/\/$/, "");
+    if (slug) return { name: "blog-article", slug, lang };
+    return { name: "blog", lang };
   }
-  if (CALCULATOR_ROUTES[clean]) {
-    return { name: "calculator", id: CALCULATOR_ROUTES[clean] };
-  }
-  return { name: "home" };
+  if (CALCULATOR_ROUTES[clean]) return { name: "calculator", id: CALCULATOR_ROUTES[clean], lang };
+  return { name: "not-found", lang };
+}
+function calculatorPath(id, lang = "en") {
+  const prefix = lang === "ar" ? "/ar" : "";
+  return `${prefix}/${CALCULATOR_PATHS[id]}`;
 }
 function routeToPath(route) {
+  const prefix = route.lang === "ar" ? "/ar" : "";
   switch (route.name) {
     case "home":
-      return "/";
+      return route.lang === "ar" ? "/ar" : "/";
     case "blog":
-      return "/blog";
+      return `${prefix}/blog`;
     case "blog-article":
-      return `/blog/${route.slug}`;
+      return `${prefix}/blog/${route.slug}`;
     case "privacy":
-      return "/privacy";
+      return `${prefix}/privacy`;
     case "terms":
-      return "/terms";
+      return `${prefix}/terms`;
     case "about":
-      return "/about";
+      return `${prefix}/about`;
     case "disclaimer":
-      return "/disclaimer";
+      return `${prefix}/disclaimer`;
     case "contact":
-      return "/contact";
+      return `${prefix}/contact`;
     case "calculator":
-      return `/${CALCULATOR_PATHS[route.id]}`;
+      return calculatorPath(route.id, route.lang);
+    case "not-found":
+      return `${prefix}/404`;
+  }
+}
+function routeToCanonical(route) {
+  switch (route.name) {
+    case "home":
+      return route.lang === "ar" ? "/ar/" : "/";
+    case "blog":
+      return `${route.lang === "ar" ? "/ar" : ""}/blog/`;
+    case "blog-article":
+      return `${route.lang === "ar" ? "/ar" : ""}/blog/${route.slug}`;
+    case "privacy":
+      return `${route.lang === "ar" ? "/ar" : ""}/privacy`;
+    case "terms":
+      return `${route.lang === "ar" ? "/ar" : ""}/terms`;
+    case "about":
+      return `${route.lang === "ar" ? "/ar" : ""}/about`;
+    case "disclaimer":
+      return `${route.lang === "ar" ? "/ar" : ""}/disclaimer`;
+    case "contact":
+      return `${route.lang === "ar" ? "/ar" : ""}/contact`;
+    case "calculator":
+      return calculatorPath(route.id, route.lang);
+    case "not-found":
+      return `${route.lang === "ar" ? "/ar" : ""}/404`;
   }
 }
 const PAGE_META = {
   home: {
-    title: "Calculator Pro — Free Professional Online Calculators",
-    description: "Eight free professional calculators: age, GPA, BMI, mortgage, compound interest, loan, calories, and geometry. Multi-language support, accurate results, no signup required."
+    en: {
+      title: "Calculator Pro — Free Professional Online Calculators",
+      description: "Eight free professional calculators: age, GPA, BMI, mortgage, compound interest, loan, calories, and geometry. Accurate results, no signup required."
+    },
+    ar: {
+      title: "حاسبة برو — حواسب احترافية مجانية",
+      description: "ثماني حواسب احترافية مجانية: العمر، المعدل التراكمي، كتلة الجسم، الرهن العقاري، الفائدة المركبة، القروض، السعرات، والأشكال الهندسية."
+    }
   },
   blog: {
-    title: "Educational Blog — Calculator Pro",
-    description: "In-depth articles on mathematics, personal finance, health, nutrition, and calculation tools to enhance your knowledge and decision-making."
+    en: {
+      title: "Educational Blog — Calculator Pro",
+      description: "In-depth articles on mathematics, personal finance, and health with worked examples and practical tips from the Calculator Pro editorial team."
+    },
+    ar: {
+      title: "المدونة التعليمية — حاسبة برو",
+      description: "مقالات معمقة عن الرياضيات والتمويل الشخصي والصحة مع أمثلة عملية ونصائح مفيدة من فريق تحرير حاسبة برو."
+    }
   },
   privacy: {
-    title: "Privacy Policy — Calculator Pro",
-    description: "How Calculator Pro collects, uses, and protects your data. Includes information about Google AdSense, third-party cookies, and your privacy rights."
+    en: {
+      title: "Privacy Policy — Calculator Pro",
+      description: "How Calculator Pro collects, uses, and protects your data, including Google AdSense cookies and how to opt out of personalized ads."
+    },
+    ar: {
+      title: "سياسة الخصوصية — حاسبة برو",
+      description: "كيف يجمع Calculator Pro بياناتك ويستخدمها ويحميها، بما في ذلك ملفات إعلانات Google AdSense وكيفية إلغاء الإعلانات المخصصة."
+    }
   },
   terms: {
-    title: "Terms of Service — Calculator Pro",
-    description: "Terms and conditions for using Calculator Pro free online calculation tools. Usage guidelines, disclaimers, and limitations of liability."
+    en: {
+      title: "Terms of Service — Calculator Pro",
+      description: "Terms and conditions for using Calculator Pro free online calculation tools. Usage guidelines, disclaimers, and limitations of liability."
+    },
+    ar: {
+      title: "شروط الاستخدام — حاسبة برو",
+      description: "الشروط والأحكام الخاصة باستخدام أدوات الحساب المجانية من حاسبة برو. إرشادات الاستخدام وإخلاء المسؤولية وحدود المسؤولية."
+    }
   },
   about: {
-    title: "About Us — Calculator Pro",
-    description: "Learn about Calculator Pro, our mission to provide free professional calculation tools in multiple languages, and our commitment to quality."
+    en: {
+      title: "About Us — Calculator Pro",
+      description: "Learn about Calculator Pro, who runs the site, how our calculators are built and tested, and where our formulas come from."
+    },
+    ar: {
+      title: "من نحن — حاسبة برو",
+      description: "تعرّف على حاسبة برو، من يشغل الموقع، كيف تُبنى حواسبنا وتُختبر، ومصادر الصيغ الرياضية المستخدمة."
+    }
   },
   disclaimer: {
-    title: "Disclaimer — Calculator Pro",
-    description: "Calculator Pro tools and content are for informational purposes only and are not medical, financial, or legal advice. Learn about the limitations of our calculators."
+    en: {
+      title: "Disclaimer — Calculator Pro",
+      description: "Calculator Pro tools are for general information only and are not medical, financial, or academic advice. Results are estimates."
+    },
+    ar: {
+      title: "إخلاء مسؤولية — حاسبة برو",
+      description: "أدوات حاسبة برو للمعلومات العامة فقط وليست نصيحة طبية أو مالية أو أكاديمية. النتائج تقديرات."
+    }
   },
   contact: {
-    title: "Contact Us — Calculator Pro",
-    description: "Get in touch with the Calculator Pro team for questions, suggestions, bug reports, or feedback about our free online calculators."
+    en: {
+      title: "Contact Us — Calculator Pro",
+      description: "Get in touch with the Calculator Pro team by email at contact@calculatorpro.world or through our contact form."
+    },
+    ar: {
+      title: "اتصل بنا — حاسبة برو",
+      description: "تواصل مع فريق حاسبة برو عبر البريد الإلكتروني contact@calculatorpro.world أو من خلال نموذج الاتصال."
+    }
+  },
+  "not-found": {
+    en: {
+      title: "Page Not Found — Calculator Pro",
+      description: "The page you are looking for does not exist. Explore our free online calculators for age, GPA, BMI, mortgage, loans, calories, and more."
+    },
+    ar: {
+      title: "الصفحة غير موجودة — حاسبة برو",
+      description: "الصفحة التي تبحث عنها غير موجودة. استكشف حواسبنا المجانية للعمر والمعدل التراكمي وكتلة الجسم والرهن العقاري والقروض والسعرات."
+    }
   }
 };
 const CALCULATOR_META = {
   age: {
-    title: "Age Calculator — Calculate Exact Age & Hijri-Gregorian Conversion",
-    description: "Free online age calculator. Calculate exact age in years, months, and days. Convert between Hijri and Gregorian calendars, find your zodiac sign, and count days to your next birthday."
+    en: {
+      title: "Age Calculator — Exact Age in Years, Months, Days",
+      description: "Free age calculator: exact age in years, months, and days, Hijri-Gregorian conversion, zodiac sign, and days until your next birthday."
+    },
+    ar: {
+      title: "حاسبة العمر — العمر بالسنوات والأشهر والأيام",
+      description: "حاسبة عمر مجانية: العمر بدقة بالسنوات والأشهر والأيام، تحويل هجري ميلادي، البرج الفلكي، والأيام حتى عيد ميلادك القادم."
+    }
   },
   gpa: {
-    title: "GPA Calculator — Calculate Semester & Cumulative GPA",
-    description: "Free online GPA calculator. Input courses, credit hours, and letter grades to compute your semester and cumulative GPA in real time on the 4.0 scale."
+    en: {
+      title: "GPA Calculator — Semester & Cumulative GPA",
+      description: "Free GPA calculator: enter courses, credit hours, and letter grades to compute semester and cumulative GPA on the 4.0 scale instantly."
+    },
+    ar: {
+      title: "حاسبة المعدل التراكمي — الفصلي والتراكمي",
+      description: "حاسبة معدل تراكمي مجانية: أدخل المواد والساعات المعتمدة والدرجات لحساب المعدل الفصلي والتراكمي على مقياس 4.0 فوراً."
+    }
   },
   bmi: {
-    title: "BMI Calculator — Calculate Body Mass Index & Ideal Weight",
-    description: "Free online BMI calculator with metric and imperial units. Get your body mass index, weight classification, and ideal weight range with a visual color-coded gauge."
+    en: {
+      title: "BMI Calculator — Body Mass Index & Ideal Weight",
+      description: "Free BMI calculator with metric and imperial units: body mass index, weight classification, and your ideal weight range with a visual gauge."
+    },
+    ar: {
+      title: "حاسبة كتلة الجسم — BMI والوزن المثالي",
+      description: "حاسبة كتلة جسم مجانية بالوحدات المترية والإمبراطورية: مؤشر كتلة الجسم وتصنيف الوزن ونطاق وزنك المثالي مع مقياس مرئي."
+    }
   },
   mortgage: {
-    title: "Mortgage Calculator — Monthly Payment & Amortization Schedule",
-    description: "Free online mortgage calculator. Enter property price, down payment, interest rate, and loan term to get monthly payments, total interest, and a full amortization schedule."
+    en: {
+      title: "Mortgage Calculator — Monthly Payment & Amortization",
+      description: "Free mortgage calculator: enter price, down payment, rate, and term to get monthly payments, total interest, and a full amortization schedule."
+    },
+    ar: {
+      title: "حاسبة الرهن العقاري — القسط الشهري والإطفاء",
+      description: "حاسبة رهن عقاري مجانية: أدخل السعر والدفعة المقدمة والفائدة والمدة لتحصل على القسط الشهري وإجمالي الفائدة وجدول إطفاء كامل."
+    }
   },
   compound: {
-    title: "Compound Interest Calculator — Project Future Investment Growth",
-    description: "Free online compound interest calculator. Input initial investment, monthly contributions, interest rate, and time horizon to project your future wealth growth."
+    en: {
+      title: "Compound Interest Calculator — Investment Growth",
+      description: "Free compound interest calculator: project future value from an initial deposit, monthly contributions, interest rate, and time horizon."
+    },
+    ar: {
+      title: "حاسبة الفائدة المركبة — نمو الاستثمار",
+      description: "حاسبة فائدة مركبة مجانية: احسب القيمة المستقبلية لاستثمارك من الإيداع الأولي والمساهمات الشهرية وسعر الفائدة ومدة الاستثمار."
+    }
   },
   loan: {
-    title: "Loan Calculator — EMI, Monthly Payment & Total Interest",
-    description: "Free online loan calculator. Enter loan amount, interest rate, and term to calculate your monthly EMI, total payment, and total interest with a complete breakdown."
+    en: {
+      title: "Loan Calculator — EMI, Monthly Payment & Interest",
+      description: "Free loan calculator: enter amount, rate, and term to calculate your monthly EMI, total payment, and total interest with a full breakdown."
+    },
+    ar: {
+      title: "حاسبة القروض — القسط الشهري والفائدة",
+      description: "حاسبة قروض مجانية: أدخل المبلغ والفائدة والمدة لحساب القسط الشهري وإجمالي الدفع وإجمالي الفائدة مع تفصيل كامل."
+    }
   },
   calories: {
-    title: "Calorie & Macro Calculator — Daily Nutrition Needs",
-    description: "Free online calorie calculator. Determine your daily caloric needs based on activity level and weight goals, with a macronutrient breakdown for protein, carbs, and fats."
+    en: {
+      title: "Calorie Calculator — Daily Needs & Macro Split",
+      description: "Free calorie calculator using the Mifflin-St Jeor equation: daily caloric needs, TDEE, and a protein, carb, and fat breakdown in grams."
+    },
+    ar: {
+      title: "حاسبة السعرات الحرارية — احتياجك اليومي",
+      description: "حاسبة سعرات مجانية بمعادلة ميفلين-سان جيور: احتياجك اليومي من السعرات وTDEE وتوزيع البروتين والكربوهيدرات والدهون بالغرام."
+    }
   },
   geometry: {
-    title: "Area & Geometry Calculator — Shapes, Perimeter & Area",
-    description: "Free online geometry calculator. Calculate area and perimeter for rectangles, triangles, circles, trapezoids, parallelograms, and squares with step-by-step formulas."
+    en: {
+      title: "Area Calculator — Shapes, Perimeter & Area",
+      description: "Free area calculator for rectangles, triangles, circles, trapezoids, parallelograms, and squares with step-by-step formulas and instant results."
+    },
+    ar: {
+      title: "حاسبة المساحة — الأشكال والمحيط والمساحة",
+      description: "حاسبة مساحة مجانية للمستطيل والمثلث والدائرة وشبه المنحرف ومتوازي الأضلاع والمربع مع صيغ خطوة بخطوة ونتائج فورية."
+    }
   }
 };
-const CALCULATOR_ARTICLE_MAP = {
-  age: "math-in-everyday-life",
-  gpa: "gpa-tracking-strategies",
-  bmi: "bmi-and-healthy-weight",
-  mortgage: "mortgage-payments-explained",
-  compound: "understanding-compound-interest",
-  loan: "loan-payoff-strategies",
-  calories: "macro-nutrition-guide",
-  geometry: "home-renovation-math"
-};
 function getRouteMeta(route) {
-  if (route.name === "calculator") return CALCULATOR_META[route.id];
-  if (route.name === "blog-article") return { title: "Blog Article — Calculator Pro", description: "Educational article from Calculator Pro." };
-  return PAGE_META[route.name] ?? PAGE_META.home;
+  if (route.name === "calculator") return CALCULATOR_META[route.id][route.lang];
+  if (route.name === "blog-article") {
+    const suffix = route.lang === "ar" ? " — حاسبة برو" : " — Calculator Pro";
+    return { title: `${route.slug}${suffix}`, description: PAGE_META.blog[route.lang].description };
+  }
+  return PAGE_META[route.name][route.lang];
 }
 function getCalculatorArticleSlug(id) {
-  return CALCULATOR_ARTICLE_MAP[id];
+  const map = {
+    age: "math-in-everyday-life",
+    gpa: "gpa-tracking-strategies",
+    bmi: "bmi-and-healthy-weight",
+    mortgage: "mortgage-payments-explained",
+    compound: "understanding-compound-interest",
+    loan: "loan-payoff-strategies",
+    calories: "macro-nutrition-guide",
+    geometry: "home-renovation-math"
+  };
+  return map[id];
 }
-function Navbar({ activeRoute }) {
+function Navbar({ activeRoute, lang, togglePath }) {
   const { t } = useApp();
   const isActive = (path) => activeRoute === path;
   return /* @__PURE__ */ jsx("header", { className: "sticky top-0 z-40 border-b border-slate-700 bg-slate-950/95 backdrop-blur-md", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6", children: [
     /* @__PURE__ */ jsx(
       "a",
       {
-        href: "/",
+        href: lang === "ar" ? "/ar/" : "/",
         className: "flex items-center gap-2 rounded-lg text-left transition-opacity hover:opacity-90",
         "aria-label": t.nav.brand,
         children: /* @__PURE__ */ jsx(
@@ -3065,8 +1521,8 @@ function Navbar({ activeRoute }) {
       CALCULATORS.map((calc) => /* @__PURE__ */ jsxs(
         "a",
         {
-          href: calculatorPath(calc.id),
-          className: `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive(calculatorPath(calc.id)) ? "bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}`,
+          href: calculatorPath(calc.id, lang),
+          className: `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive(calculatorPath(calc.id, lang)) ? "bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}`,
           children: [
             /* @__PURE__ */ jsx("span", { className: "me-1.5", children: calc.icon }),
             t.calculators[calc.id].name
@@ -3077,18 +1533,25 @@ function Navbar({ activeRoute }) {
       /* @__PURE__ */ jsx(
         "a",
         {
-          href: "/blog",
-          className: `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive("/blog") ? "bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}`,
+          href: lang === "ar" ? "/ar/blog" : "/blog",
+          className: `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive(lang === "ar" ? "/ar/blog" : "/blog") ? "bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}`,
           children: t.footer.links.blog
         }
       )
     ] }),
-    /* @__PURE__ */ jsx(LanguageSwitcher, {})
+    /* @__PURE__ */ jsx(LanguageSwitcher, { togglePath })
   ] }) });
 }
-function Footer() {
+function openPrivacySettings() {
+  var _a;
+  if (typeof window !== "undefined" && ((_a = window.googlefc) == null ? void 0 : _a.showRevocationMessage)) {
+    window.googlefc.showRevocationMessage();
+  }
+}
+function Footer({ lang }) {
   const { t } = useApp();
   const linkClass = "text-start text-sm text-slate-500 transition hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400";
+  const p = (path) => lang === "ar" ? `/ar${path}` : path;
   return /* @__PURE__ */ jsx("footer", { className: "border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-7xl px-4 py-10 sm:px-6", children: [
     /* @__PURE__ */ jsxs("div", { className: "grid gap-8 md:grid-cols-4", children: [
       /* @__PURE__ */ jsxs("div", { className: "md:col-span-1", children: [
@@ -3100,7 +1563,7 @@ function Footer() {
         /* @__PURE__ */ jsx("div", { className: "grid grid-cols-2 gap-1", children: CALCULATORS.map((calc) => /* @__PURE__ */ jsx(
           "a",
           {
-            href: calculatorPath(calc.id),
+            href: calculatorPath(calc.id, lang),
             className: linkClass,
             children: t.calculators[calc.id].name
           },
@@ -3110,17 +1573,18 @@ function Footer() {
       /* @__PURE__ */ jsxs("div", { children: [
         /* @__PURE__ */ jsx("div", { className: "mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200", children: t.footer.columns.pages }),
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-1", children: [
-          /* @__PURE__ */ jsx("a", { href: "/blog", className: linkClass, children: t.footer.links.blog }),
-          /* @__PURE__ */ jsx("a", { href: "/about", className: linkClass, children: t.footer.links.about }),
-          /* @__PURE__ */ jsx("a", { href: "/contact", className: linkClass, children: t.footer.links.contact })
+          /* @__PURE__ */ jsx("a", { href: p("/blog"), className: linkClass, children: t.footer.links.blog }),
+          /* @__PURE__ */ jsx("a", { href: p("/about"), className: linkClass, children: t.footer.links.about }),
+          /* @__PURE__ */ jsx("a", { href: p("/contact"), className: linkClass, children: t.footer.links.contact })
         ] })
       ] }),
       /* @__PURE__ */ jsxs("div", { children: [
         /* @__PURE__ */ jsx("div", { className: "mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200", children: t.footer.columns.legal }),
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-1", children: [
-          /* @__PURE__ */ jsx("a", { href: "/privacy", className: linkClass, children: t.footer.links.privacy }),
-          /* @__PURE__ */ jsx("a", { href: "/terms", className: linkClass, children: t.footer.links.terms }),
-          /* @__PURE__ */ jsx("a", { href: "/disclaimer", className: linkClass, children: t.footer.links.disclaimer })
+          /* @__PURE__ */ jsx("a", { href: p("/privacy"), className: linkClass, children: t.footer.links.privacy }),
+          /* @__PURE__ */ jsx("a", { href: p("/terms"), className: linkClass, children: t.footer.links.terms }),
+          /* @__PURE__ */ jsx("a", { href: p("/disclaimer"), className: linkClass, children: t.footer.links.disclaimer }),
+          /* @__PURE__ */ jsx("button", { type: "button", onClick: openPrivacySettings, className: `${linkClass} cursor-pointer text-start`, children: t.footer.links.privacySettings })
         ] })
       ] })
     ] }),
@@ -3191,8 +1655,7 @@ const faqs = {
       { q: "كيف أضيف مادة جديدة؟", a: 'اضغط على زر "إضافة مادة" ثم أدخل اسم المادة وعدد الساعات المعتمدة والدرجة الحرفية. سيُحدث المعدل تلقائياً.' },
       { q: "هل يمكنني حساب المعدل الفصلي والتراكمي معاً؟", a: "نعم، تُظهر الحاسبة المعدل الفصلي بناءً على المواد المدخلة، ويمكنك إضافة مواد من فصول سابقة لحساب المعدل التراكمي." },
       { q: "ماذا تعني الدرجات الحرفية مثل A+ و B-؟", a: "كل درجة حرفية لها قيمة رقمية على مقياس 4.0، فمثلاً A+ = 4.0 و B+ = 3.3 و C = 2.0. راجع جدول مقياس الدرجات المعروض في الحاسبة." },
-      { q: "هل المواد ذات الساعات المعتمدة الأكبر تؤثر أكثر في المعدل؟", a: "نعم، المادة ذات 4 ساعات معتمدة لها وزن ضعف مادة ذات ساعتين، لذا فإن درجتك فيها تؤثر في معدلك النهائي بدرجة أكبر." },
-      { q: "هل يمكنني تجربة درجات متوقعة قبل الامتحانات؟", a: "نعم، أدخل موادك الحالية مع الدرجات المتوقعة لترى أين سيصل معدلك، ثم عدّل درجة مادة واحدة لمعرفة ما تحتاجه لتحقيق هدفك." }
+      { q: "هل المواد ذات الساعات المعتمدة الأكبر تؤثر أكثر في المعدل؟", a: "نعم، المادة ذات 4 ساعات معتمدة لها وزن ضعف مادة ذات ساعتين، لذا فإن درجتك فيها تؤثر في معدلك النهائي بدرجة أكبر." }
     ],
     bmi: [
       { q: "ما هو مؤشر كتلة الجسم (BMI)؟", a: "مؤشر كتلة الجسم هو مقياس يُستخدم لتقييم وزنك بالنسبة لطولك. يُصنف إلى أربع فئات: نقص الوزن، وزن طبيعي، زيادة الوزن، والسمنة." },
@@ -3294,180 +1757,6 @@ const faqs = {
       { q: "How do I calculate a room area for flooring cost?", a: 'Select "Rectangle" and enter the room length and width in meters. Multiply the area by the price per square meter for cost, and add 10% for waste.' },
       { q: "What value of π does the calculator use?", a: "The calculator uses π ≈ 3.14159, which is accurate enough for all practical applications." }
     ]
-  },
-  es: {
-    age: [
-      { q: "¿Cómo calculo mi edad exacta?", a: 'Ingrese su fecha de nacimiento en el campo "Fecha de Nacimiento", establezca la fecha objetivo y haga clic en "Calcular Edad". El resultado muestra años, meses y días con precisión.' },
-      { q: "¿Puedo convertir fechas entre los calendarios gregoriano e hijri?", a: 'Sí, use la sección "Conversor Hijri ↔ Gregoriano" debajo de la calculadora. Elija la dirección, ingrese la fecha en formato YYYY-MM-DD y haga clic en "Convertir".' },
-      { q: "¿Cómo se determina mi signo zodiacal?", a: "Su signo zodiacal se determina automáticamente por el mes y día de su fecha de nacimiento, no por el año. Permanece igual toda su vida." },
-      { q: "¿Es la calculadora precisa para uso oficial?", a: "La calculadora es precisa para uso general, pero para documentos oficiales recomendamos verificar con un calendario aprobado debido a ligeras diferencias entre métodos de cálculo hijri." },
-      { q: "¿Qué son los años bisiestos y cómo afectan el cálculo?", a: "Los años bisiestos añaden un día extra a febrero cada cuatro años. La calculadora los tiene en cuenta automáticamente al calcular los días totales." }
-    ],
-    gpa: [
-      { q: "¿Qué es el GPA (Promedio de Calificaciones)?", a: "El GPA es un promedio ponderado de sus calificaciones basado en las horas de crédito de cada curso. Se calcula en una escala de 4.0 en la mayoría de las universidades." },
-      { q: "¿Cómo añado un nuevo curso?", a: 'Haga clic en "Añadir Curso" e ingrese el nombre del curso, las horas de crédito y la calificación. El GPA se actualiza automáticamente.' },
-      { q: "¿Puedo calcular el promedio semestral y acumulado?", a: "Sí, la calculadora muestra su promedio semestral y puede añadir cursos de semestres anteriores para calcular el promedio acumulado." },
-      { q: "¿Qué significan las calificaciones como A+ y B-?", a: "Cada calificación tiene un valor numérico en la escala 4.0, por ejemplo, A+ = 4.0, B+ = 3.3, C = 2.0. Consulte la tabla de escala de calificaciones." },
-      { q: "¿Los cursos con más créditos afectan más el GPA?", a: "Sí, los cursos con más horas de crédito tienen mayor peso en el cálculo del GPA, por lo que su calificación impacta más significativamente." }
-    ],
-    bmi: [
-      { q: "¿Qué es el Índice de Masa Corporal (IMC)?", a: "El IMC es una medida que evalúa su peso en relación con su altura. Se clasifica en cuatro categorías: bajo peso, normal, sobrepeso y obesidad." },
-      { q: "¿Qué sistema de unidades debo usar?", a: "Puede usar el sistema métrico (cm/kg) o el imperial (ft/lbs). Ambos dan el mismo resultado preciso." },
-      { q: "¿Es el IMC adecuado para atletas?", a: "El IMC puede ser alto para los atletas debido a la masa muscular, pero esto no significa que tengan sobrepeso. Consulte a un especialista para medir la grasa corporal." },
-      { q: "¿Cuál es el rango de peso ideal?", a: "El rango de peso ideal se calcula según su altura usando valores saludables de IMC (18.5 a 24.9)." },
-      { q: "¿Con qué frecuencia debo revisar mi IMC?", a: "Se recomienda revisar el IMC cada pocos meses en lugar de centrarse en las fluctuaciones diarias naturales de peso." }
-    ],
-    mortgage: [
-      { q: "¿Cómo calculo mi pago mensual de hipoteca?", a: 'Ingrese el precio de la propiedad, el pago inicial, la tasa de interés anual y el plazo del préstamo, luego haga clic en "Calcular Hipoteca".' },
-      { q: "¿Qué es una tabla de amortización?", a: "Es una tabla que muestra cómo se divide cada pago mensual entre capital e intereses, y cómo disminuye el saldo mes a mes." },
-      { q: "¿Cómo afecta el pago inicial al pago mensual?", a: "Un pago inicial mayor reduce el monto del préstamo, lo que disminuye el pago mensual y los intereses totales." },
-      { q: "¿Puedo ahorrar dinero haciendo pagos adicionales?", a: "Sí, hacer un pago adicional al año puede reducir años de su hipoteca y ahorrar miles en intereses." },
-      { q: "¿Cuál es la diferencia entre tasa fija y variable?", a: "La tasa fija permanece igual durante el préstamo, mientras que la variable cambia con las condiciones del mercado. Esta calculadora usa tasa fija." }
-    ],
-    compound: [
-      { q: "¿Qué es el interés compuesto?", a: "El interés compuesto significa ganar rendimientos sobre su capital y sobre los intereses acumulados, lo que genera crecimiento exponencial." },
-      { q: "¿Cómo uso la calculadora de interés compuesto?", a: 'Ingrese la inversión inicial, la aportación mensual, la tasa de interés anual y los años, luego haga clic en "Calcular Crecimiento".' },
-      { q: "¿Cuál es la diferencia entre aportación mensual e inversión inicial?", a: "La inversión inicial es el monto que deposita al principio, mientras que la aportación mensual es lo que añade cada mes." },
-      { q: "¿Está garantizado el rendimiento calculado?", a: "No, es una proyección teórica basada en una tasa fija. Los rendimientos reales pueden variar por fluctuaciones del mercado, comisiones e impuestos." },
-      { q: "¿Cuándo debo empezar a invertir?", a: "Cuanto antes empiece, mejor, porque el interés compuesto necesita tiempo. Incluso las pequeñas aportaciones crecen significativamente en décadas." }
-    ],
-    loan: [
-      { q: "¿Qué es la cuota mensual (EMI)?", a: "La cuota mensual es el monto fijo que paga cada mes para amortizar un préstamo, compuesto por una parte del capital y una de los intereses." },
-      { q: "¿Cómo calculo mi pago mensual del préstamo?", a: 'Ingrese el monto del préstamo, la tasa de interés anual y el plazo, luego haga clic en "Calcular Préstamo".' },
-      { q: "¿Funciona para todo tipo de préstamos?", a: "Sí, funciona para préstamos personales, de auto, estudiantiles y comerciales con tasa fija y pagos mensuales iguales." },
-      { q: "¿Cómo reduzco los intereses totales?", a: "Elija un plazo más corto si puede pagar una cuota mayor, o compare varias ofertas para encontrar la tasa más baja." },
-      { q: "¿Se incluyen comisiones e impuestos?", a: "No, esta calculadora solo calcula intereses. Añada comisiones adicionales manualmente a sus estimaciones." }
-    ],
-    calories: [
-      { q: "¿Cómo determina la calculadora mis necesidades calóricas?", a: "Usa la ecuación Mifflin-St Jeor para calcular la Tasa Metabólica Basal (TMB), luego la multiplica por un factor de actividad para obtener el TDEE." },
-      { q: "¿Cuál es la diferencia entre TMB y TDEE?", a: "La TMB son las calorías que su cuerpo quema en reposo total, mientras que el TDEE es la TMB multiplicada por su factor de actividad." },
-      { q: "¿Cómo elijo el nivel de actividad correcto?", a: 'Elija "sedentario" si no hace ejercicio, "ligeramente activo" para 1-3 días/semana, "moderadamente activo" para 3-5 días, "muy activo" para 6-7 días.' },
-      { q: "¿Qué son los macronutrientes?", a: "Los macronutrientes son proteínas, carbohidratos y grasas. La calculadora muestra cuántos gramos de cada uno necesita diariamente." },
-      { q: "¿Debo seguir las calorías calculadas exactamente?", a: "Úselas como guía general. Monitoree su progreso cada dos semanas y ajuste las calorías según los resultados." }
-    ],
-    geometry: [
-      { q: "¿Qué figuras puedo calcular?", a: "La calculadora soporta seis figuras: rectángulo, triángulo, círculo, trapecio, paralelogramo y cuadrado." },
-      { q: "¿Cómo calculo el área de un círculo?", a: 'Seleccione "Círculo" e ingrese el radio. El área se calcula con la fórmula π × radio².' },
-      { q: "¿Puedo calcular el perímetro también?", a: "Sí, la calculadora muestra tanto el área como el perímetro para cada figura seleccionada." },
-      { q: "¿Cómo calculo el área de una habitación?", a: 'Seleccione "Rectángulo" e ingrese el largo y ancho en metros. Multiplique el área por el precio por metro cuadrado.' },
-      { q: "¿Qué valor de π usa la calculadora?", a: "La calculadora usa π ≈ 3.14159, preciso para todas las aplicaciones prácticas." }
-    ]
-  },
-  fr: {
-    age: [
-      { q: "Comment calculer mon âge exact ?", a: `Entrez votre date de naissance dans le champ "Date de Naissance", définissez la date cible, puis cliquez sur "Calculer l'Âge". Le résultat affiche années, mois et jours.` },
-      { q: "Puis-je convertir des dates entre calendriers grégorien et hégirien ?", a: 'Oui, utilisez la section "Convertisseur Hégirien ↔ Grégorien" sous la calculatrice. Choisissez la direction, entrez la date au format YYYY-MM-DD, puis cliquez sur "Convertir".' },
-      { q: "Comment mon signe du zodiaque est-il déterminé ?", a: "Votre signe est déterminé automatiquement par le mois et le jour de votre naissance, pas l'année. Il reste le même toute votre vie." },
-      { q: "La calculatrice est-elle précise pour un usage officiel ?", a: "Elle est précise pour un usage général, mais pour les documents officiels, vérifiez avec un calendrier approuvé en raison de légères différences entre méthodes de calcul hégirien." },
-      { q: "Que sont les années bissextiles et comment affectent-elles le calcul ?", a: "Les années bissextiles ajoutent un jour supplémentaire en février tous les quatre ans. La calculatrice en tient compte automatiquement." }
-    ],
-    gpa: [
-      { q: "Qu'est-ce que le GPA ?", a: "Le GPA est une moyenne pondérée de vos notes basée sur les crédits de chaque cours. Il est calculé sur une échelle de 4.0 dans la plupart des universités." },
-      { q: "Comment ajouter un nouveau cours ?", a: 'Cliquez sur "Ajouter un Cours" puis entrez le nom du cours, les crédits et la note. Le GPA se met à jour automatiquement.' },
-      { q: "Puis-je calculer le GPA semestriel et cumulatif ?", a: "Oui, la calculatrice affiche votre GPA semestriel et vous pouvez ajouter des cours des semestres précédents pour le GPA cumulatif." },
-      { q: "Que signifient les notes comme A+ et B- ?", a: "Chaque note a une valeur numérique sur l'échelle 4.0, par exemple A+ = 4.0, B+ = 3.3, C = 2.0. Consultez le tableau de l'échelle des notes." },
-      { q: "Les cours à plus de crédits affectent-ils plus le GPA ?", a: "Oui, les cours avec plus de crédits ont un poids plus important, donc votre note les concernant a un impact plus significatif." }
-    ],
-    bmi: [
-      { q: "Qu'est-ce que l'IMC ?", a: "L'IMC est une mesure qui évalue votre poids par rapport à votre taille. Il est classé en quatre catégories : insuffisant, normal, surpoids et obésité." },
-      { q: "Quel système d'unités utiliser ?", a: "Vous pouvez utiliser le système métrique (cm/kg) ou impérial (pi/lbs). Les deux donnent le même résultat précis." },
-      { q: "L'IMC convient-il aux athlètes ?", a: "L'IMC peut être élevé pour les athlètes en raison de la masse musculaire. Consultez un spécialiste pour mesurer la graisse corporelle." },
-      { q: "Quelle est la plage de poids idéal ?", a: "Elle est calculée selon votre taille en utilisant les valeurs saines d'IMC (18.5 à 24.9)." },
-      { q: "À quelle fréquence vérifier mon IMC ?", a: "Il est recommandé de vérifier l'IMC tous les quelques mois plutôt que de se concentrer sur les fluctuations quotidiennes." }
-    ],
-    mortgage: [
-      { q: "Comment calculer ma mensualité hypothécaire ?", a: `Entrez le prix du bien, la mise de fonds, le taux d'intérêt annuel et la durée, puis cliquez sur "Calculer l'Hypothèque".` },
-      { q: "Qu'est-ce qu'un tableau d'amortissement ?", a: "C'est un tableau montrant comment chaque mensualité se répartit entre capital et intérêts, et comment le solde diminue." },
-      { q: "Comment la mise de fonds affecte-t-elle la mensualité ?", a: "Une mise de fonds plus importante réduit le montant du prêt, ce qui diminue la mensualité et les intérêts totaux." },
-      { q: "Puis-je économiser en faisant des paiements supplémentaires ?", a: "Oui, un paiement supplémentaire par an peut réduire de plusieurs années votre hypothèque et économiser des milliers." },
-      { q: "Quelle est la différence entre taux fixe et variable ?", a: "Le taux fixe reste le même pendant toute la durée, tandis que le variable change avec les conditions du marché. Cette calculatrice utilise un taux fixe." }
-    ],
-    compound: [
-      { q: "Qu'est-ce que l'intérêt composé ?", a: "L'intérêt composé signifie gagner des rendements sur votre capital et sur les intérêts accumulés, créant une croissance exponentielle." },
-      { q: "Comment utiliser la calculatrice d'intérêts composés ?", a: `Entrez l'investissement initial, le versement mensuel, le taux annuel et les années, puis cliquez sur "Calculer la Croissance".` },
-      { q: "Quelle est la différence entre versement mensuel et investissement initial ?", a: "L'investissement initial est le montant déposé au départ, tandis que le versement mensuel est ce que vous ajoutez chaque mois." },
-      { q: "Le rendement calculé est-il garanti ?", a: "Non, c'est une projection théorique basée sur un taux fixe. Les rendements réels peuvent varier." },
-      { q: "Quand dois-je commencer à investir ?", a: "Plus tôt vous commencez, mieux c'est, car l'intérêt composé a besoin de temps. Même de petites contributions croissent sur des décennies." }
-    ],
-    loan: [
-      { q: "Qu'est-ce que la mensualité (EMI) ?", a: "C'est le montant fixe que vous payez chaque mois pour rembourser un prêt, comprenant une part de capital et une part d'intérêts." },
-      { q: "Comment calculer ma mensualité de prêt ?", a: `Entrez le montant du prêt, le taux d'intérêt annuel et la durée, puis cliquez sur "Calculer le Prêt".` },
-      { q: "Cela fonctionne-t-il pour tous les types de prêts ?", a: "Oui, pour les prêts personnels, auto, étudiants et commerciaux à taux fixe et mensualités égales." },
-      { q: "Comment réduire les intérêts totaux ?", a: "Choisissez une durée plus courte si vous pouvez assumer une mensualité plus élevée, ou comparez plusieurs offres." },
-      { q: "Les frais et taxes sont-ils inclus ?", a: "Non, cette calculatrice ne calcule que les intérêts. Ajoutez les frais supplémentaires manuellement." }
-    ],
-    calories: [
-      { q: "Comment la calculatrice détermine-t-elle mes besoins caloriques ?", a: "Elle utilise l'équation Mifflin-St Jeor pour le métabolisme de base (BMR), puis le multiplie par un facteur d'activité pour le TDEE." },
-      { q: "Quelle est la différence entre BMR et TDEE ?", a: "Le BMR est les calories brûlées au repos total, tandis que le TDEE est le BMR multiplié par votre facteur d'activité." },
-      { q: "Comment choisir le bon niveau d'activité ?", a: 'Choisissez "sédentaire" sans exercice, "légèrement actif" pour 1-3 jours/semaine, "modérément actif" pour 3-5 jours, "très actif" pour 6-7 jours.' },
-      { q: "Que sont les macronutriments ?", a: "Ce sont les protéines, glucides et lipides. La calculatrice montre combien de grammes de chaque vous sont nécessaires." },
-      { q: "Dois-je suivre exactement les calories calculées ?", a: "Utilisez-les comme guide. Surveillez vos progrès toutes les deux semaines et ajustez." }
-    ],
-    geometry: [
-      { q: "Quelles formes puis-je calculer ?", a: "La calculatrice supporte six formes : rectangle, triangle, cercle, trapèze, parallélogramme et carré." },
-      { q: "Comment calculer l'aire d'un cercle ?", a: `Sélectionnez "Cercle" et entrez le rayon. L'aire est calculée avec π × rayon².` },
-      { q: "Puis-je calculer le périmètre aussi ?", a: "Oui, la calculatrice affiche l'aire et le périmètre pour chaque forme." },
-      { q: "Comment calculer l'aire d'une pièce ?", a: `Sélectionnez "Rectangle" et entrez la longueur et largeur en mètres. Multipliez l'aire par le prix au mètre carré.` },
-      { q: "Quelle valeur de π utilise la calculatrice ?", a: "La calculatrice utilise π ≈ 3.14159, précis pour toutes les applications pratiques." }
-    ]
-  },
-  de: {
-    age: [
-      { q: "Wie berechne ich mein genaues Alter?", a: 'Geben Sie Ihr Geburtsdatum in das Feld "Geburtsdatum" ein, setzen Sie das Zieldatum und klicken Sie auf "Alter berechnen". Das Ergebnis zeigt Jahre, Monate und Tage.' },
-      { q: "Kann ich zwischen gregorianischen und hidschri Daten konvertieren?", a: 'Ja, verwenden Sie den "Hidschri ↔ Gregorianisch Konverter" unter der Rechnung. Wählen Sie die Richtung, geben Sie das Datum als YYYY-MM-DD ein und klicken Sie auf "Konvertieren".' },
-      { q: "Wie wird mein Sternzeichen bestimmt?", a: "Ihr Sternzeichen wird automatisch durch Monat und Tag Ihres Geburtsdatums bestimmt, nicht durch das Jahr. Es bleibt lebenslang gleich." },
-      { q: "Ist der Rechner für offizielle Zwecke genau genug?", a: "Er ist für allgemeine Nutzung genau, aber für offizielle Dokumente empfehlen wir die Verifizierung mit einem genehmigten Kalender." },
-      { q: "Was sind Schaltjahre und wie beeinflussen sie die Berechnung?", a: "Schaltjahre fügen Februar alle vier Jahre einen Tag hinzu. Der Rechner berücksichtigt sie automatisch." }
-    ],
-    gpa: [
-      { q: "Was ist der GPA?", a: "Der GPA ist ein gewichteter Durchschnitt Ihrer Noten basierend auf den Credits jedes Kurses. Er wird auf einer 4.0-Skala berechnet." },
-      { q: "Wie füge ich einen neuen Kurs hinzu?", a: 'Klicken Sie auf "Kurs hinzufügen" und geben Sie Kursname, Credits und Note ein. Der GPA aktualisiert sich automatisch.' },
-      { q: "Kann ich Semester- und Gesamt-GPA berechnen?", a: "Ja, der Rechner zeigt Ihren Semester-GPA und Sie können Kurse früherer Semester hinzufügen für den Gesamt-GPA." },
-      { q: "Was bedeuten Noten wie A+ und B-?", a: "Jede Note hat einen numerischen Wert auf der 4.0-Skala, z.B. A+ = 4.0, B+ = 3.3, C = 2.0. Siehe die Notenskala-Tabelle." },
-      { q: "Beeinflussen Kurse mit mehr Credits den GPA mehr?", a: "Ja, Kurse mit mehr Credits haben ein höheres Gewicht, daher wirkt sich Ihre Note dort stärker aus." }
-    ],
-    bmi: [
-      { q: "Was ist der BMI?", a: "Der BMI ist ein Maß, das Ihr Gewicht relativ zu Ihrer Größe bewertet. Er wird in vier Kategorien eingeteilt: Untergewicht, Normalgewicht, Übergewicht und Adipositas." },
-      { q: "Welches Einheitensystem soll ich verwenden?", a: "Sie können metrisch (cm/kg) oder imperial (ft/lbs) verwenden. Beide geben dasselbe genaue Ergebnis." },
-      { q: "Ist der BMI für Sportler geeignet?", a: "Der BMI kann bei Sportlern wegen der Muskelmasse hoch sein. Konsultieren Sie einen Spezialisten für Körperfettmessung." },
-      { q: "Was ist der Idealgewichtsbereich?", a: "Er wird basierend auf Ihrer Größe mit gesunden BMI-Werten (18.5 bis 24.9) berechnet." },
-      { q: "Wie oft sollte ich meinen BMI überprüfen?", a: "Es wird empfohlen, den BMI alle paar Monate zu überprüfen statt sich auf tägliche Schwankungen zu konzentrieren." }
-    ],
-    mortgage: [
-      { q: "Wie berechne ich meine monatliche Hypotheksrate?", a: 'Geben Sie Immobilienpreis, Anzahlung, Zinssatz und Laufzeit ein, dann klicken Sie auf "Hypothek berechnen".' },
-      { q: "Was ist ein Tilgungsplan?", a: "Eine Tabelle, die zeigt, wie jede monatliche Rate zwischen Tilgung und Zinsen aufgeteilt wird und wie die Restschuld sinkt." },
-      { q: "Wie beeinflusst die Anzahlung die monatliche Rate?", a: "Eine höhere Anzahlung reduziert die Kreditsumme und senkt damit die monatliche Rate und die Gesamtzinsen." },
-      { q: "Kann ich durch zusätzliche Zahlungen sparen?", a: "Ja, eine zusätzliche Zahlung pro Jahr kann Jahre von Ihrer Hypothek streichen und Tausende sparen." },
-      { q: "Was ist der Unterschied zwischen festem und variablem Zinssatz?", a: "Ein fester Zinssatz bleibt gleich, ein variabler ändert sich mit den Marktbedingungen. Dieser Rechner verwendet einen festen Zinssatz." }
-    ],
-    compound: [
-      { q: "Was ist Zinseszins?", a: "Zinseszins bedeutet Erträge auf Ihr Kapital und auf angesammelte Zinsen, was zu exponentiellem Wachstum führt." },
-      { q: "Wie verwende ich den Zinseszinsrechner?", a: 'Geben Sie Anfangsinvestition, monatlichen Beitrag, Zinssatz und Jahre ein, dann klicken Sie auf "Wachstum berechnen".' },
-      { q: "Was ist der Unterschied zwischen monatlichem Beitrag und Anfangsinvestition?", a: "Die Anfangsinvestition ist der anfängliche Betrag, der monatliche Beitrag ist was Sie jeden Monat hinzufügen." },
-      { q: "Ist die berechnete Rendite garantiert?", a: "Nein, es ist eine theoretische Projektion. Tatsächliche Erträge können durch Marktschwankungen, Gebühren und Steuern abweichen." },
-      { q: "Wann sollte ich anfangen zu investieren?", a: "Je früher, desto besser, da Zinseszins Zeit braucht. Auch kleine Beiträge wachsen über Jahrzehnte erheblich." }
-    ],
-    loan: [
-      { q: "Was ist eine monatliche Rate (EMI)?", a: "Die monatliche Rate ist der feste Betrag, den Sie jeden Monat zur Rückzahlung eines Kredits zahlen, bestehend aus Tilgung und Zinsen." },
-      { q: "Wie berechne ich meine monatliche Kreditrate?", a: 'Geben Sie Kreditsumme, Zinssatz und Laufzeit ein, dann klicken Sie auf "Kredit berechnen".' },
-      { q: "Funktioniert das für alle Kreditarten?", a: "Ja, für persönliche, Auto-, Studien- und Geschäftskredite mit festem Zinssatz und gleichen monatlichen Raten." },
-      { q: "Wie reduziere ich die Gesamtzinsen?", a: "Wählen Sie eine kürzere Laufzeit, wenn Sie die höhere Rate verkraften können, oder vergleichen Sie mehrere Angebote." },
-      { q: "Sind Gebühren und Steuern enthalten?", a: "Nein, dieser Rechner berechnet nur Zinsen. Fügen Sie zusätzliche Gebühren manuell hinzu." }
-    ],
-    calories: [
-      { q: "Wie bestimmt der Rechner meinen Kalorienbedarf?", a: "Er verwendet die Mifflin-St Jeor-Gleichung für den Grundumsatz (BMR) und multipliziert mit einem Aktivitätsfaktor für den Gesamtenergiebedarf (TDEE)." },
-      { q: "Was ist der Unterschied zwischen BMR und TDEE?", a: "BMR sind die Kalorien in völliger Ruhe, TDEE ist BMR multipliziert mit Ihrem Aktivitätsfaktor." },
-      { q: "Wie wähle ich das richtige Aktivitätsniveau?", a: 'Wählen Sie "sitzend" ohne Sport, "leicht aktiv" für 1-3 Tage/Woche, "mäßig aktiv" für 3-5 Tage, "sehr aktiv" für 6-7 Tage.' },
-      { q: "Was sind Makronährstoffe?", a: "Das sind Protein, Kohlenhydrate und Fette. Der Rechner zeigt, wie viele Gramm Sie täglich benötigen." },
-      { q: "Sollte ich die Kalorien genau befolgen?", a: "Verwenden Sie sie als Leitfaden. Überwachen Sie Ihren Fortschritt alle zwei Wochen und passen Sie an." }
-    ],
-    geometry: [
-      { q: "Welche Formen kann ich berechnen?", a: "Der Rechner unterstützt sechs Formen: Rechteck, Dreieck, Kreis, Trapez, Parallelogramm und Quadrat." },
-      { q: "Wie berechne ich die Fläche eines Kreises?", a: 'Wählen Sie "Kreis" und geben Sie den Radius ein. Die Fläche wird mit π × Radius² berechnet.' },
-      { q: "Kann ich auch den Umfang berechnen?", a: "Ja, der Rechner zeigt sowohl Fläche als auch Umfang für jede Form." },
-      { q: "Wie berechne ich die Fläche eines Raumes?", a: 'Wählen Sie "Rechteck" und geben Sie Länge und Breite in Metern ein. Multiplizieren Sie die Fläche mit dem Preis pro Quadratmeter.' },
-      { q: "Welchen π-Wert verwendet der Rechner?", a: "Der Rechner verwendet π ≈ 3.14159, genau genug für alle praktischen Anwendungen." }
-    ]
   }
 };
 function getFAQs(lang, calcId) {
@@ -3486,10 +1775,7 @@ const RELATED = {
 };
 const RELATED_HEADING = {
   ar: "حاسبات ذات صلة",
-  en: "Related Calculators",
-  es: "Calculadoras relacionadas",
-  fr: "Calculatrices associées",
-  de: "Ähnliche Rechner"
+  en: "Related Calculators"
 };
 function SEOContent({ calculatorId }) {
   const { t, lang } = useApp();
@@ -3552,7 +1838,7 @@ function SEOContent({ calculatorId }) {
         return /* @__PURE__ */ jsxs(
           "a",
           {
-            href: calculatorPath(id),
+            href: calculatorPath(id, lang),
             className: "flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-brand-400 hover:bg-brand-50 dark:border-slate-600 dark:text-slate-200 dark:hover:border-brand-500 dark:hover:bg-brand-900/20",
             children: [
               /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: (_a = CALCULATORS.find((c) => c.id === id)) == null ? void 0 : _a.icon }),
@@ -6706,10 +4992,7 @@ const arBlogArticles = [
 ];
 const blogArticlesByLang = {
   en: indexBySlug(enBlogArticles),
-  ar: indexBySlug(arBlogArticles),
-  es: indexBySlug(enBlogArticles),
-  fr: indexBySlug(enBlogArticles),
-  de: indexBySlug(enBlogArticles)
+  ar: indexBySlug(arBlogArticles)
 };
 function indexBySlug(articles) {
   const dict = {};
@@ -6723,22 +5006,26 @@ function getArticleList(lang) {
   const list = blogArticlesByLang[lang];
   return Object.values(list);
 }
+function getAllSlugs() {
+  return Object.keys(blogArticlesByLang.en);
+}
 function BlogPage() {
   const { t, lang } = useApp();
   const articles = getArticleList(lang);
+  const blogPrefix = lang === "ar" ? "/ar/blog" : "/blog";
   return /* @__PURE__ */ jsxs("div", { className: "animate-fade-in", children: [
     /* @__PURE__ */ jsxs("div", { className: "mb-8 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-8 text-center text-white sm:p-12", children: [
       /* @__PURE__ */ jsx("h1", { className: "text-3xl font-bold sm:text-4xl", children: t.pages.blogTitle }),
       /* @__PURE__ */ jsx("p", { className: "mx-auto mt-3 max-w-2xl text-brand-50", children: t.pages.blogSubtitle })
     ] }),
-    /* @__PURE__ */ jsx("div", { className: "grid gap-6 sm:grid-cols-2", children: articles.map((article) => /* @__PURE__ */ jsx(ArticleCard, { article, readMoreLabel: t.pages.readMore }, article.slug)) })
+    /* @__PURE__ */ jsx("div", { className: "grid gap-6 sm:grid-cols-2", children: articles.map((article) => /* @__PURE__ */ jsx(ArticleCard, { article, readMoreLabel: t.pages.readMore, blogPrefix }, article.slug)) })
   ] });
 }
-function ArticleCard({ article, readMoreLabel }) {
+function ArticleCard({ article, readMoreLabel, blogPrefix }) {
   return /* @__PURE__ */ jsxs(
     "a",
     {
-      href: `/blog/${article.slug}`,
+      href: `${blogPrefix}/${article.slug}`,
       className: "group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 text-start transition hover:border-brand-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500",
       children: [
         /* @__PURE__ */ jsxs("div", { className: "mb-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400", children: [
@@ -6755,8 +5042,8 @@ function ArticleCard({ article, readMoreLabel }) {
     }
   );
 }
-function BlogArticlePage({ article }) {
-  const { t, dir } = useApp();
+function BlogArticlePage({ article, backPath }) {
+  const { t } = useApp();
   const renderContent = (content) => {
     const lines = content.split("\n");
     const elements = [];
@@ -6791,7 +5078,7 @@ function BlogArticlePage({ article }) {
     /* @__PURE__ */ jsxs(
       "a",
       {
-        href: "/blog",
+        href: backPath,
         className: "mb-6 flex items-center gap-1.5 text-sm font-medium text-brand-600 transition hover:text-brand-700 dark:text-brand-400",
         children: [
           /* @__PURE__ */ jsx("svg", { className: "h-4 w-4 flip-x", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M15 19l-7-7 7-7" }) }),
@@ -6855,13 +5142,13 @@ function BlogArticleContent({ article }) {
     /* @__PURE__ */ jsx("div", { className: "border-t border-slate-200 pt-6 dark:border-slate-700", children: renderContent(article.content) })
   ] });
 }
-function LegalPage({ content }) {
+function LegalPage({ content, homePath }) {
   const { t } = useApp();
   return /* @__PURE__ */ jsxs("div", { className: "animate-fade-in mx-auto max-w-3xl", children: [
     /* @__PURE__ */ jsxs(
       "a",
       {
-        href: "/",
+        href: homePath,
         className: "mb-6 flex items-center gap-1.5 text-sm font-medium text-brand-600 transition hover:text-brand-700 dark:text-brand-400",
         children: [
           /* @__PURE__ */ jsx("svg", { className: "h-4 w-4 flip-x", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M15 19l-7-7 7-7" }) }),
@@ -6902,7 +5189,57 @@ async function sendContactMessage(data) {
     throw new Error("Message delivery failed");
   }
 }
+const STRINGS = {
+  en: {
+    title: "Contact Us",
+    intro: "We welcome your questions, suggestions, and feedback. Fill in the form below and we will get back to you as soon as possible.",
+    orEmail: "Or email us directly at:",
+    name: "Name",
+    email: "Email",
+    subject: "Subject",
+    message: "Message",
+    namePh: "Your full name",
+    subjectPh: "Subject of your message",
+    messagePh: "Write your message here...",
+    errName: "Please enter your name",
+    errEmail: "Please enter your email address",
+    errEmailInvalid: "Invalid email address",
+    errSubject: "Please enter a subject",
+    errMessage: "Your message is too short (at least 10 characters)",
+    errSend: "Could not send your message right now. Please try again later.",
+    sentTitle: "Your message has been sent!",
+    sentBody: "Thank you for reaching out. We will reply as soon as possible.",
+    sendAnother: "Send another message",
+    sending: "Sending...",
+    send: "Send Message"
+  },
+  ar: {
+    title: "اتصل بنا",
+    intro: "نرحب بأسئلتك واقتراحاتك وملاحظاتك. املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن.",
+    orEmail: "أو راسلنا مباشرة على:",
+    name: "الاسم",
+    email: "البريد الإلكتروني",
+    subject: "الموضوع",
+    message: "الرسالة",
+    namePh: "اسمك الكامل",
+    subjectPh: "موضوع رسالتك",
+    messagePh: "اكتب رسالتك هنا...",
+    errName: "الرجاء إدخال اسمك",
+    errEmail: "الرجاء إدخال بريدك الإلكتروني",
+    errEmailInvalid: "البريد الإلكتروني غير صالح",
+    errSubject: "الرجاء إدخال الموضوع",
+    errMessage: "الرسالة قصيرة جداً (10 أحرف على الأقل)",
+    errSend: "تعذر إرسال رسالتك الآن. يرجى المحاولة مرة أخرى لاحقاً.",
+    sentTitle: "تم إرسال رسالتك بنجاح!",
+    sentBody: "شكراً لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.",
+    sendAnother: "إرسال رسالة أخرى",
+    sending: "جاري الإرسال...",
+    send: "إرسال الرسالة"
+  }
+};
 function ContactPage() {
+  const { lang } = useApp();
+  const s = STRINGS[lang];
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -6915,17 +5252,17 @@ function ContactPage() {
   const [sendError, setSendError] = useState(null);
   const validate = () => {
     const newErrors = {};
-    if (!form.name.trim()) newErrors.name = "الرجاء إدخال اسمك";
+    if (!form.name.trim()) newErrors.name = s.errName;
     if (!form.email.trim()) {
-      newErrors.email = "الرجاء إدخال بريدك الإلكتروني";
+      newErrors.email = s.errEmail;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = "البريد الإلكتروني غير صالح";
+      newErrors.email = s.errEmailInvalid;
     }
-    if (!form.subject.trim()) newErrors.subject = "الرجاء إدخال الموضوع";
+    if (!form.subject.trim()) newErrors.subject = s.errSubject;
     if (!form.message.trim()) {
-      newErrors.message = "الرجاء إدخال رسالتك";
+      newErrors.message = s.errMessage;
     } else if (form.message.trim().length < 10) {
-      newErrors.message = "الرسالة قصيرة جداً (10 أحرف على الأقل)";
+      newErrors.message = s.errMessage;
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -6940,35 +5277,35 @@ function ContactPage() {
       setSubmitted(true);
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch {
-      setSendError("تعذر إرسال رسالتك الآن. يرجى المحاولة مرة أخرى لاحقاً.");
+      setSendError(s.errSend);
     } finally {
       setSubmitting(false);
     }
   };
   const fieldClass = (field) => `w-full rounded-lg border bg-white px-4 py-2.5 text-slate-700 outline-none transition focus:ring-2 dark:bg-slate-700 dark:text-white ${errors[field] ? "border-red-400 focus:border-red-500 focus:ring-red-200" : "border-slate-200 focus:border-brand-500 focus:ring-brand-200 dark:border-slate-600"}`;
   return /* @__PURE__ */ jsx("div", { className: "animate-fade-in mx-auto max-w-2xl", children: /* @__PURE__ */ jsxs("div", { className: "rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800 sm:p-8", children: [
-    /* @__PURE__ */ jsx("h1", { className: "mb-2 text-3xl font-bold text-slate-800 dark:text-white", children: "اتصل بنا" }),
-    /* @__PURE__ */ jsx("p", { className: "mb-2 text-slate-500 dark:text-slate-400", children: "نرحب بأسئلتك واقتراحاتك وملاحظاتك. املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن." }),
+    /* @__PURE__ */ jsx("h1", { className: "mb-2 text-3xl font-bold text-slate-800 dark:text-white", children: s.title }),
+    /* @__PURE__ */ jsx("p", { className: "mb-2 text-slate-500 dark:text-slate-400", children: s.intro }),
     /* @__PURE__ */ jsxs("p", { className: "mb-8 text-sm text-slate-600 dark:text-slate-300", children: [
-      "أو راسلنا مباشرة على:",
+      s.orEmail,
       " ",
       /* @__PURE__ */ jsx("a", { href: "mailto:contact@calculatorpro.world", className: "font-medium text-brand-600 underline underline-offset-2 transition hover:text-brand-700 dark:text-brand-400", children: "contact@calculatorpro.world" })
     ] }),
     submitted ? /* @__PURE__ */ jsxs("div", { className: "rounded-xl border border-green-200 bg-green-50 p-6 text-center dark:border-green-800 dark:bg-green-900/20", children: [
       /* @__PURE__ */ jsx("svg", { className: "mx-auto mb-3 h-12 w-12 text-green-500", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }) }),
-      /* @__PURE__ */ jsx("h3", { className: "mb-1 text-lg font-bold text-green-700 dark:text-green-300", children: "تم إرسال رسالتك بنجاح!" }),
-      /* @__PURE__ */ jsx("p", { className: "text-sm text-green-600 dark:text-green-400", children: "شكراً لتواصلك معنا. سنرد عليك في أقرب وقت ممكن." }),
+      /* @__PURE__ */ jsx("h3", { className: "mb-1 text-lg font-bold text-green-700 dark:text-green-300", children: s.sentTitle }),
+      /* @__PURE__ */ jsx("p", { className: "text-sm text-green-600 dark:text-green-400", children: s.sentBody }),
       /* @__PURE__ */ jsx(
         "button",
         {
           onClick: () => setSubmitted(false),
           className: "mt-4 rounded-lg bg-green-600 px-6 py-2 text-sm font-semibold text-white transition hover:bg-green-700",
-          children: "إرسال رسالة أخرى"
+          children: s.sendAnother
         }
       )
-    ] }) : /* @__PURE__ */ jsxs("form", { onSubmit: handleSubmit, className: "space-y-5", dir: "rtl", children: [
+    ] }) : /* @__PURE__ */ jsxs("form", { onSubmit: handleSubmit, className: "space-y-5", children: [
       /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: "الاسم" }),
+        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: s.name }),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -6976,13 +5313,13 @@ function ContactPage() {
             value: form.name,
             onChange: (e) => setForm({ ...form, name: e.target.value }),
             className: fieldClass("name"),
-            placeholder: "اسمك الكامل"
+            placeholder: s.namePh
           }
         ),
         errors.name && /* @__PURE__ */ jsx("p", { className: "mt-1 text-xs text-red-500", children: errors.name })
       ] }),
       /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: "البريد الإلكتروني" }),
+        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: s.email }),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -6997,7 +5334,7 @@ function ContactPage() {
         errors.email && /* @__PURE__ */ jsx("p", { className: "mt-1 text-xs text-red-500", children: errors.email })
       ] }),
       /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: "الموضوع" }),
+        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: s.subject }),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -7005,13 +5342,13 @@ function ContactPage() {
             value: form.subject,
             onChange: (e) => setForm({ ...form, subject: e.target.value }),
             className: fieldClass("subject"),
-            placeholder: "موضوع رسالتك"
+            placeholder: s.subjectPh
           }
         ),
         errors.subject && /* @__PURE__ */ jsx("p", { className: "mt-1 text-xs text-red-500", children: errors.subject })
       ] }),
       /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: "الرسالة" }),
+        /* @__PURE__ */ jsx("label", { className: "mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300", children: s.message }),
         /* @__PURE__ */ jsx(
           "textarea",
           {
@@ -7019,7 +5356,7 @@ function ContactPage() {
             onChange: (e) => setForm({ ...form, message: e.target.value }),
             rows: 5,
             className: fieldClass("message"),
-            placeholder: "اكتب رسالتك هنا..."
+            placeholder: s.messagePh
           }
         ),
         errors.message && /* @__PURE__ */ jsx("p", { className: "mt-1 text-xs text-red-500", children: errors.message })
@@ -7031,74 +5368,11 @@ function ContactPage() {
           type: "submit",
           disabled: submitting,
           className: "w-full rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60",
-          children: submitting ? "جاري الإرسال..." : "إرسال الرسالة"
+          children: submitting ? s.sending : s.send
         }
       )
     ] })
   ] }) });
-}
-const STORAGE_KEY = "cookie-consent";
-function CookieConsentBanner() {
-  const { t, dir } = useApp();
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) {
-        setVisible(true);
-      }
-    } catch {
-      setVisible(true);
-    }
-  }, []);
-  const handleChoice = (choice) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, choice);
-    } catch {
-    }
-    setVisible(false);
-  };
-  if (!visible) return null;
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      className: "fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur-sm shadow-lg dark:border-slate-700 dark:bg-slate-900/95",
-      role: "dialog",
-      "aria-label": "Cookie consent",
-      children: /* @__PURE__ */ jsxs("div", { className: "mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6", children: [
-        /* @__PURE__ */ jsxs("p", { className: "text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:max-w-2xl", children: [
-          t.cookie.message,
-          " ",
-          /* @__PURE__ */ jsx(
-            "a",
-            {
-              href: "/privacy",
-              className: "font-medium text-brand-600 underline underline-offset-2 transition hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300",
-              children: t.cookie.privacyLink
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxs("div", { className: "flex shrink-0 flex-col gap-2 sm:flex-row", children: [
-          /* @__PURE__ */ jsx(
-            "button",
-            {
-              onClick: () => handleChoice("declined"),
-              className: "rounded-lg border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800",
-              children: t.cookie.decline
-            }
-          ),
-          /* @__PURE__ */ jsx(
-            "button",
-            {
-              onClick: () => handleChoice("accepted"),
-              className: "rounded-lg bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700",
-              children: t.cookie.acceptAll
-            }
-          )
-        ] })
-      ] })
-    }
-  );
 }
 const enPrivacyPolicy = {
   title: "Privacy Policy",
@@ -7414,10 +5688,7 @@ const arDisclaimer = {
 };
 const legalByLang = {
   en: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
-  ar: { privacyPolicy: arPrivacyPolicy, termsOfService: arTermsOfService, aboutUs: arAboutUs, disclaimer: arDisclaimer },
-  es: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
-  fr: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer },
-  de: { privacyPolicy: enPrivacyPolicy, termsOfService: enTermsOfService, aboutUs: enAboutUs, disclaimer: enDisclaimer }
+  ar: { privacyPolicy: arPrivacyPolicy, termsOfService: arTermsOfService, aboutUs: arAboutUs, disclaimer: arDisclaimer }
 };
 function getLegalContent(type, lang) {
   return legalByLang[lang][type];
@@ -7445,39 +5716,23 @@ function stripTrackingParams(search) {
   const qs = params.toString();
   return { search: qs ? `?${qs}` : "", removed };
 }
-function normalizeCanonicalPath(rawPathname) {
-  let path = rawPathname.replace(/\/+$/, "");
-  if (!path) return "/";
-  if (path === "/blog" || path === "/blog/index.html") return "/blog/";
-  if (path.startsWith("/blog/") && !path.endsWith(".html")) path += ".html";
-  if (path === "/privacy" || path === "/terms" || path === "/about") path += ".html";
-  return path;
-}
-function canonicalPathForRoute(route) {
-  switch (route.name) {
-    case "home":
-      return "/";
-    case "blog":
-      return "/blog/";
-    case "blog-article":
-      return `/blog/${route.slug}.html`;
-    case "privacy":
-      return "/privacy.html";
-    case "terms":
-      return "/terms.html";
-    case "about":
-      return "/about.html";
-    case "disclaimer":
-      return "/disclaimer";
-    case "contact":
-      return "/contact";
-    case "calculator":
-      return normalizeCanonicalPath(calculatorPath(route.id));
+function hrefForLang(canonicalPath, lang) {
+  if (lang === "ar") {
+    return canonicalPath === "/" ? `${SITE_URL}/ar/` : `${SITE_URL}/ar${canonicalPath}`;
   }
+  return `${SITE_URL}${canonicalPath}`;
 }
-function canonicalUrl(pathname, search = "") {
-  const { search: cleanSearch } = stripTrackingParams(search);
-  return `${SITE_URL}${normalizeCanonicalPath(pathname)}${cleanSearch ? cleanSearch : ""}`;
+function upsertLink(rel, href, hreflang) {
+  const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`;
+  let link = document.querySelector(selector);
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", rel);
+    if (hreflang) link.setAttribute("hreflang", hreflang);
+    else link.setAttribute("rel", rel);
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", href);
 }
 function upsertMetaProperty(property, content) {
   let meta = document.querySelector(`meta[property="${property}"]`);
@@ -7489,16 +5744,28 @@ function upsertMetaProperty(property, content) {
   meta.setAttribute("content", content);
 }
 function setCanonical(rawPathname, search = "") {
-  const url = canonicalUrl(rawPathname, search);
-  let link = document.querySelector('link[rel="canonical"]');
+  stripTrackingParams(search);
+  let link = document.querySelector('link[rel="canonical"]:not([hreflang])');
   if (!link) {
     link = document.createElement("link");
     link.setAttribute("rel", "canonical");
     document.head.appendChild(link);
   }
+  const isAr = rawPathname === "/ar" || rawPathname.startsWith("/ar/");
+  const stripped = isAr ? rawPathname.slice(3) || "/" : rawPathname;
+  const trimmed = stripped.replace(/\/+$/, "") || "/";
+  let canonicalPath;
+  if (trimmed === "/") canonicalPath = "/";
+  else if (trimmed === "/blog") canonicalPath = "/blog/";
+  else if (trimmed === "/privacy" || trimmed === "/terms" || trimmed === "/about" || trimmed === "/disclaimer" || trimmed === "/contact") canonicalPath = trimmed;
+  else if (trimmed.startsWith("/blog/")) canonicalPath = `/blog/${trimmed.slice("/blog/".length).replace(/\.html$/, "")}`;
+  else canonicalPath = trimmed;
+  const url = `${SITE_URL}${canonicalPath}`;
   link.setAttribute("href", url);
   upsertMetaProperty("og:url", url);
-  return url;
+  upsertLink("alternate", hrefForLang(canonicalPath, "en"), "en");
+  upsertLink("alternate", hrefForLang(canonicalPath, "ar"), "ar");
+  upsertLink("alternate", hrefForLang(canonicalPath, "en"), "x-default");
 }
 function cleanAddressBar() {
   const { search, removed } = stripTrackingParams(window.location.search);
@@ -7525,7 +5792,22 @@ function CalculatorView({ id }) {
       return /* @__PURE__ */ jsx(GeometryCalculator, {});
   }
 }
-function HomeView() {
+function NotFoundPage({ lang }) {
+  return /* @__PURE__ */ jsxs("div", { className: "animate-fade-in py-20 text-center", children: [
+    /* @__PURE__ */ jsx("div", { className: "mb-4 text-6xl font-bold text-brand-600", children: "404" }),
+    /* @__PURE__ */ jsx("h1", { className: "mb-3 text-2xl font-bold text-slate-800 dark:text-white", children: lang === "ar" ? "الصفحة غير موجودة" : "Page not found" }),
+    /* @__PURE__ */ jsx("p", { className: "mb-8 text-slate-500 dark:text-slate-400", children: lang === "ar" ? "عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها." : "Sorry, the page you are looking for does not exist or has been moved." }),
+    /* @__PURE__ */ jsx(
+      "a",
+      {
+        href: lang === "ar" ? "/ar/" : "/",
+        className: "inline-block rounded-xl bg-brand-600 px-8 py-3 font-semibold text-white shadow-lg transition hover:bg-brand-700",
+        children: lang === "ar" ? "العودة إلى الرئيسية" : "Back to home"
+      }
+    )
+  ] });
+}
+function HomeView({ lang }) {
   const { t } = useApp();
   return /* @__PURE__ */ jsxs("div", { className: "animate-fade-in", children: [
     /* @__PURE__ */ jsxs("section", { className: "relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 px-6 py-16 text-center text-white sm:px-12 sm:py-20", children: [
@@ -7536,7 +5818,7 @@ function HomeView() {
         /* @__PURE__ */ jsx(
           "a",
           {
-            href: calculatorPath("age"),
+            href: calculatorPath("age", lang),
             className: "mt-8 inline-block rounded-xl bg-white px-8 py-3 font-semibold text-brand-700 shadow-lg transition hover:bg-brand-50",
             children: t.hero.cta
           }
@@ -7546,7 +5828,7 @@ function HomeView() {
     /* @__PURE__ */ jsx("div", { className: "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4", children: CALCULATORS.map((calc) => /* @__PURE__ */ jsxs(
       "a",
       {
-        href: calculatorPath(calc.id),
+        href: calculatorPath(calc.id, lang),
         className: "group rounded-2xl border border-slate-200 bg-white p-6 text-start transition hover:border-brand-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-500",
         children: [
           /* @__PURE__ */ jsx("div", { className: "mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-2xl transition group-hover:bg-brand-100 dark:bg-brand-900/30 dark:group-hover:bg-brand-900/50", children: calc.icon }),
@@ -7558,8 +5840,7 @@ function HomeView() {
     )) })
   ] });
 }
-function CalculatorPage({ id }) {
-  const { lang } = useApp();
+function CalculatorPage({ id, lang }) {
   const articleSlug = getCalculatorArticleSlug(id);
   const article = getArticleBySlug(articleSlug, lang);
   return /* @__PURE__ */ jsxs("div", { className: "animate-fade-in", children: [
@@ -7567,13 +5848,8 @@ function CalculatorPage({ id }) {
     article && /* @__PURE__ */ jsx(BlogArticleContent, { article })
   ] });
 }
-function AppContent() {
-  const { theme, lang } = useApp();
-  const [route, setRoute] = useState(
-    () => parsePath(
-      typeof window !== "undefined" ? window.__INITIAL_PATH__ ?? window.location.pathname : globalThis.__SSR_PATH__ ?? "/"
-    )
-  );
+function AppContent({ route, setRoute }) {
+  const { theme } = useApp();
   useEffect(() => {
     if (theme === "dark") {
       document.documentElement.classList.add("dark");
@@ -7588,7 +5864,7 @@ function AppContent() {
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+  }, [setRoute]);
   useEffect(() => {
     const onClick = (e) => {
       var _a;
@@ -7607,7 +5883,7 @@ function AppContent() {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [setRoute]);
   useEffect(() => {
     cleanAddressBar();
     setCanonical(window.location.pathname, window.location.search);
@@ -7615,7 +5891,6 @@ function AppContent() {
   useEffect(() => {
     const meta = getRouteMeta(route);
     document.title = meta.title;
-    setCanonical(window.location.pathname);
     let descTag = document.querySelector('meta[name="description"]');
     if (!descTag) {
       descTag = document.createElement("meta");
@@ -7625,36 +5900,44 @@ function AppContent() {
     descTag.setAttribute("content", meta.description);
   }, [route]);
   const activeRoutePath = routeToPath(route);
+  const lang = route.lang;
   let content;
   if (route.name === "calculator") {
-    content = /* @__PURE__ */ jsx(CalculatorPage, { id: route.id });
+    content = /* @__PURE__ */ jsx(CalculatorPage, { id: route.id, lang });
   } else if (route.name === "blog") {
     content = /* @__PURE__ */ jsx(BlogPage, {});
   } else if (route.name === "blog-article") {
     const article = getArticleBySlug(route.slug, lang);
-    content = article ? /* @__PURE__ */ jsx(BlogArticlePage, { article }) : /* @__PURE__ */ jsx(BlogPage, {});
+    content = article ? /* @__PURE__ */ jsx(BlogArticlePage, { article, backPath: lang === "ar" ? "/ar/blog" : "/blog" }) : /* @__PURE__ */ jsx(NotFoundPage, { lang });
   } else if (route.name === "privacy") {
-    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("privacyPolicy", lang) });
+    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("privacyPolicy", lang), homePath: lang === "ar" ? "/ar/" : "/" });
   } else if (route.name === "terms") {
-    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("termsOfService", lang) });
+    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("termsOfService", lang), homePath: lang === "ar" ? "/ar/" : "/" });
   } else if (route.name === "about") {
-    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("aboutUs", lang) });
+    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("aboutUs", lang), homePath: lang === "ar" ? "/ar/" : "/" });
   } else if (route.name === "disclaimer") {
-    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("disclaimer", lang) });
+    content = /* @__PURE__ */ jsx(LegalPage, { content: getLegalContent("disclaimer", lang), homePath: lang === "ar" ? "/ar/" : "/" });
   } else if (route.name === "contact") {
     content = /* @__PURE__ */ jsx(ContactPage, {});
+  } else if (route.name === "not-found") {
+    content = /* @__PURE__ */ jsx(NotFoundPage, { lang });
   } else {
-    content = /* @__PURE__ */ jsx(HomeView, {});
+    content = /* @__PURE__ */ jsx(HomeView, { lang });
   }
+  const togglePath = activeRoutePath.replace(/^\/ar/, "") || "/";
   return /* @__PURE__ */ jsxs("div", { className: "flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950", children: [
-    /* @__PURE__ */ jsx(Navbar, { activeRoute: activeRoutePath }),
+    /* @__PURE__ */ jsx(Navbar, { activeRoute: activeRoutePath, lang, togglePath }),
     /* @__PURE__ */ jsx("main", { className: "mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8", children: content }),
-    /* @__PURE__ */ jsx(Footer, {}),
-    /* @__PURE__ */ jsx(CookieConsentBanner, {})
+    /* @__PURE__ */ jsx(Footer, { lang })
   ] });
 }
 function App() {
-  return /* @__PURE__ */ jsx(AppProvider, { children: /* @__PURE__ */ jsx(AppContent, {}) });
+  const [route, setRoute] = useState(
+    () => parsePath(
+      typeof window !== "undefined" ? window.__INITIAL_PATH__ ?? window.location.pathname : globalThis.__SSR_PATH__ ?? "/"
+    )
+  );
+  return /* @__PURE__ */ jsx(AppProvider, { lang: route.lang, children: /* @__PURE__ */ jsx(AppContent, { route, setRoute }) });
 }
 function prerenderRoute(path) {
   globalThis.__SSR_PATH__ = path;
@@ -7663,26 +5946,38 @@ function prerenderRoute(path) {
   const meta = getRouteMeta(route);
   return {
     path,
-    canonical: canonicalPathForRoute(route),
+    canonical: routeToCanonical(route),
     title: meta.title,
     description: meta.description,
+    lang: route.lang,
     html
   };
 }
+const PAGE_PATHS = [
+  "/",
+  "/age-calculator",
+  "/gpa-calculator",
+  "/bmi-calculator",
+  "/mortgage-calculator",
+  "/compound-interest-calculator",
+  "/loan-calculator",
+  "/calorie-calculator",
+  "/area-calculator",
+  "/blog",
+  ...getAllSlugs().map((slug) => `/blog/${slug}`),
+  "/about",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/disclaimer"
+];
 function getPrerenderRoutes() {
-  const calculators = [
-    "/age-calculator",
-    "/gpa-calculator",
-    "/bmi-calculator",
-    "/mortgage-calculator",
-    "/compound-interest-calculator",
-    "/loan-calculator",
-    "/calorie-calculator",
-    "/area-calculator"
-  ];
-  return ["/", "/blog", "/contact", "/disclaimer", ...calculators];
+  const english = PAGE_PATHS;
+  const arabic = PAGE_PATHS.map((p) => p === "/" ? "/ar/" : `/ar${p}`);
+  return [...english, ...arabic];
 }
 export {
+  SITE_URL,
   getPrerenderRoutes,
   prerenderRoute
 };

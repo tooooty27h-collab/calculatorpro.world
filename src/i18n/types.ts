@@ -31,6 +31,7 @@ export interface Translation {
       terms: string;
       disclaimer: string;
       blog: string;
+      privacySettings: string;
     };
   };
   pages: {

@@ -3,6 +3,18 @@ import { CALCULATORS } from '../types';
 import type { LanguageCode } from '../types';
 import { calculatorPath } from '../lib/router';
 
+declare global {
+  interface Window {
+    googlefc?: { showRevocationMessage?: () => void };
+  }
+}
+
+function openPrivacySettings() {
+  if (typeof window !== 'undefined' && window.googlefc?.showRevocationMessage) {
+    window.googlefc.showRevocationMessage();
+  }
+}
+
 export function Footer({ lang }: { lang: LanguageCode }) {
   const { t } = useApp();
 
@@ -45,6 +57,9 @@ export function Footer({ lang }: { lang: LanguageCode }) {
               <a href={p('/privacy')} className={linkClass}>{t.footer.links.privacy}</a>
               <a href={p('/terms')} className={linkClass}>{t.footer.links.terms}</a>
               <a href={p('/disclaimer')} className={linkClass}>{t.footer.links.disclaimer}</a>
+              <button type="button" onClick={openPrivacySettings} className={`${linkClass} cursor-pointer text-start`}>
+                {t.footer.links.privacySettings}
+              </button>
             </div>
           </div>
         </div>

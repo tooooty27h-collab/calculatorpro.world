@@ -1,1 +1,33 @@
-/*    /index.html   200
+# Deleted blog posts (30 → 9 kept) — 301 to the blog index
+/blog/applied-statistics-in-sports-analytics /blog/ 301
+/blog/biological-clocks-and-circadian-rhythms /blog/ 301
+/blog/cryptography-from-caesar-to-blockchain /blog/ 301
+/blog/diversification-vs-market-timing /blog/ 301
+/blog/game-theory-and-strategic-thinking /blog/ 301
+/blog/hydration-and-cognitive-focus /blog/ 301
+/blog/importance-of-digital-calculators /blog/ 301
+/blog/navigating-the-complexities-of-credit-scores /blog/ 301
+/blog/spatial-planning-for-compact-spaces /blog/ 301
+/blog/tax-efficiency-strategies-for-beginners /blog/ 301
+/blog/the-economics-of-time-management /blog/ 301
+/blog/the-evolution-of-mathematical-symbols /blog/ 301
+/blog/the-geometry-of-nature-fractals /blog/ 301
+/blog/the-hidden-risks-of-payday-loans /blog/ 301
+/blog/the-importance-of-micronutrient-density /blog/ 301
+/blog/the-mathematics-of-music-theory /blog/ 301
+/blog/the-myth-of-spot-reduction /blog/ 301
+/blog/the-psychology-of-procrastination /blog/ 301
+/blog/the-role-of-crypto-in-modern-banking /blog/ 301
+/blog/the-science-of-muscle-hypertrophy /blog/ 301
+/blog/understanding-glycemic-index-variations /blog/ 301
+
+# Legacy .html URLs — 301 to clean URLs
+/about.html /about 301
+/privacy.html /privacy 301
+/terms.html /terms 301
+/blog/index.html /blog/ 301
+/blog/:splat.html /blog/:splat 301
+/ar/:splat.html /ar/:splat 301
+
+# SPA fallback
+/* /index.html 200

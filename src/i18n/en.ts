@@ -3,11 +3,11 @@ import type { Translation } from './types';
 const en: Translation = {
   nav: {
     brand: 'Calculator Pro',
-    tagline: 'Advanced Multi-Language Calculators',
+    tagline: 'Professional Calculators in English & Arabic',
   },
   hero: {
     title: 'Professional Calculators for Every Need',
-    subtitle: 'Eight powerful, precision-built calculators with full multi-language support. Calculate age, GPA, BMI, mortgage payments, compound interest, loans, calories, and geometry — all in one place.',
+    subtitle: 'Eight powerful, precision-built calculators, fully available in English and Arabic. Calculate age, GPA, BMI, mortgage payments, compound interest, loans, calories, and geometry — all in one place.',
     cta: 'Explore Calculators',
   },
   languageSwitcher: {
@@ -21,7 +21,7 @@ const en: Translation = {
   },
   footer: {
     rights: 'All rights reserved.',
-    description: 'Calculator Pro provides free, professional-grade calculation tools with full multi-language support for users worldwide.',
+    description: 'Calculator Pro provides free, professional-grade calculation tools, fully available in English and Arabic.',
     columns: { calculators: 'Calculators', pages: 'Pages', legal: 'Legal' },
     links: {
       home: 'Home',
@@ -31,6 +31,7 @@ const en: Translation = {
       terms: 'Terms of Service',
       disclaimer: 'Disclaimer',
       blog: 'Blog',
+      privacySettings: 'Privacy settings',
     },
   },
   pages: {
