@@ -1,18 +1,23 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'fs';
 import { resolve, dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(__dirname, '..', 'dist');
 const ssrDir = resolve(__dirname, '..', 'dist-ssr');
 const SITE = 'https://calculatorpro.world';
 
-const ssrFiles = readdirSafe(ssrDir).filter((f) => f.startsWith('entry-prerender') && /.m?js$/.test(f));
+const ssrFiles = readdirSync(ssrDir).filter(
+  (f) => /^entry-prerender/.test(f) && /\.(js|mjs|cjs)$/.test(f),
+);
 if (ssrFiles.length === 0) {
-  console.error('SSR bundle not found in dist-ssr');
-  process.exit(1);
+  throw new Error(
+    `SSR bundle not found in ${ssrDir}. Files present: ${readdirSync(ssrDir).join(', ')}`,
+  );
 }
-const { prerenderRoute, getPrerenderRoutes } = await import(resolve(ssrDir, ssrFiles[0]));
+const { prerenderRoute, getPrerenderRoutes } = await import(
+  pathToFileURL(resolve(ssrDir, ssrFiles[0])).href
+);
 
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -49,24 +54,26 @@ function applyHead(html, { title, description, canonical, lang }) {
     );
 }
 
+function renderPage(route) {
+  const result = prerenderRoute(route);
+  let page = applyHead(template, result);
+  page = page.replace('<div id="root"></div>', `<div id="root">${result.html}</div>`);
+  return { result, page };
+}
+
 const routes = getPrerenderRoutes();
 for (const route of routes) {
-  const result = prerenderRoute(route);
+  const { result, page } = renderPage(route);
   const cleanPath = result.canonical;
   const outDir = cleanPath === '/' ? distDir : resolve(distDir, cleanPath.replace(/^\//, ''));
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
-  const outFile = resolve(outDir, 'index.html');
-  let page = applyHead(template, result);
-  page = page.replace('<div id="root"></div>', `<div id="root">${result.html}</div>`);
-  writeFileSync(outFile, page);
+  writeFileSync(resolve(outDir, 'index.html'), page);
   console.log(`Prerendered: ${route} -> ${cleanPath} [${result.lang}]`);
 }
-console.log('Pre-rendering complete.');
 
-function readdirSafe(dir) {
-  try {
-    return readdirSync(dir);
-  } catch {
-    return [];
-  }
-}
+// Custom 404 page for Netlify ("Page not found" → 404.html).
+const notFound = renderPage('/404');
+writeFileSync(resolve(distDir, '404.html'), notFound.page);
+console.log('Prerendered: /404 -> 404.html [en]');
+
+console.log('Pre-rendering complete.');
