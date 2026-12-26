@@ -1,1 +1,1 @@
-[![Open in Bolt.diy](https://shields.io)](https://workers.dev)
+[🚀 افتح المشروع مباشرة في Bolt.diy](https://workers.dev)
